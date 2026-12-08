@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03040b">
 <title>Kupala</title>
 
 <style>
@@ -17,7 +16,7 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #03040b;
+    background: #020307;
     touch-action: none;
 }
 
@@ -25,8 +24,8 @@ canvas {
     display: block;
     width: 100%;
     height: 100%;
-    cursor: pointer;
     touch-action: none;
+    cursor: none;
 }
 </style>
 </head>
@@ -36,244 +35,367 @@ canvas {
 <canvas id="universe"></canvas>
 
 <script>
-const DESTINATION = "https://www.24ur.com/";
-const HOLD_DURATION = 2.5;
-
 const canvas = document.getElementById("universe");
 const ctx = canvas.getContext("2d");
 
-let width;
-let height;
-let centerX;
-let centerY;
-
+let W, H, cx, cy, baseRadius;
 let stars = [];
-let holding = false;
+
+let rotation = 0;
 let progress = 0;
+let holding = false;
 let finished = false;
 let lastTime = 0;
 
-let pointerX = 0;
-let pointerY = 0;
+const GOLD = "235, 218, 183";
 
-let baseRadius = 0;
+const DESTINATION = "https://www.24ur.com/";
+
+// PRILAGODITEV ZASLONA
 
 function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    centerX = width / 2;
-    centerY = height / 2;
+    W = window.innerWidth;
+    H = window.innerHeight;
 
-    baseRadius = Math.min(width, height) * 0.19;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
 
-    createStars();
-}
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-function createStars() {
+    cx = W / 2;
+    cy = H / 2;
+
+    baseRadius = Math.min(W, H) * 0.235;
+
     stars = [];
 
-    const amount = Math.floor((width * height) / 1800);
-
-    for (let i = 0; i < amount; i++) {
+    for (let i = 0; i < 260; i++) {
         stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            radius: Math.random() * 1.4 + 0.2,
-            alpha: Math.random() * 0.7 + 0.2,
-            speed: Math.random() * 0.8 + 0.2,
-            phase: Math.random() * Math.PI * 2
+            x: Math.random() * W,
+            y: Math.random() * H,
+            size: Math.random() * 1.1 + 0.15,
+            alpha: Math.random() * 0.4 + 0.1,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.3 + 0.05
         });
     }
 }
 
-function drawBackground(time) {
-    const background = ctx.createRadialGradient(
-        centerX, centerY, 0,
-        centerX, centerY, Math.max(width, height) * 0.8
-    );
+window.addEventListener("resize", resize);
+resize();
 
-    background.addColorStop(0, "#11152a");
-    background.addColorStop(0.45, "#080b19");
-    background.addColorStop(1, "#02030a");
+// ZVEZDE
 
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, width, height);
+function drawStars(time, dt) {
+    for (const s of stars) {
 
-    // Nebula
-    for (let i = 0; i < 5; i++) {
-        const x = centerX + Math.sin(time * 0.00015 + i) * width * 0.3;
-        const y = centerY + Math.cos(time * 0.00012 + i) * height * 0.25;
+        s.x += s.speed * dt * 2;
 
-        const nebula = ctx.createRadialGradient(
-            x, y, 0,
-            x, y, Math.min(width, height) * 0.35
-        );
+        if (s.x > W) s.x = 0;
 
-        nebula.addColorStop(0, "rgba(70, 75, 145, 0.10)");
-        nebula.addColorStop(0.5, "rgba(55, 45, 115, 0.035)");
-        nebula.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-        ctx.fillStyle = nebula;
-        ctx.fillRect(0, 0, width, height);
-    }
-
-    // Stars
-    for (const star of stars) {
-        const twinkle = 0.65 + Math.sin(
-            time * 0.001 * star.speed + star.phase
-        ) * 0.35;
+        const twinkle =
+            0.65 + Math.sin(time * 0.0004 + s.phase) * 0.25;
 
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
 
-        ctx.fillStyle = `rgba(230, 235, 255, ${star.alpha * twinkle})`;
+        ctx.fillStyle =
+            `rgba(190, 201, 225, ${s.alpha * twinkle})`;
+
         ctx.fill();
     }
 }
 
-function drawPortal(time) {
-    const rotation = time * 0.00015;
-    const pulse = Math.sin(time * 0.001) * 2;
+// NEŽNE MEGLICE
 
-    const expansion = progress * Math.max(width, height) * 0.85;
-    const radius = baseRadius + expansion;
+function drawNebula(time) {
 
-    // Light radiating outward
-    if (progress > 0) {
-        const light = ctx.createRadialGradient(
-            centerX, centerY, baseRadius * 0.2,
-            centerX, centerY, radius * 1.8
-        );
+    const x1 =
+        cx + Math.sin(time * 0.00008) * W * 0.18;
 
-        light.addColorStop(0, `rgba(255, 245, 220, ${0.20 * progress})`);
-        light.addColorStop(0.35, `rgba(170, 190, 255, ${0.10 * progress})`);
-        light.addColorStop(1, "rgba(100, 110, 255, 0)");
+    const y1 =
+        cy + Math.cos(time * 0.0001) * H * 0.18;
 
-        ctx.fillStyle = light;
-        ctx.fillRect(0, 0, width, height);
-    }
-
-    // Outer glow
-    ctx.save();
-
-    ctx.translate(centerX, centerY);
-    ctx.rotate(rotation);
-
-    const glow = ctx.createRadialGradient(
-        0, 0, baseRadius * 0.65,
-        0, 0, radius * 1.35
+    const gradient = ctx.createRadialGradient(
+        x1, y1, 0,
+        cx, cy, Math.max(W, H) * 0.8
     );
 
-    glow.addColorStop(0, "rgba(255, 255, 255, 0)");
-    glow.addColorStop(0.65, `rgba(150, 165, 255, ${0.06 + progress * 0.15})`);
-    glow.addColorStop(0.85, `rgba(255, 230, 190, ${0.12 + progress * 0.3})`);
-    glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+    gradient.addColorStop(0, "rgba(75, 66, 100, 0.10)");
+    gradient.addColorStop(0.35, "rgba(39, 49, 80, 0.08)");
+    gradient.addColorStop(0.7, "rgba(16, 23, 45, 0.08)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
 
-    ctx.fillStyle = glow;
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, W, H);
+}
+
+// SVETLOBA, KI SE ŠIRI PO VESOLJU
+
+function drawExpandingLight() {
+
+    if (progress <= 0) return;
+
+    const maxDimension = Math.max(W, H);
+
+    const spreadRadius =
+        baseRadius + progress * maxDimension * 1.5;
+
+    // Mehka svetloba iz središča
+
+    const ambientLight = ctx.createRadialGradient(
+        cx, cy, 0,
+        cx, cy, spreadRadius
+    );
+
+    ambientLight.addColorStop(
+        0,
+        `rgba(235,218,183,${progress * 0.13})`
+    );
+
+    ambientLight.addColorStop(
+        0.35,
+        `rgba(235,218,183,${progress * 0.075})`
+    );
+
+    ambientLight.addColorStop(
+        0.7,
+        `rgba(200,190,180,${progress * 0.035})`
+    );
+
+    ambientLight.addColorStop(
+        1,
+        "rgba(235,218,183,0)"
+    );
+
+    ctx.fillStyle = ambientLight;
+    ctx.fillRect(0, 0, W, H);
+
+    // Zunanji svetlobni val
+
+    const wave = ctx.createRadialGradient(
+        cx, cy, spreadRadius * 0.82,
+        cx, cy, spreadRadius
+    );
+
+    wave.addColorStop(0, "rgba(235,218,183,0)");
+
+    wave.addColorStop(
+        0.65,
+        `rgba(235,218,183,${progress * 0.08})`
+    );
+
+    wave.addColorStop(
+        1,
+        "rgba(235,218,183,0)"
+    );
+
+    ctx.fillStyle = wave;
+    ctx.fillRect(0, 0, W, H);
+}
+
+// SVETLOBNA KROŽNICA
+
+function drawPortal(time) {
+
+    const radius =
+        baseRadius + progress * Math.max(W, H) * 0.95;
+
+    const breathing =
+        Math.sin(time * 0.00045) * 2.5;
+
+    const currentRadius = radius + breathing;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // MEHKA SVETLOBA OKOLI KROGA
+
+    const glow = ctx.createRadialGradient(
+        0, 0, currentRadius * 0.75,
+        0, 0, currentRadius * 1.35
+    );
+
+    glow.addColorStop(0, "rgba(0,0,0,0)");
+    glow.addColorStop(0.55, `rgba(${GOLD},0.025)`);
+    glow.addColorStop(0.8, `rgba(${GOLD},0.055)`);
+    glow.addColorStop(1, "rgba(235,218,183,0)");
+
     ctx.beginPath();
-    ctx.arc(0, 0, radius * 1.35, 0, Math.PI * 2);
+    ctx.arc(0, 0, currentRadius * 1.35, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
     ctx.fill();
 
-    // Portal ring
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.82 + pulse, 0, Math.PI * 2);
+    // TRI ORGANSKE SVETLOBNE PLASTI
 
-    ctx.lineWidth = Math.max(2, baseRadius * 0.025);
-    ctx.strokeStyle = `rgba(255, 242, 215, ${0.55 + progress * 0.4})`;
-
-    ctx.shadowBlur = 25 + progress * 45;
-    ctx.shadowColor = "#dce2ff";
-    ctx.stroke();
-
-    // Inner ring
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.72, 0, Math.PI * 2);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = `rgba(180, 195, 255, ${0.3 + progress * 0.5})`;
-    ctx.stroke();
-
-    // Rotating light fragments
-    for (let i = 0; i < 8; i++) {
-        const angle = rotation * 2 + i * Math.PI / 4;
-        const distance = radius * 0.82;
-
-        const x = Math.cos(angle) * distance;
-        const y = Math.sin(angle) * distance;
+    for (let layer = 0; layer < 3; layer++) {
 
         ctx.beginPath();
-        ctx.arc(x, y, 2 + progress * 3, 0, Math.PI * 2);
 
-        ctx.fillStyle = "#fff4df";
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = "#fff0cc";
+        const direction = layer === 1 ? -1 : 1;
+        const speed = 0.045 + layer * 0.012;
+
+        const layerRotation =
+            rotation * direction * speed;
+
+        for (let i = 0; i <= 720; i++) {
+
+            const angle = i / 720 * Math.PI * 2;
+
+            const wave =
+                Math.sin(angle * 3 + rotation * 0.12 + layer) * 3 +
+                Math.sin(angle * 5 - rotation * 0.08) * 1.8 +
+                Math.cos(angle * 2 + time * 0.0002) * 1.5;
+
+            const r =
+                currentRadius + wave * (1 + progress);
+
+            const x =
+                Math.cos(angle + layerRotation) * r;
+
+            const y =
+                Math.sin(angle + layerRotation) * r;
+
+            if (i === 0) {
+                ctx.moveTo(x, y);
+            } else {
+                ctx.lineTo(x, y);
+            }
+        }
+
+        ctx.closePath();
+
+        ctx.strokeStyle =
+            `rgba(${GOLD},${0.13 + layer * 0.055 + progress * 0.15})`;
+
+        ctx.lineWidth =
+            (layer === 1 ? 2 : 1) * (1 + progress * 0.5);
+
+        ctx.shadowBlur =
+            12 + layer * 8 + progress * 20;
+
+        ctx.shadowColor = `rgba(${GOLD},0.5)`;
+
+        ctx.stroke();
+    }
+
+    // LEBDENJE SVETLOBNIH DELCEV
+
+    for (let i = 0; i < 18; i++) {
+
+        const angle =
+            rotation * 0.12 + i * Math.PI * 2 / 18;
+
+        const orbit =
+            currentRadius + Math.sin(time * 0.0003 + i) * 9;
+
+        const x = Math.cos(angle) * orbit;
+        const y = Math.sin(angle) * orbit;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x, y,
+            0.8 + Math.sin(time * 0.0005 + i) * 0.4,
+            0, Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(${GOLD},0.6)`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `rgba(${GOLD},0.6)`;
+
         ctx.fill();
     }
 
     ctx.restore();
-
-    // Center light
-    const centerGlow = ctx.createRadialGradient(
-        centerX, centerY, 0,
-        centerX, centerY, radius * 0.75
-    );
-
-    centerGlow.addColorStop(0, `rgba(255, 255, 255, ${0.10 + progress * 0.3})`);
-    centerGlow.addColorStop(0.35, `rgba(180, 195, 255, ${0.04 + progress * 0.1})`);
-    centerGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-    ctx.fillStyle = centerGlow;
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, radius * 0.75, 0, Math.PI * 2);
-    ctx.fill();
 }
 
-function draw(time) {
-    const dt = Math.min((time - lastTime) / 1000, 0.05);
+// GLAVNA ANIMACIJA
+
+function animate(time) {
+
+    if (finished) return;
+
+    const dt = lastTime
+        ? Math.min((time - lastTime) / 1000, 0.05)
+        : 0;
+
     lastTime = time;
 
-    if (holding && !finished) {
-        progress += dt / HOLD_DURATION;
+    ctx.clearRect(0, 0, W, H);
+
+    // Vesolje
+
+    drawNebula(time);
+    drawStars(time, dt);
+
+    // Počasno vrtinčenje
+
+    rotation += dt * 0.16;
+
+    // Pritisk širi portal
+
+    if (holding) {
+        progress += dt / 2.5;
     } else {
-        progress -= dt / 0.8;
+        progress -= dt / 1.1;
     }
 
     progress = Math.max(0, Math.min(1, progress));
 
-    drawBackground(time);
+    // Širjenje svetlobe
+
+    drawExpandingLight();
+
+    // Povečevanje kroga
+
     drawPortal(time);
 
-    if (progress >= 1 && !finished) {
+    // POPOLNO ODPRTJE PORTALA
+
+    if (progress >= 1) {
+
         finished = true;
         holding = false;
-        window.location.replace(DESTINATION);
+
+        // Neposredna preusmeritev
+
+        window.location.assign(DESTINATION);
+
         return;
     }
 
-    requestAnimationFrame(draw);
+    requestAnimationFrame(animate);
 }
 
-function startInteraction(event) {
-    if (finished) return;
+requestAnimationFrame(animate);
+
+// DOTIK IN MIŠKA
+
+function startInteraction(e) {
+
+    if (finished || holding) return;
 
     const rect = canvas.getBoundingClientRect();
 
-    pointerX = event.clientX - rect.left;
-    pointerY = event.clientY - rect.top;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-    const dx = pointerX - centerX;
-    const dy = pointerY - centerY;
-    const distance = Math.sqrt(dx * dx + dy * dy);
+    const distance = Math.hypot(x - cx, y - cy);
 
-    // Larger touch area around the portal
-    if (distance < baseRadius * 1.15) {
+    // Aktivacija samo v središču kroga
+
+    if (distance < baseRadius * 0.55) {
+
         holding = true;
 
         try {
-            canvas.setPointerCapture(event.pointerId);
-        } catch (error) {
-            // Pointer capture may not be available on every device
-        }
+            canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
+
+        e.preventDefault();
     }
 }
 
@@ -286,16 +408,7 @@ canvas.addEventListener("pointerup", stopInteraction);
 canvas.addEventListener("pointercancel", stopInteraction);
 canvas.addEventListener("lostpointercapture", stopInteraction);
 
-window.addEventListener("blur", stopInteraction);
-
-window.addEventListener("resize", resize);
-
-resize();
-requestAnimationFrame(draw);
-
 </script>
 
-</body>
-</html>
 </body>
 </html>
