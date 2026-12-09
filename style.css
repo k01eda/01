@@ -74,3 +74,66 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
  .simple-page{padding:25px 6px}.simple-page h1{font-size:40px}.page-intro{font-size:16px}.moon-panel{align-items:flex-start;padding:20px}.large-moon{font-size:62px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* KOLEDA – spodnja navigacija po referenčni sliki */
+.bottom-nav{
+  position:fixed;
+  z-index:30;
+  left:50%;
+  bottom:15px;
+  transform:translateX(-50%);
+  width:calc(100% - 72px);
+  max-width:1140px;
+  height:204px;
+  padding:18px 24px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:center;
+  border:2px solid #e5e5e0;
+  border-radius:999px;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 10px 34px rgba(48,50,37,.10);
+}
+.nav-button{
+  min-width:0;
+  height:100%;
+  margin:0 2px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  background:transparent;
+  color:#777b64;
+  cursor:pointer;
+}
+.nav-button:not(:last-child):after{display:none}
+.nav-button.selected{
+  background:#e9eadf;
+  color:#414832;
+}
+.nav-button svg,
+.nav-button[data-page="moon"] svg{
+  display:block;
+  width:62px;
+  height:62px;
+  flex:none;
+  overflow:visible;
+}
+@media(max-width:720px){
+  .bottom-nav{
+    width:calc(100% - 36px);
+    height:92px;
+    bottom:8px;
+    padding:7px 8px;
+    border-radius:999px;
+  }
+  .nav-button svg,
+  .nav-button[data-page="moon"] svg{
+    width:40px;
+    height:40px;
+  }
+}
+
