@@ -1,9 +1,10 @@
-KOLEDA – popravek začetnega datuma in gumbov Domov
+KOLEDA – popravek HOME in logotipa
 
-- Ob odprtju strani se prikaže današnji datum.
-- Gumb Domov v spodnji navigaciji vrne na današnji datum.
-- Klik na logotip Koleda vrne na današnji datum.
-- Preprečena je obnovitev starega položaja drsenja brskalnika.
+Datoteke v tem paketu zamenjajo index.html, style.css in script.js v glavni mapi GitHub repozitorija.
 
-Na GitHubu zamenjaj index.html, style.css in script.js s temi datotekami.
-Slike pusti v glavni mapi repozitorija.
+Popravek:
+- klik na logotip Koleda odpre domačo stran na današnjem datumu;
+- klik na gumb HOME odpre domačo stran na današnjem datumu;
+- ostali gumbi spodnje navigacije še naprej odpirajo svoje podstrani.
+
+Obstoječe slike pusti v glavni mapi repozitorija. Po nalaganju potrdi Commit changes in počakaj, da GitHub Pages zaključi objavo. Nato osveži stran s Ctrl+F5.
