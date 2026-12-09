@@ -62,10 +62,19 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 .nav-button:after{display:none!important;content:none!important}
 .nav-button.selected{background:#e9eadf;color:var(--olive-dark)}
 .nav-button svg{width:25px;height:25px;display:block;overflow:visible;flex:none}
-.nav-button[data-page="moon"] svg{width:25px;height:25px;transform:none}
+
+.nav-button[data-page="moon"] svg{
+  width:25px;
+  height:25px;
+  transform:translateY(-3px);
+}
 
 /* Mobile */
-@media(max-width:720px){
+.nav-button[data-page="moon"] svg{
+  width:24px;
+  height:24px;
+  transform:translateY(-3px);
+}{
  .topbar{height:88px;padding:6px 12px;gap:8px}.brand{flex:0 0 130px;width:130px;height:76px;overflow:hidden}.brand-logo{display:block;width:130px;height:76px;object-fit:contain;object-position:center}
  .date-nav{gap:7px;flex:0 0 212px;min-width:212px;width:212px;max-width:212px;overflow-x:auto;overflow-y:hidden;padding:3px 0}.date-chip{flex:0 0 66px;width:66px;height:66px;min-width:66px;font-size:12px}.date-chip strong{font-size:15px}
  main{padding:12px 12px 115px}.day-stream{gap:20px}.day-section{gap:19px}
