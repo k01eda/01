@@ -1,7 +1,12 @@
-KOLEDA – popravek navigacije
+KOLEDA – popravljena različica
 
-- Zgornji datumski trak je poravnan na začetek in ima pravilno omejeno širino.
-- Datume je mogoče premikati s prstom, sledilno ploščico, kolesom miške ali vlečenjem z miško.
-- Klik na datum samo označi izbrani datum in ne premakne glavne vsebine.
-- Spodnja navigacija preklaplja med Domov, Članki, Luna, Iskanje in Dogodki.
-- Glavni dnevni tok ostaja ločen od vodoravnega drsenja datumov.
+Datoteke:
+- index.html – glavna stran
+- style.css – oblikovanje
+- script.js – datumski gumbi, dnevni tok in spodnja navigacija
+
+Slike (logo-reference.jpg, berries.jpg, cabin.jpg, lantern.jpg, leaves.jpg)
+morajo biti v isti glavni mapi repozitorija kot index.html.
+
+Klik na datum v zgornji vrstici premakne stran do vsebine izbranega dne.
+Datumsko vrstico je mogoče vodoravno premikati.
