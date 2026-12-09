@@ -1,12 +1,9 @@
-KOLEDA – popravljena različica
+KOLEDA – popravek začetnega datuma in gumbov Domov
 
-Datoteke:
-- index.html – glavna stran
-- style.css – oblikovanje
-- script.js – datumski gumbi, dnevni tok in spodnja navigacija
+- Ob odprtju strani se prikaže današnji datum.
+- Gumb Domov v spodnji navigaciji vrne na današnji datum.
+- Klik na logotip Koleda vrne na današnji datum.
+- Preprečena je obnovitev starega položaja drsenja brskalnika.
 
-Slike (logo-reference.jpg, berries.jpg, cabin.jpg, lantern.jpg, leaves.jpg)
-morajo biti v isti glavni mapi repozitorija kot index.html.
-
-Klik na datum v zgornji vrstici premakne stran do vsebine izbranega dne.
-Datumsko vrstico je mogoče vodoravno premikati.
+Na GitHubu zamenjaj index.html, style.css in script.js s temi datotekami.
+Slike pusti v glavni mapi repozitorija.
