@@ -10,82 +10,71 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Spodnja navigacija â€“ oblikovana po priloÅ¾enem vzorcu */
-    .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: max(16px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: calc(100% - 40px);
-      max-width: 1140px;
-      height: clamp(82px, 17vw, 112px);
-      padding: 8px 12px;
-      box-sizing: border-box;
-      border: 2px solid #e6e6e1;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.97);
-      box-shadow: 0 12px 34px rgba(54, 57, 39, 0.10);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    /* Spodnja navigacija â€“ videz po priloÅ¾enem vzorcu */
+    body nav.bottom-nav {
+      position: fixed !important;
+      left: 50% !important;
+      right: auto !important;
+      bottom: max(16px, env(safe-area-inset-bottom)) !important;
+      transform: translateX(-50%) !important;
+      z-index: 1000 !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: calc(100% - 72px) !important;
+      max-width: 1140px !important;
+      height: 204px !important;
+      padding: 18px 24px !important;
+      box-sizing: border-box !important;
+      border: 2px solid #e5e5e0 !important;
+      border-radius: 999px !important;
+      background: #fff !important;
+      box-shadow: 0 10px 34px rgba(48, 50, 37, .10) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
     }
-
-    .bottom-nav .nav-button {
-      appearance: none;
-      -webkit-appearance: none;
-      flex: 1 1 0;
-      min-width: 0;
-      height: 100%;
-      margin: 0 3px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: #777b64;
-      box-shadow: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 180ms ease, color 180ms ease;
+    body nav.bottom-nav .nav-button {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      flex: 1 1 0 !important;
+      width: 20% !important;
+      min-width: 0 !important;
+      height: 100% !important;
+      margin: 0 2px !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: transparent !important;
+      color: #777b64 !important;
+      box-shadow: none !important;
+      cursor: pointer !important;
+      -webkit-tap-highlight-color: transparent !important;
     }
-
-    .bottom-nav .nav-button.selected {
-      background: #e9eadf;
-      color: #414832;
+    body nav.bottom-nav .nav-button.selected {
+      background: #e9eadf !important;
+      color: #414832 !important;
     }
-
-    .bottom-nav .nav-button svg {
-      display: block;
-      width: clamp(34px, 5vw, 56px);
-      height: clamp(34px, 5vw, 56px);
-      flex: 0 0 auto;
-      overflow: visible;
+    body nav.bottom-nav .nav-button svg {
+      display: block !important;
+      width: 62px !important;
+      height: 62px !important;
+      flex: 0 0 auto !important;
+      overflow: visible !important;
     }
-
-    .bottom-nav .nav-button:focus-visible {
-      outline: 2px solid #85896e;
-      outline-offset: -5px;
-    }
-
-    @media (max-width: 480px) {
-      .bottom-nav {
-        width: calc(100% - 36px);
-        height: 82px;
-        padding: 7px 8px;
-        bottom: max(14px, env(safe-area-inset-bottom));
+    @media (max-width: 600px) {
+      body nav.bottom-nav {
+        width: calc(100% - 36px) !important;
+        height: 92px !important;
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        padding: 7px 8px !important;
       }
-      .bottom-nav .nav-button {
-        margin: 0 2px;
-      }
-      .bottom-nav .nav-button svg {
-        width: 39px;
-        height: 39px;
+      body nav.bottom-nav .nav-button svg {
+        width: 40px !important;
+        height: 40px !important;
       }
     }
   </style>
