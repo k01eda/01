@@ -4,40 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Koleda — naravni koledar</title>
+  <title>Koleda â€” naravni koledar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
+    /* Spodnja navigacija â€“ oblikovana po priloÅ¾enem vzorcu */
     .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 1000;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: stretch;
-      width: 100%;
+      width: calc(100% - 40px);
+      max-width: 1140px;
+      height: clamp(82px, 17vw, 112px);
+      padding: 8px 12px;
+      box-sizing: border-box;
+      border: 2px solid #e6e6e1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 12px 34px rgba(54, 57, 39, 0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
+
     .bottom-nav .nav-button {
+      appearance: none;
+      -webkit-appearance: none;
       flex: 1 1 0;
-      width: 20%;
       min-width: 0;
+      height: 100%;
+      margin: 0 3px;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #777b64;
+      box-shadow: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 180ms ease, color 180ms ease;
     }
+
+    .bottom-nav .nav-button.selected {
+      background: #e9eadf;
+      color: #414832;
+    }
+
     .bottom-nav .nav-button svg {
       display: block;
+      width: clamp(34px, 5vw, 56px);
+      height: clamp(34px, 5vw, 56px);
       flex: 0 0 auto;
+      overflow: visible;
     }
-    .bottom-nav .nav-button[data-page="moon"] svg {
-      transform: scale(1.12);
-      transform-origin: center;
+
+    .bottom-nav .nav-button:focus-visible {
+      outline: 2px solid #85896e;
+      outline-offset: -5px;
+    }
+
+    @media (max-width: 480px) {
+      .bottom-nav {
+        width: calc(100% - 36px);
+        height: 82px;
+        padding: 7px 8px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+      }
+      .bottom-nav .nav-button {
+        margin: 0 2px;
+      }
+      .bottom-nav .nav-button svg {
+        width: 39px;
+        height: 39px;
+      }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Koleda – domov" data-page-link="home">
+    <a class="brand" href="#" aria-label="Koleda â€“ domov" data-page-link="home">
       <img src="images/logo-reference.jpg" alt="Koleda" class="brand-logo">
     </a>
     <nav class="date-nav" id="dateNav" aria-label="Datumi"></nav>
@@ -50,43 +105,43 @@
     </section>
 
     <section id="articlesPage" class="page simple-page">
-      <p class="eyebrow">KOLEDIN ZAPIS</p><h1>Članki</h1>
-      <p class="page-intro">Daljši zapisi, razlage naravnih ciklov, simbolov in izročila.</p>
+      <p class="eyebrow">KOLEDIN ZAPIS</p><h1>ÄŒlanki</h1>
+      <p class="page-intro">DaljÅ¡i zapisi, razlage naravnih ciklov, simbolov in izroÄila.</p>
     </section>
     <section id="moonPage" class="page simple-page">
       <p class="eyebrow">LUNARNI CIKEL</p><h1>Luna</h1>
       <p class="page-intro">Lunine mene in njihov prostor v naravnem koledarju.</p>
-      <div class="simple-card moon-panel"><span class="large-moon">☾</span><div><h2>Lunin ritem</h2><p>Lunine mene bova povezala z astronomskim izračunom v naslednjem koraku.</p></div></div>
+      <div class="simple-card moon-panel"><span class="large-moon">â˜¾</span><div><h2>Lunin ritem</h2><p>Lunine mene bova povezala z astronomskim izraÄunom v naslednjem koraku.</p></div></div>
     </section>
     <section id="searchPage" class="page simple-page">
-      <p class="eyebrow">RAZIŠČI KOLEDO</p><h1>Iskanje</h1>
-      <p class="page-intro">Poišči datum, praznik, rastlino ali temo.</p>
-      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Kaj iščeš?"></label>
+      <p class="eyebrow">RAZIÅ ÄŒI KOLEDO</p><h1>Iskanje</h1>
+      <p class="page-intro">PoiÅ¡Äi datum, praznik, rastlino ali temo.</p>
+      <label class="search-box"><span>âŒ•</span><input id="searchInput" type="search" placeholder="Kaj iÅ¡ÄeÅ¡?"></label>
       <p class="search-hint" id="searchHint">Iskanje bomo povezali z vsebino Koleda.</p>
     </section>
     <section id="eventsPage" class="page simple-page">
       <p class="eyebrow">KOLEDAR DOGODKOV</p><h1>Dogodki</h1>
       <p class="page-intro">Prazniki, godovi, naravni prehodi in pomembni dnevi leta.</p>
-      <div class="event-row"><span class="event-symbol">✦</span><div><strong>Barbara</strong><small>4. december · praznik</small></div></div>
-      <div class="event-row"><span class="event-symbol">☼</span><div><strong>Zimski sončni obrat</strong><small>21. december · letni cikel</small></div></div>
+      <div class="event-row"><span class="event-symbol">âœ¦</span><div><strong>Barbara</strong><small>4. december Â· praznik</small></div></div>
+      <div class="event-row"><span class="event-symbol">â˜¼</span><div><strong>Zimski sonÄni obrat</strong><small>21. december Â· letni cikel</small></div></div>
     </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Glavna navigacija">
     <button class="nav-button selected" data-page="home" aria-label="Domov">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 14.5 16 4l12.5 10.5v13H19v-8h-6v8H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.5 14.5 16 2.5l14.5 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 21 24 7l17 14v20H29V28H19v13H7Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
     </button>
     <button class="nav-button" data-page="moon" aria-label="Luna">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22.7 23.4A12.2 12.2 0 0 1 8.6 8.1a12.8 12.8 0 1 0 14.1 15.3Z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31.8 37.2A18.2 18.2 0 0 1 10.7 14.1 18.8 18.8 0 1 0 31.8 37.2Z" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="nav-button" data-page="articles" aria-label="Izročilo">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15.5 2.5c0 8-3.5 11.5-11.5 11.5 8 0 11.5 3.5 11.5 11.5 0-8 3.5-11.5 11.5-11.5-8 0-11.5-3.5-11.5-11.5Z" fill="currentColor"/><path d="M27 21c0 4-1.7 5.7-5.7 5.7 4 0 5.7 1.7 5.7 5.7 0-4 1.7-5.7 5.7-5.7-4 0-5.7-1.7-5.7-5.7Z" fill="currentColor"/></svg>
+    <button class="nav-button" data-page="articles" aria-label="IzroÄilo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c0 14-6 20-20 20 14 0 20 6 20 20 0-14 6-20 20-20C30 24 24 18 24 4Z" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></svg>
     </button>
     <button class="nav-button" data-page="search" aria-label="Iskanje">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.8" cy="13.8" r="9.3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="m20.7 20.7 8 8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13.5" fill="none" stroke="currentColor" stroke-width="3.1"/><path d="m31 31 11 11" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/></svg>
     </button>
     <button class="nav-button" data-page="events" aria-label="Dogodki">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6.5" width="24" height="22" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v7M22 3v7M4 12h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m16 16 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="32" rx="3.5" fill="none" stroke="currentColor" stroke-width="3.1"/><path d="M15 5v10M33 5v10M7 19h34" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/><path d="m24 24 2.3 4.7 5.2.7-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.7 5.2-.7Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>
     </button>
   </nav>
 
