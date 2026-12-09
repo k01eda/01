@@ -1,25 +1,27 @@
-// ------------------------------------------------------------
-// KOLEDIN TOK OBJAV
-// Vsako objavo urejaš posebej v seznamu contentSets spodaj.
-// Za novo objavo dodaj nov objekt v posts: [...]. Ne spreminjaj
-// funkcij za navigacijo, če želiš ohraniti koledar in datume.
-// ------------------------------------------------------------
-
 const monthNames = ['januar','februar','marec','april','maj','junij','julij','avgust','september','oktober','november','december'];
 const weekdayNames = ['Nedelja','Ponedeljek','Torek','Sreda','Četrtek','Petek','Sobota'];
 const shortWeekdays = ['Ned','Pon','Tor','Sre','Čet','Pet','Sob'];
 const calendarStart = new Date(2026, 11, 1);
 calendarStart.setHours(0, 0, 0, 0);
 
-// Vsak contentSet predstavlja en dan v trenutnem tritedenskem vzorcu.
-// Vsaka objava je svoj ločen večvrstični objekt.
-// Za dodajanje objave kopiraj en objekt iz posts in spremeni njegove podatke.
+// ------------------------------------------------------------
+// OBJAVE
+// Vsaka objava je samostojen blok.
+// Za novo objavo kopiraj celoten objekt znotraj posts: [...]
+// in spremeni njegove podatke.
+//
+// Polja:
+// id, category, showCategory, icon, title, lead, text,
+// bullets, image, imageAlt, imageSide, readMore
+// ------------------------------------------------------------
+
 const contentSets = [
   {
     posts: [
       {
         id: 'luna',
         category: 'Luna',
+        showCategory: false,
         icon: '☾',
         title: 'Upadajoča luna',
         text: 'Čas za umiritev, čiščenje in zaključevanje.',
@@ -40,6 +42,7 @@ const contentSets = [
         text: 'Barbara varuje dom, prinaša svetlobo v zimo in spominja na moč narave.',
         image: 'images/lantern.jpg',
         imageAlt: 'Prižgana sveča v zimski laterni',
+        imageSide: 'right',
         readMore: true
       },
       {
@@ -58,6 +61,7 @@ const contentSets = [
       {
         id: 'luna',
         category: 'Luna',
+        showCategory: false,
         icon: '☾',
         title: 'Lunin počitek',
         text: 'Čas za počasnejši ritem in opazovanje.',
@@ -78,6 +82,7 @@ const contentSets = [
         text: 'Zimski dnevi vabijo k pripovedovanju zgodb, druženju in ohranjanju spomina.',
         image: 'images/lantern.jpg',
         imageAlt: 'Prižgana sveča v zimski laterni',
+        imageSide: 'right',
         readMore: true
       },
       {
@@ -96,6 +101,7 @@ const contentSets = [
       {
         id: 'luna',
         category: 'Luna',
+        showCategory: false,
         icon: '☾',
         title: 'Čas notranje rasti',
         text: 'Obdobje načrtovanja in nežne priprave.',
@@ -116,6 +122,7 @@ const contentSets = [
         text: 'Majhni domači običaji povezujejo ljudi z letnim časom in skupnostjo.',
         image: 'images/lantern.jpg',
         imageAlt: 'Prižgana sveča v zimski laterni',
+        imageSide: 'right',
         readMore: true
       },
       {
@@ -131,170 +138,136 @@ const contentSets = [
   }
 ];
 
-const imageFiles = ['images/berries.jpg'];
+const imageFiles = ['images/berries.jpg','images/cabin.jpg','images/lantern.jpg','images/leaves.jpg'];
+
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
 const futureBatchSize = 30;
 const initialFutureDays = 45;
 
-const REACTION_STORAGE_KEY = 'koleda-post-reactions-v1';
 
-function readSavedReactions() {
+// ------------------------------------------------------------
+// ODZIVI IN DELJENJE
+// Odzivi se za zdaj shranjujejo lokalno v brskalniku.
+// Skupno štetje med obiskovalci zahteva poznejšo povezavo
+// s Supabase.
+// ------------------------------------------------------------
+
+const reactionStorageKey = 'koleda-post-reactions-v1';
+
+function readPostReactions() {
   try {
-    return JSON.parse(localStorage.getItem(REACTION_STORAGE_KEY) || '{}');
+    return JSON.parse(localStorage.getItem(reactionStorageKey) || '{}') || {};
   } catch {
     return {};
   }
 }
 
-function savePostReaction(postKey, reaction) {
-  const reactions = readSavedReactions();
+function renderPostActions(postKey) {
+  const selected = readPostReactions()[postKey] || '';
 
-  if (reactions[postKey] === reaction) {
-    delete reactions[postKey];
-  } else {
-    reactions[postKey] = reaction;
-  }
+  const reactions = [
+    { value: 'heart', symbol: '♥', label: 'Srce' },
+    { value: 'diamond', symbol: '♦', label: 'Karo' },
+    { value: 'club', symbol: '♣', label: 'Križ' }
+  ];
 
-  try {
-    localStorage.setItem(REACTION_STORAGE_KEY, JSON.stringify(reactions));
-  } catch {
-    // Če brskalnik ne dovoli shranjevanja, gumbi še vedno delujejo do osvežitve.
-  }
+  return `
+    <div class="card-actions" aria-label="Odzivi in deljenje">
+      ${reactions.map(reaction => `
+        <button type="button"
+          class="action reaction-button${selected === reaction.value ? ' is-selected' : ''}"
+          data-reaction="${reaction.value}"
+          aria-label="${reaction.label}"
+          aria-pressed="${selected === reaction.value ? 'true' : 'false'}"
+          title="${reaction.label}">${reaction.symbol}</button>
+      `).join('')}
 
-  return reactions[postKey] || null;
+      <button type="button"
+        class="action share-button"
+        data-share-post="${postKey}"
+        aria-label="Deli povezavo do objave"
+        title="Deli povezavo"
+        style="margin-left:auto">↗</button>
+
+      <span class="share-feedback" aria-live="polite"></span>
+    </div>`;
 }
 
-function postElementId(dateKey, postId) {
-  return `objava-${dateKey}-${postId}`;
-}
 
-function renderPost(post, dateKey, index) {
-  const postId = postElementId(dateKey, post.id);
-  const savedReaction = readSavedReactions()[`${dateKey}-${post.id}`] || '';
+// ------------------------------------------------------------
+// PRIKAZ POSAMEZNE OBJAVE
+// ------------------------------------------------------------
 
-  const bullets = post.bullets && post.bullets.length
-    ? `<ul class="tips">${post.bullets.map(item => `<li>${item}</li>`).join('')}</ul>`
+function renderPost(post, dateKey) {
+  const postKey = `${dateKey}-${post.id}`;
+
+  const category = post.category && post.showCategory !== false
+    ? `<p class="eyebrow">${post.category}</p>`
     : '';
+
+  const title = category
+    ? `<div class="card-heading"><span class="symbol">${post.icon || ''}</span><div>${category}<h2>${post.title || ''}</h2></div></div>`
+    : `<div class="card-heading"><span class="symbol">${post.icon || ''}</span><h2>${post.title || ''}</h2></div>`;
 
   const lead = post.lead
     ? `<p class="lead">${post.lead}</p>`
     : '';
 
-  const readMore = post.readMore
-    ? '<button class="read-more" type="button">Preberi več&nbsp; →</button>'
+  const bullets = post.bullets && post.bullets.length
+    ? `<ul class="tips">${post.bullets.map(item => `<li>${item}</li>`).join('')}</ul>`
     : '';
 
-  const actions = `
-    <div class="post-actions" aria-label="Odzivi in deljenje">
-      <div class="post-reactions">
-        <button class="post-reaction${savedReaction === 'heart' ? ' is-selected' : ''}" type="button" data-reaction="heart" aria-label="Srce" aria-pressed="${savedReaction === 'heart'}" title="Srce">♥</button>
-        <button class="post-reaction${savedReaction === 'diamond' ? ' is-selected' : ''}" type="button" data-reaction="diamond" aria-label="Karo" aria-pressed="${savedReaction === 'diamond'}" title="Karo">♦</button>
-        <button class="post-reaction${savedReaction === 'club' ? ' is-selected' : ''}" type="button" data-reaction="club" aria-label="Križ" aria-pressed="${savedReaction === 'club'}" title="Križ">♣</button>
-      </div>
-      <button class="post-share" type="button" data-share-post="${postId}" aria-label="Deli objavo" title="Deli objavo">↗</button>
-    </div>`;
+  const readMore = post.readMore
+    ? '<button class="read-more">Preberi več&nbsp; →</button>'
+    : '';
+
+  const image = `<img class="card-image" src="${post.image}" alt="${post.imageAlt || ''}">`;
+  const layout = post.imageSide === 'right' ? ' image-right' : '';
 
   return `
-    <article class="content-card${index % 2 === 1 ? ' image-right' : ''}" id="${postId}" data-post-key="${dateKey}-${post.id}">
-      <img class="card-image" src="${post.image}" alt="${post.imageAlt || ''}">
+    <article class="content-card${layout}" id="objava-${postKey}" data-post-key="${postKey}">
+      ${image}
       <div class="card-copy">
-        <div class="card-heading">
-          <span class="symbol">${post.icon || ''}</span>
-          <div>
-            <p class="eyebrow">${post.category || ''}</p>
-            <h2>${post.title || ''}</h2>
-          </div>
-        </div>
+        ${title}
         ${lead}
-        <p>${post.text || ''}</p>
+        ${post.text ? `<p>${post.text}</p>` : ''}
         ${bullets}
         ${readMore}
-        ${actions}
+        ${renderPostActions(postKey)}
       </div>
     </article>`;
 }
 
-function addPostActionStyles() {
-  if (document.getElementById('koleda-post-action-styles')) return;
 
-  const style = document.createElement('style');
-  style.id = 'koleda-post-action-styles';
+// ------------------------------------------------------------
+// DELOVANJE GUMBOV
+// ------------------------------------------------------------
 
-  style.textContent = `
-    .post-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      width: 100%;
-      margin-top: 22px;
-    }
-
-    .post-reactions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .post-actions button {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-      font: inherit;
-      line-height: 1;
-      padding: 5px 3px;
-      min-width: 28px;
-      min-height: 28px;
-    }
-
-    .post-reaction {
-      font-size: 21px !important;
-      opacity: .72;
-      transition: opacity .18s ease, transform .18s ease;
-    }
-
-    .post-reaction:hover {
-      opacity: 1;
-      transform: translateY(-1px);
-    }
-
-    .post-reaction.is-selected {
-      opacity: 1;
-      transform: scale(1.12);
-    }
-
-    .post-share {
-      margin-left: auto;
-      font-size: 23px !important;
-      opacity: .78;
-    }
-
-    .post-share:hover {
-      opacity: 1;
-    }
-
-    .content-card .post-actions {
-      flex: 0 0 100%;
-    }
-  `;
-
-  document.head.appendChild(style);
-}
-
-function handlePostActionClick(event) {
-  const reactionButton = event.target.closest('[data-reaction]');
+function handlePostActions(event) {
+  const reactionButton = event.target.closest('.reaction-button');
 
   if (reactionButton) {
     const card = reactionButton.closest('[data-post-key]');
     if (!card) return;
 
-    const reaction = reactionButton.dataset.reaction;
-    const selected = savePostReaction(card.dataset.postKey, reaction);
+    const reactions = readPostReactions();
+    const postKey = card.dataset.postKey;
+    const value = reactionButton.dataset.reaction;
 
-    card.querySelectorAll('[data-reaction]').forEach(button => {
-      const active = button.dataset.reaction === selected;
+    if (reactions[postKey] === value) {
+      delete reactions[postKey];
+    } else {
+      reactions[postKey] = value;
+    }
+
+    try {
+      localStorage.setItem(reactionStorageKey, JSON.stringify(reactions));
+    } catch {
+      // Če lokalno shranjevanje ni na voljo, se odziv prikaže do osvežitve.
+    }
+
+    card.querySelectorAll('.reaction-button').forEach(button => {
+      const active = reactions[postKey] === button.dataset.reaction;
       button.classList.toggle('is-selected', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
@@ -302,44 +275,45 @@ function handlePostActionClick(event) {
     return;
   }
 
-  const shareButton = event.target.closest('[data-share-post]');
+  const shareButton = event.target.closest('.share-button');
+  if (!shareButton) return;
 
-  if (shareButton) {
-    const postId = shareButton.dataset.sharePost;
-    const post = document.getElementById(postId);
-    if (!post) return;
+  const postKey = shareButton.dataset.sharePost;
+  const card = document.getElementById(`objava-${postKey}`);
+  if (!card) return;
 
-    const url = new URL(window.location.href);
-    url.hash = postId;
+  const url = new URL(window.location.href);
+  url.hash = `objava-${postKey}`;
 
-    const shareData = {
-      title: post.querySelector('h2')?.textContent || 'Koleda',
-      text: post.querySelector('p:not(.eyebrow)')?.textContent || 'Objava na Koledi',
-      url: url.toString()
-    };
+  const shareData = {
+    title: card.querySelector('h2')?.textContent || 'Koleda',
+    text: card.querySelector('.card-copy > p')?.textContent || 'Objava na Koledi',
+    url: url.toString()
+  };
 
-    if (navigator.share) {
-      navigator.share(shareData).catch(() => {});
-    } else if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(shareData.url).then(() => {
-        shareButton.classList.add('is-copied');
-        shareButton.setAttribute('aria-label', 'Povezava kopirana');
-        shareButton.title = 'Povezava kopirana';
-      }).catch(() => window.prompt('Kopiraj povezavo do objave:', shareData.url));
-    } else {
-      window.prompt('Kopiraj povezavo do objave:', shareData.url);
-    }
+  if (navigator.share) {
+    navigator.share(shareData).catch(() => {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareData.url).then(() => {
+      const feedback = card.querySelector('.share-feedback');
+      if (feedback) feedback.textContent = 'Povezava kopirana';
+    }).catch(() => window.prompt('Kopiraj povezavo do objave:', shareData.url));
+  } else {
+    window.prompt('Kopiraj povezavo do objave:', shareData.url);
   }
 }
 
+
+// ------------------------------------------------------------
+// ODPIRANJE OBJAVE IZ POVEZAVE
+// ------------------------------------------------------------
+
 function openSharedPostFromHash() {
   const match = window.location.hash.match(/^#objava-(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)$/i);
-
   if (!match || !loadedDays) return false;
 
-  const [, dateKey] = match;
+  const dateKey = match[1];
   const offset = offsetForKey(dateKey);
-
   if (!Number.isFinite(offset) || offset < 0) return false;
 
   let maxLoaded = -1;
@@ -356,7 +330,10 @@ function openSharedPostFromHash() {
   const target = document.getElementById(`objava-${dateKey}-${match[2]}`);
   if (!target) return false;
 
-  showPageRef('home');
+  if (!document.getElementById('homePage').classList.contains('active')) {
+    showPageRef('home');
+  }
+
   updateChipSelection(dateKey);
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -371,6 +348,12 @@ function openSharedPostFromHash() {
 
   return true;
 }
+
+
+// ------------------------------------------------------------
+// DATUMI IN NAVIGACIJA
+// Spodnji del je ohranjen iz izvirne datoteke.
+// ------------------------------------------------------------
 
 function keyOf(date) {
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
@@ -394,7 +377,6 @@ function formatChip(date) {
 function makeDay(offset) {
   const date = dateAtOffset(offset);
   const key = keyOf(date);
-
   const set = contentSets[((offset % contentSets.length) + contentSets.length) % contentSets.length];
 
   const section = document.createElement('section');
@@ -412,7 +394,7 @@ function makeDay(offset) {
         <div class="hero-underline"></div>
       </div>
     </article>
-    ${set.posts.map((post, index) => renderPost(post, key, index)).join('')}
+    ${set.posts.map(post => renderPost(post, key)).join('')}
   `;
 
   loadedDays.set(key, section);
@@ -420,7 +402,7 @@ function makeDay(offset) {
 }
 
 function appendDays(start, count) {
-  for (let i = start; i < start + count; i++) {
+  for (let i=start; i<start+count; i++) {
     const key = keyOf(dateAtOffset(i));
     if (!loadedDays.has(key)) stream.appendChild(makeDay(i));
   }
@@ -501,7 +483,6 @@ function createDateChip(date) {
 
 function renderDateNav(today) {
   dateNav.innerHTML = '';
-
   firstNavDate = new Date(today);
   firstNavDate.setDate(firstNavDate.getDate() + 1 + initialFutureDays);
 
@@ -519,11 +500,10 @@ function renderDateNav(today) {
 function prependFutureDates() {
   const oldWidth = dateNav.scrollWidth;
   const fragment = document.createDocumentFragment();
-
   const batchStart = new Date(firstNavDate);
   batchStart.setDate(batchStart.getDate() + futureBatchSize);
 
-  for (let i = 0; i < futureBatchSize; i++) {
+  for (let i=0; i<futureBatchSize; i++) {
     const date = new Date(batchStart);
     date.setDate(batchStart.getDate() - i);
     fragment.appendChild(createDateChip(date));
@@ -555,7 +535,6 @@ function updateActiveDateFromScroll() {
 
   const header = document.querySelector('.topbar');
   const anchor = (header?.getBoundingClientRect().bottom ?? 0) + 24;
-
   let current = sections[0];
 
   for (const section of sections) {
@@ -583,7 +562,6 @@ export function openHomeToday() {
 
   const key = keyOf(today);
   const offset = offsetForKey(key);
-
   if (offset < 0) return;
 
   let maxLoaded = -1;
@@ -625,15 +603,13 @@ export function initHome({showPage}) {
   loadedDays = new Map();
   loading = false;
 
-  addPostActionStyles();
-  stream.addEventListener('click', handlePostActionClick);
+  stream.addEventListener('click', handlePostActions);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   selectedChipKey = keyOf(today);
 
   const todayOffset = offsetForKey(selectedChipKey);
-
   appendDays(0, Math.max(15, todayOffset + 8));
   renderDateNav(today);
 
@@ -647,7 +623,6 @@ export function initHome({showPage}) {
     }
 
     const chip = event.target.closest('.date-chip');
-
     if (!chip || !dateNav.contains(chip)) return;
 
     event.preventDefault();
@@ -659,7 +634,7 @@ export function initHome({showPage}) {
   sectionObserver = new IntersectionObserver(updateActiveDateFromScroll, {
     root: null,
     rootMargin: '-125px 0px -65% 0px',
-    threshold: [0, .1, .25, .5]
+    threshold: [0,.1,.25,.5]
   });
 
   observeSections();
@@ -732,9 +707,7 @@ export function initHome({showPage}) {
       dateNav.classList.add('is-dragging');
     }
 
-    if (dragging) {
-      dateNav.scrollLeft = dragStartScroll - distance;
-    }
+    if (dragging) dateNav.scrollLeft = dragStartScroll - distance;
   });
 
   function stopDrag() {
@@ -765,8 +738,3 @@ export function initHome({showPage}) {
     if (!openSharedPostFromHash()) openHomeToday();
   }));
 }
-
-
-
-Kako boš pozneje dodajal objave?
-V kodi poišči const contentSets. Vsaka objava je samostojen blok med { in }. Primer nove objave:
