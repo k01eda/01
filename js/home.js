@@ -3,12 +3,12 @@ const weekdayNames = ['Nedelja','Ponedeljek','Torek','Sreda','Četrtek','Petek',
 const shortWeekdays = ['Ned','Pon','Tor','Sre','Čet','Pet','Sob'];
 const calendarStart = new Date(2026, 11, 1);
 calendarStart.setHours(0, 0, 0, 0);
-const contentSets = [
-  { moon:'Upadajoča luna', moonText:'Čas za umiritev, čiščenje in zaključevanje.', tips:['Zaključi projekte.','Očisti dom in misli.','Spusti, kar ne rabiš več.'], holiday:'Barbara', holidayLead:'Dan luči in varstva pred strelo.', holidayText:'Barbara varuje dom, prinaša svetlobo v zimo in spominja na moč narave.', nature:'Rastline v zimi', natureText:'Rastline se umirjajo, drevesa odvržejo zadnje liste. V zemlji se nabira moč za novo pomlad.' },
-  { moon:'Lunin počitek', moonText:'Čas za počasnejši ritem in opazovanje.', tips:['Vzemi si čas zase.','Uredi misli in prostor.','Opazuj spremembe v naravi.'], holiday:'Zimski spomin', holidayLead:'Dan tišine in domačega ognja.', holidayText:'Zimski dnevi vabijo k pripovedovanju zgodb, druženju in ohranjanju spomina.', nature:'Zimski gozd', natureText:'Narava varčuje z močmi. Živali iščejo zavetje, semena in korenine počivajo.' },
-  { moon:'Čas notranje rasti', moonText:'Obdobje načrtovanja in nežne priprave.', tips:['Zapiši nove zamisli.','Pripravi prostor za spremembe.','Ohrani miren ritem.'], holiday:'Drobni običaji', holidayLead:'Svetloba v najdaljših nočeh.', holidayText:'Majhni domači običaji povezujejo ljudi z letnim časom in skupnostjo.', nature:'Sledi zime', natureText:'Slana, led in kratki dnevi oblikujejo pokrajino. Življenje se nadaljuje tudi v mirovanju.' }
+// Objave so zapisane ločeno. Novo objavo lahko dodaš kot nov objekt v seznam.
+// Za zdaj je vključena samo objava z datumom.
+const posts = [
+  { id: 'date', type: 'date' }
 ];
-const imageFiles = ['images/berries.jpg','images/cabin.jpg','images/lantern.jpg','images/leaves.jpg'];
+
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
 const futureBatchSize = 30;
 const initialFutureDays = 45;
@@ -18,17 +18,29 @@ function offsetForKey(key) { const [y,m,d] = key.split('-').map(Number); return 
 function dateAtOffset(offset) { const date = new Date(calendarStart); date.setDate(calendarStart.getDate()+offset); return date; }
 function formatChip(date) { return `${shortWeekdays[date.getDay()]}|${date.getDate()}. ${monthNames[date.getMonth()].slice(0,3)}`; }
 
+function renderPost(post, date) {
+  if (post.type === 'date') {
+    return `
+      <article class="date-post">
+        <p class="date-weekday">${weekdayNames[date.getDay()]}</p>
+        <h1>${date.getDate()}. ${monthNames[date.getMonth()]} ${date.getFullYear()}</h1>
+      </article>`;
+  }
+
+  return '';
+}
+
 function makeDay(offset) {
   const date = dateAtOffset(offset);
   const key = keyOf(date);
-  const set = contentSets[((offset % contentSets.length) + contentSets.length) % contentSets.length];
   const section = document.createElement('section');
-  section.className = 'day-section'; section.id = `day-${key}`; section.dataset.date = key; section.dataset.offset = offset;
-  section.innerHTML = `
-    <article class="day-hero"><img src="${imageFiles[0]}" alt="Zimske jagode, prekrite s slano"><div class="hero-copy"><p class="hero-kicker">${weekdayNames[date.getDay()]}</p><h1>${date.getDate()}. ${monthNames[date.getMonth()]} ${date.getFullYear()}</h1><div class="hero-underline"></div></div></article>
-    <article class="content-card"><img class="card-image" src="${imageFiles[1]}" alt="Zimska koča v zasneženem gozdu"><div class="card-copy"><div class="card-heading"><span class="symbol">☾</span><h2>${set.moon}</h2></div><p>${set.moonText}</p><ul class="tips">${set.tips.map(item => `<li>${item}</li>`).join('')}</ul><div class="card-actions"><button class="action" aria-label="Všeč mi je">♡</button><button class="action" aria-label="Komentiraj">⌕</button><button class="action" aria-label="Shrani">♧</button><button class="action" aria-label="Deli">↗</button></div></div></article>
-    <article class="content-card image-right"><img class="card-image" src="${imageFiles[2]}" alt="Prižgana sveča v zimski laterni"><div class="card-copy"><div class="card-heading"><span class="symbol">▣</span><div><p class="eyebrow">Praznik</p><h2>${set.holiday}</h2></div></div><p class="lead">${set.holidayLead}</p><p>${set.holidayText}</p><button class="read-more">Preberi več&nbsp; →</button></div></article>
-    <article class="content-card"><img class="card-image" src="${imageFiles[3]}" alt="Z listjem in slano prekrita veja"><div class="card-copy"><div class="card-heading"><span class="symbol">❧</span><div><p class="eyebrow">V naravi</p><h2>${set.nature}</h2></div></div><p>${set.natureText}</p><div class="card-actions"><button class="action" aria-label="Všeč mi je">♡</button><button class="action" aria-label="Komentiraj">⌕</button><button class="action" aria-label="Deli">➤</button><button class="action" aria-label="Shrani">♧</button></div></div></article>`;
+  section.className = 'day-section';
+  section.id = `day-${key}`;
+  section.dataset.date = key;
+  section.dataset.offset = offset;
+
+  section.innerHTML = posts.map(post => renderPost(post, date)).join('');
+
   loadedDays.set(key, section);
   return section;
 }
