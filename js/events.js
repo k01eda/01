@@ -2,7 +2,20 @@
 // Za dodajanje dogodka kopiraj en objekt v seznam events in spremeni podatke.
 
 export const events = [
-     {
+  {
+    name: 'FILM: DREVESA IN DRUGA PREPLETANJA - dokumentarec',
+    date: '2026-12-12',
+    endDate: '2026-01-10',
+    dateLabel: 'december/januar',
+    time: '',
+    subtitle: 'Dokumentarni film Drevesa in druga prepletanja (Trees and Other Entanglements, 2023) režiserke Irene Taylor na poetičen način raziskuje globoko, simbiotično povezavo med ljudmi in drevesi.',
+    organizer: '',
+    location: 'HBO MAX',
+    registration: '',
+    link: 'https://www.hbomax.com/si/en/movie/612a670f-b49e-47ad-87f1-8a7618bb033d',
+    symbol: '🎬'
+  },
+  {
     name: 'MIKLAVŽ - čas dobrote',
     date: '2026-12-06',
     dateLabel: '6. december 2026',
@@ -14,7 +27,7 @@ export const events = [
     link: '',
     symbol: '🎁'
   },
-      {
+  {
     name: 'LUCIJA - čas luči',
     date: '2026-12-13',
     dateLabel: '13. december 2026',
@@ -69,7 +82,7 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: 'https://forms.gle/3ahu35Es7q2Fb4576',
     symbol: '☀️'
   },
-    {
+  {
     name: 'ZIMSKI SOLSTICIJ - čas ponovnega rojstva sonca',
     date: '2026-12-21',
     dateLabel: '21. december 2026',
@@ -81,7 +94,7 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '☀️'
   },
-    {
+  {
     name: 'SVETI VEČER - čas družinske povezanosti',
     date: '2026-12-24',
     dateLabel: '24. december 2026',
@@ -105,7 +118,7 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '🎄'
   },
-   {
+  {
     name: 'DAN SAMOSTOJNOSTI IN ENOTNOSTI, dela prost dan',
     date: '2026-12-26',
     dateLabel: '26. december 2026',
@@ -117,7 +130,20 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '🎈'
   },
-        {
+       {
+    name: 'FILM: TIHA MILOST, drama',
+    date: '2026-12-28',
+    endDate: '2027-01-15',
+    dateLabel: 'december/januar',
+    time: '',
+    subtitle: 'Uspešna italijanska odvetnica slovenskega rodu Nadja se po letih odsotnosti vrne v domačo vas ob slovensko-italijanski meji, da bi se poslovila od umirajoče babice. V objemu tesno povezane skupnosti se sooči z razpetostjo med dvema kulturama, starodavnimi običaji in dolgo zakopanimi družinskimi skrivnostmi.',
+    organizer: '',
+    location: 'v kinu',
+    registration: '',
+    link: 'https://fivia.si/index.php/movie/tiha-milost/',
+    symbol: '🎬'
+  },
+  {
     name: 'SILVESTROVO IN DEDEK MRAZ - čas obdarovanja in veselja',
     date: '2026-12-31',
     dateLabel: '31. december 2026',
@@ -129,7 +155,7 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '🥂'
   },
-     {
+  {
     name: 'NOVO LETO, dela prost dan',
     date: '2027-01-01',
     dateLabel: '1. januar 2027',
@@ -141,7 +167,7 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '🎈'
   },
-       {
+  {
     name: 'NOVO LETO, dela prost dan',
     date: '2027-01-02',
     dateLabel: '2. januar 2027',
@@ -153,7 +179,7 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '🎈'
   },
-         {
+  {
     name: 'SVETI TRIJE KRALJI - čas modrosti in darov (zlato, kadilo in dišeča smola)',
     date: '2027-01-06',
     dateLabel: '6. januar 2027',
@@ -247,8 +273,16 @@ export function initEvents() {
 
   events
     .map((event, index) => ({ event, index, date: eventDateValue(event) }))
-    // Prikaži samo današnje in prihodnje dogodke.
-    .filter(item => item.date && item.date >= today)
+    // Večdnevni dogodek ostane prikazan do vključno končnega datuma.
+    .filter(item => {
+      if (!item.date) return false;
+
+      const endDate = item.event.endDate
+        ? eventDateValue({ date: item.event.endDate })
+        : item.date;
+
+      return endDate && endDate >= today;
+    })
     // Pri enakem datumu ohrani vrstni red iz seznama.
     .sort((a, b) => a.date - b.date || a.index - b.index)
     .forEach(({ event }) => {
