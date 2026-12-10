@@ -17,7 +17,25 @@ const posts = [
   { id: 'proverb-20261209', type: 'proverb', date: '2026-12-09', text: 'Če volkovi tulijo in se približujejo hišam, prihaja mraz.', source: '- latvijski' },
   { id: 'proverb-20261210', type: 'proverb', date: '2026-12-10', text: 'Rdeče nebo ob sončnem zahodu napoveduje veter in sneg.', source: '- madžarski' },
   { id: 'proverb-20261211', type: 'proverb', date: '2026-12-11', text: 'Kdor drugemu jamo koplje, sam vanjo pade.', source: '- slovenski pregovor' },
-  {
+  
+  { id: 'proverb-20261212', type: 'proverb', date: '2026-12-12', text: 'Grudna mraz in sneg, žita dosti prek in prek.', source: '- slovenski' },
+  { id: 'proverb-20261213', type: 'proverb', date: '2026-12-13', text: 'Kakršni so dnevi od Lucije do božiča, taki bodo meseci prihodnjega leta.', source: '- slovenski' },
+  { id: 'proverb-20261214', type: 'proverb', date: '2026-12-14', text: 'Kadar v adventu jug hladi, drugo leto dosti sadja rodi.', source: '- slovenski' },
+  { id: 'proverb-20261215', type: 'proverb', date: '2026-12-15', text: 'Grom in blisk o zimskih kvatrih, huda zima bo pri vratih.', source: '- slovenski' },
+  { id: 'proverb-20261216', type: 'proverb', date: '2026-12-16', text: 'Tančica svete Albíne prekrije doline – napoveduje slano in zmrzal.', source: '- slovaški' },
+  { id: 'proverb-20261217', type: 'proverb', date: '2026-12-17', text: 'Zima rada z repom bije, če dolgo sonce sije.', source: '- slovenski' },
+  { id: 'proverb-20261218', type: 'proverb', date: '2026-12-18', text: 'Ako se zmrzlina grudna ne otaja, še prosinca hujši mraz postaja.', source: '- slovenski' },
+  { id: 'proverb-20261219', type: 'proverb', date: '2026-12-19', text: 'Mrzel december in veliko snega obetata rodovitno leto.', source: '- poljski' },
+  { id: 'proverb-20261220', type: 'proverb', date: '2026-12-20', text: 'Če je na Makarejev dan lepo vreme, bo ves januar hladen.', source: '- poljski' },
+  { id: 'proverb-20261221', type: 'proverb', date: '2026-12-21', text: 'O Tomažu vetra suho petje, suha pomlad, sušno poletje.', source: '- slovenski' },
+  { id: 'proverb-20261222', type: 'proverb', date: '2026-12-22', text: 'Kakršno je vreme na Hanko do večera, takšna bo zima do pomladi.', source: '- ukrajinski' },
+  { id: 'proverb-20261223', type: 'proverb', date: '2026-12-23', text: 'Veliko dežja pred božičem, po sv. Janezu ne bo kruha.', source: '- nemški' },
+  { id: 'proverb-20261224', type: 'proverb', date: '2026-12-24', text: 'Če na sveti večer voda kaplja s strehe, se bo zima še dolgo vlekla.', source: '- poljski' },
+  { id: 'proverb-20261225', type: 'proverb', date: '2026-12-25', text: 'Zelen božič, bela velika noč.', source: '- slovenski' },
+  { id: 'proverb-20261226', type: 'proverb', date: '2026-12-26', text: 'Če Štefana burja prinese, vinogradniku pridelek odnese.', source: '- slovenski' }
+];
+
+{
     id: 'moon-20261210',
     type: 'moon',
     date: '2026-12-10',
@@ -57,22 +75,6 @@ const posts = [
     bad: 'Manj primeren za: rutino, posesivnost, omejevanje svobode in zapiranje pred novostmi.',
     plants: 'Ugodno: cvetlice, cvetne čebulice, sivka, brokoli in cvetača.',
   },
-  { id: 'proverb-20261212', type: 'proverb', date: '2026-12-12', text: 'Grudna mraz in sneg, žita dosti prek in prek.', source: '- slovenski' },
-  { id: 'proverb-20261213', type: 'proverb', date: '2026-12-13', text: 'Kakršni so dnevi od Lucije do božiča, taki bodo meseci prihodnjega leta.', source: '- slovenski' },
-  { id: 'proverb-20261214', type: 'proverb', date: '2026-12-14', text: 'Kadar v adventu jug hladi, drugo leto dosti sadja rodi.', source: '- slovenski' },
-  { id: 'proverb-20261215', type: 'proverb', date: '2026-12-15', text: 'Grom in blisk o zimskih kvatrih, huda zima bo pri vratih.', source: '- slovenski' },
-  { id: 'proverb-20261216', type: 'proverb', date: '2026-12-16', text: 'Tančica svete Albíne prekrije doline – napoveduje slano in zmrzal.', source: '- slovaški' },
-  { id: 'proverb-20261217', type: 'proverb', date: '2026-12-17', text: 'Zima rada z repom bije, če dolgo sonce sije.', source: '- slovenski' },
-  { id: 'proverb-20261218', type: 'proverb', date: '2026-12-18', text: 'Ako se zmrzlina grudna ne otaja, še prosinca hujši mraz postaja.', source: '- slovenski' },
-  { id: 'proverb-20261219', type: 'proverb', date: '2026-12-19', text: 'Mrzel december in veliko snega obetata rodovitno leto.', source: '- poljski' },
-  { id: 'proverb-20261220', type: 'proverb', date: '2026-12-20', text: 'Če je na Makarejev dan lepo vreme, bo ves januar hladen.', source: '- poljski' },
-  { id: 'proverb-20261221', type: 'proverb', date: '2026-12-21', text: 'O Tomažu vetra suho petje, suha pomlad, sušno poletje.', source: '- slovenski' },
-  { id: 'proverb-20261222', type: 'proverb', date: '2026-12-22', text: 'Kakršno je vreme na Hanko do večera, takšna bo zima do pomladi.', source: '- ukrajinski' },
-  { id: 'proverb-20261223', type: 'proverb', date: '2026-12-23', text: 'Veliko dežja pred božičem, po sv. Janezu ne bo kruha.', source: '- nemški' },
-  { id: 'proverb-20261224', type: 'proverb', date: '2026-12-24', text: 'Če na sveti večer voda kaplja s strehe, se bo zima še dolgo vlekla.', source: '- poljski' },
-  { id: 'proverb-20261225', type: 'proverb', date: '2026-12-25', text: 'Zelen božič, bela velika noč.', source: '- slovenski' },
-  { id: 'proverb-20261226', type: 'proverb', date: '2026-12-26', text: 'Če Štefana burja prinese, vinogradniku pridelek odnese.', source: '- slovenski' }
-];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
 const futureBatchSize = 30;
