@@ -3,17 +3,12 @@ const weekdayNames = ['Nedelja','Ponedeljek','Torek','Sreda','Četrtek','Petek',
 const shortWeekdays = ['Ned','Pon','Tor','Sre','Čet','Pet','Sob'];
 const calendarStart = new Date(2026, 11, 1);
 calendarStart.setHours(0, 0, 0, 0);
-// SLIKA IN STRAN ZGODBE ZA POSAMEZEN DATUM
-// Fotografiji shrani v mapo images z natanko takima imenoma.
-const dateContent = {
-  '2026-12-10': { image: 'images/berries.jpg', story: 'js/story/story10122026.html' },
-  '2026-12-11': { image: 'images/cabin.jpg', story: 'js/story/story11122026.html' }
-};
-
-// Vsak dan dobi svoj datumski box. Nove datume dodaj v dateContent.
+// Objave so zapisane ločeno. Novo objavo lahko dodaš kot nov objekt v seznam.
+// Vsaka objava je ločen zapis. Dodajanje novega pregovora zahteva samo nov objekt.
 const posts = [
   { id: 'date', type: 'date' },
-  { id: 'proverb-10122026', type: 'proverb' }
+  { id: 'proverb-10122026', type: 'proverb', date: '2026-12-10', text: 'Kdor preveč objemlje, premalo objame. Veliko še imajo ljudje, dovolj nikoli. Očeta do praga - sin tebe čez prag. Navada - druga natura.', source: '- slovenski pregovor' },
+  { id: 'proverb-12122026', type: 'proverb', date: '2026-12-12', text: 'Daleč od oči, daleč od srca. Dobrota je sirota.', source: '- slovenski pregovor' }
 ];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
@@ -27,36 +22,18 @@ function formatChip(date) { return `${shortWeekdays[date.getDay()]}|${date.getDa
 
 function renderPost(post, date) {
   if (post.type === 'date') {
-    const key = keyOf(date);
-    const content = dateContent[key] || {};
-    const background = content.image
-      ? `background-image: linear-gradient(90deg, rgba(15,20,13,.58), rgba(15,20,13,.12)), url('${content.image}')`
-      : 'background-image: linear-gradient(120deg, #66704b, #9a9b78)';
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const storyPage = content.story || `story${day}${month}${date.getFullYear()}.html`;
-
     return `
-      <article class="date-post" style="${background}">
-        <div class="date-post-copy">
-          <p class="date-weekday">${weekdayNames[date.getDay()]}</p>
-          <h1>${date.getDate()}. ${monthNames[date.getMonth()]} ${date.getFullYear()}</h1>
-        </div>
-        <a class="story-play" href="${storyPage}" aria-label="Odpri zgodbo za ${key}" title="Odpri zgodbo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.8v12.4L19 12 9 5.8Z" fill="currentColor"/></svg>
-        </a>
+      <article class="date-post">
+        <p class="date-weekday">${weekdayNames[date.getDay()]}</p>
+        <h1>${date.getDate()}. ${monthNames[date.getMonth()]} ${date.getFullYear()}</h1>
       </article>`;
   }
 
-  if (post.type === 'proverb') {
-    if (keyOf(date) !== '2026-12-10') return '';
-
+  if (post.type === 'proverb' && post.date === keyOf(date)) {
     return `
       <article class="proverb-post">
-        <div class="proverb-copy">
-          <p class="proverb-text">Kdor preveč objemlje, premalo objame. Veliko še imajo ljudje, dovolj nikoli. Očeta do praga - sin tebe čez prag. Navada - druga natura.</p>
-          <p class="proverb-source">- slovenski pregovor</p>
-        </div>
+        <p class="proverb-text">${post.text}</p>
+        <p class="proverb-source">${post.source}</p>
       </article>`;
   }
 
