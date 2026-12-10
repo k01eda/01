@@ -15,8 +15,8 @@ export const articles = [
     id: 'naloga-2026-12-10',
     date: '2026-12-10',
     type: 'homework-text',
-    title: 'DOMAČA NALOGA',
-    content: 'Zapišite eno pozitivno misel.',
+    title: 'DOMAČA NALOGA - pozitivne misli za lepši dan',
+    content: 'Zapiši eno pozitivno misel.',
     note: 'Besedilo bo objavljeno v koledarju.'
   },
   {
@@ -40,7 +40,7 @@ export const articles = [
     id: 'dogodek-2026-12-17',
     date: '2026-12-17',
     type: 'event',
-    title: 'DOGODEK',
+    title: 'DOMAČA NALOGA - poišči dogodek',
     content: 'Poišči dogodke, povezane s staroverstvom v svoji bližini ali raziščite, kateri staroverski filmi so na sporedu.',
     note: 'Predlog bo namenjen objavi v koledarju.'
   },
