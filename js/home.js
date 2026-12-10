@@ -16,6 +16,22 @@ const posts = [
   { id: 'proverb-20261209', type: 'proverb', date: '2026-12-09', text: 'Če volkovi tulijo in se približujejo hišam, prihaja mraz.', source: '- latvijski' },
   { id: 'proverb-20261210', type: 'proverb', date: '2026-12-10', text: 'Rdeče nebo ob sončnem zahodu napoveduje veter in sneg.', source: '- madžarski' },
   { id: 'proverb-20261211', type: 'proverb', date: '2026-12-11', text: 'Kdor drugemu jamo koplje, sam vanjo pade.', source: '- slovenski pregovor' },
+  {
+    id: 'moon-20261210',
+    type: 'moon',
+    date: '2026-12-10',
+    title: 'LUNA V STRELCU',
+    good: 'To je dober dan za tveganja, izzive, tekmovanja, šport, igre, prošnje, usluge, užitke.',
+    bad: 'To je slab dan za materialne zadeve, podpis pogodbe, organiziranje, kirurške posege.'
+  },
+  {
+    id: 'moon-20261211',
+    type: 'moon',
+    date: '2026-12-11',
+    title: 'LUNA V STRELCU',
+    good: 'To je dober dan za naporno in težaško delo, poslovni sestanek, obisk starejših in avtoritativnih.',
+    bad: 'To je slab dan za zabave, prošnje, umske dejavnosti, ljubezen.'
+  },
   { id: 'proverb-20261212', type: 'proverb', date: '2026-12-12', text: 'Grudna mraz in sneg, žita dosti prek in prek.', source: '- slovenski' },
   { id: 'proverb-20261213', type: 'proverb', date: '2026-12-13', text: 'Kakršni so dnevi od Lucije do božiča, taki bodo meseci prihodnjega leta.', source: '- slovenski' },
   { id: 'proverb-20261214', type: 'proverb', date: '2026-12-14', text: 'Kadar v adventu jug hladi, drugo leto dosti sadja rodi.', source: '- slovenski' },
@@ -52,6 +68,36 @@ function renderPost(post, date) {
           <p style="margin:0; text-align:right; font-size:clamp(14px, 1.6vw, 18px); line-height:1.4; font-weight:400; color:#888;">${post.source}</p>
         </div>
       </article>`;
+  }
+
+  if (post.type === 'moon') {
+    if (post.date !== keyOf(date)) return '';
+
+    return `
+      <article class="date-post moon-post" style="display:flex; flex-direction:row; padding:0; overflow:hidden; background:#fff; color:#222; min-height:260px; margin-top:0;">
+        <div style="width:50%; flex:0 0 50%; overflow:hidden;">
+          <img src="images/luna.jpg" alt="Luna" style="display:block; width:100%; height:100%; min-height:260px; object-fit:cover;">
+        </div>
+        <div style="width:50%; box-sizing:border-box; padding:26px 30px; display:flex; flex-direction:column; justify-content:center; gap:18px;">
+          <h2 style="margin:0 0 4px; font-size:clamp(18px, 2vw, 25px); letter-spacing:1px;">${post.title}</h2>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:23px; flex-shrink:0;">😊</span>
+            <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.good}</p>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:23px; flex-shrink:0;">😞</span>
+            <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.bad}</p>
+          </div>
+        </div>
+      </article>
+      <style>
+        @media (max-width:600px) {
+          .moon-post { flex-direction:column !important; }
+          .moon-post > div { width:100% !important; flex-basis:auto !important; }
+          .moon-post img { height:190px !important; min-height:190px !important; }
+          .moon-post > div:last-child { padding:22px !important; }
+        }
+      </style>`;
   }
 
   if (post.type === 'date') {
