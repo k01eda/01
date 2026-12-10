@@ -17,7 +17,7 @@ export const events = [
     name: 'PRAZNOVANJE zimskega solsticija po starem',
     date: '2026-12-20',
     dateLabel: '20. december 2026',
-    time: '',
+    time: '16:00',
     subtitle: '',
     organizer: 'Skupnost Zora',
     location: 'Dobrovlje pri Mozirju',
@@ -25,8 +25,25 @@ export const events = [
     link: 'https://zora-aurora.com/?page_id=1639',
     symbol: '✦'
   },
-  { name: 'Barbara', date: '2026-12-04', dateLabel: '4. december', type: 'praznik', symbol: '✦' },
-  { name: 'Zimski sončni obrat', date: '2026-12-21', dateLabel: '21. december', type: 'letni cikel', symbol: '☼' }
+  {
+    name: 'ZIMSKI SOLSTICIJ - obred s poklonom Svarožiču',
+    date: '2026-12-20',
+    dateLabel: '20. december 2026',
+    time: 'od 10.00 do 17.30',
+    subtitle: '10:00 – zbor na parkirišču pri Divaški jami
+10:30 – ogled obrednih mest - pot starovercev (Boris Čok)
+12:30-14:30 – druženje v naravi v Topoličju (hrana iz nahrbtnikov, dobrodošla tudi izmenjava) in prikaz slovanskega koledarja (Vladimir Rosa)
+– [v primeru neugodnega vremena si bomo v sprejemnem centru Jamarskega društva Gregor Žiberna Divača ogledali dokumentarec s staroversko tematiko]
+14:30-14:45* – premik na parkirišče pri D. jami (*zbor za udeležence v 2. delu)
+14:45 – odhod z vozili na Klemenko do kamnitega kroga in nabiranje suhljadi za obredni ogenj
+Ob sončnem zahodu – prižig ognja, obred in petje (Boris Čok, Bogdan Rahten, Doroteja Vrbanova); zaključek okoli 17:30
+Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica ali dež) druženje odpade.',
+    organizer: 'Otroci Triglava',
+    location: 'Divaška jama',
+    registration: 'Prijava do 19.12. 12:00 preko spodnje povezave',
+    link: 'https://forms.gle/3ahu35Es7q2Fb4576',
+    symbol: '✦'
+  },
 ];
 
 function eventDateValue(event) {
