@@ -39,6 +39,22 @@ export const events = [
     link: '',
     symbol: '🕯️'
   },
+   {
+    name: 'STAROVERSKA VEČA',
+    date: '2026-12-19',
+    dateLabel: '19. december 2026',
+    time: '10:00 - 17:00',
+    subtitle: 'Društvo Slovenski staroverci vabi svoje člane na Večo, dne 19. 12. 2026, v Celju.
+
+Dobimo se ob 10. uri pred Pokrajinskim muzejem v Celju, kjer si bomo najprej ogledali etnološko razstavo Od pomladi do pomladi, od zibel do groba (Trg Celjskih knezov 8, 3000 Celje).
+
+Ob 13. uri bomo nadaljevali z Večo v MCC Celje – Celjski mladinski center (Mariborska cesta 2, 3000 Celje). Imamo rezerviran termin od 13. do 17. ure.',
+    organizer: 'Slovenski Staroverci',
+    location: 'Celje',
+    registration: '',
+    link: 'https://www.facebook.com/photo?fbid=1724571519706720&set=a.545980774232473',
+    symbol: '🏛️'
+  },
   {
     name: 'DELAVNICA »Moj talisman moči«',
     date: '2026-12-20',
