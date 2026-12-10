@@ -131,3 +131,49 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
  .simple-page{padding:25px 6px}.simple-page h1{font-size:40px}.page-intro{font-size:16px}.moon-panel{align-items:flex-start;padding:20px}.large-moon{font-size:62px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* DATUMSKI BOXI S FOTOGRAFIJO IN GUMBOM PLAY */
+.date-post{
+  position:relative;
+  min-height:150px;
+  padding:22px 26px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background-color:#73785e;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  overflow:hidden;
+  color:#fff;
+}
+.date-post-copy{position:relative;z-index:1;min-width:0}
+.date-post .date-weekday{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.date-post h1{color:#fff;text-shadow:0 1px 7px rgba(0,0,0,.4)}
+.story-play{
+  position:relative;
+  z-index:2;
+  flex:0 0 64px;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.94);
+  color:#414832;
+  box-shadow:0 3px 14px rgba(0,0,0,.2);
+  text-decoration:none;
+  transition:transform .18s ease,background .18s ease;
+}
+.story-play:hover{transform:scale(1.06);background:#fff}
+.story-play svg{width:29px;height:29px;margin-left:3px}
+@media(max-width:600px){
+  .date-post{min-height:128px;padding:18px;border-radius:17px}
+  .story-play{flex-basis:54px;width:54px;height:54px}
+  .story-play svg{width:25px;height:25px}
+}
