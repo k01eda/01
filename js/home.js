@@ -33,9 +33,8 @@ const posts = [
   { id: 'proverb-20261224', type: 'proverb', date: '2026-12-24', text: 'Če na sveti večer voda kaplja s strehe, se bo zima še dolgo vlekla.', source: '- poljski' },
   { id: 'proverb-20261225', type: 'proverb', date: '2026-12-25', text: 'Zelen božič, bela velika noč.', source: '- slovenski' },
   { id: 'proverb-20261226', type: 'proverb', date: '2026-12-26', text: 'Če Štefana burja prinese, vinogradniku pridelek odnese.', source: '- slovenski' }
-];
-
-{
+,
+  {
     id: 'moon-20261210',
     type: 'moon',
     date: '2026-12-10',
@@ -74,7 +73,8 @@ const posts = [
     good: 'Dober dan za: prijateljstva, skupinsko delo, prostovoljstvo, tehnologijo in nove ideje.',
     bad: 'Manj primeren za: rutino, posesivnost, omejevanje svobode in zapiranje pred novostmi.',
     plants: 'Ugodno: cvetlice, cvetne čebulice, sivka, brokoli in cvetača.',
-  },
+  }
+];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
 const futureBatchSize = 30;
