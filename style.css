@@ -177,3 +177,32 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
   .story-play{flex-basis:54px;width:54px;height:54px}
   .story-play svg{width:25px;height:25px}
 }
+
+
+/* BOX S PREGOVOROM */
+.proverb-post{
+  min-height:150px;
+  padding:22px 26px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(120deg,#626b40,#85896b);
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  color:#fff;
+}
+.proverb-copy{width:100%}
+.proverb-text{
+  margin:0;
+  font:600 clamp(17px,2.2vw,21px)/1.45 "DM Sans",sans-serif;
+}
+.proverb-source{
+  margin:10px 0 0;
+  text-align:right;
+  font:500 14px/1.3 "DM Sans",sans-serif;
+  opacity:.9;
+}
+@media(max-width:600px){
+  .proverb-post{min-height:128px;padding:18px;border-radius:17px}
+  .proverb-text{font-size:16px}
+}
