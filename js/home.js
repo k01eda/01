@@ -7,7 +7,7 @@ calendarStart.setHours(0, 0, 0, 0);
 // Vsaka objava je ločen zapis. Dodajanje novega pregovora zahteva samo nov objekt.
 const posts = [
   { id: 'date', type: 'date' },
-  { id: 'proverb-10122026', type: 'proverb', date: '2026-12-10', text: 'Očeta do praga - sin tebe čez prag. Navada - druga natura.', source: '- slovenski pregovor' },
+  { id: 'proverb-10122026', type: 'proverb', date: '2026-12-10', text: 'Kdor preveč objemlje, premalo objame. Veliko še imajo ljudje, dovolj nikoli. Očeta do praga - sin tebe čez prag. Navada - druga natura.', source: '- slovenski pregovor' },
   { id: 'proverb-12122026', type: 'proverb', date: '2026-12-12', text: 'Daleč od oči, daleč od srca. Dobrota je sirota.', source: '- slovenski pregovor' }
 ];
 
