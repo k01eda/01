@@ -2,6 +2,30 @@
 // Za dodajanje dogodka kopiraj en objekt v seznam events in spremeni podatke.
 
 export const events = [
+     {
+    name: 'MIKLAVŽ - čas dobrote',
+    date: '2026-12-06',
+    dateLabel: '6. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🎁'
+  },
+      {
+    name: 'SV. LUCIJA - čas luči',
+    date: '2026-12-13',
+    dateLabel: '13. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🕯️'
+  },
   {
     name: 'DELAVNICA »Moj talisman moči«',
     date: '2026-12-20',
@@ -45,6 +69,30 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: 'https://forms.gle/3ahu35Es7q2Fb4576',
     symbol: '☀️'
   },
+    {
+    name: 'ZIMSKI SOLSTICIJ - čas ponovnega rojstva sonca',
+    date: '2026-12-21',
+    dateLabel: '21. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '☀️'
+  },
+    {
+    name: 'SVETI VEČER - čas družinske povezanosti',
+    date: '2026-12-24',
+    dateLabel: '24. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🎄'
+  },
   {
     name: 'BOŽIČ, dela prost dan',
     date: '2026-12-25',
@@ -56,7 +104,67 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     registration: '',
     link: '',
     symbol: '🎄'
-  }
+  },
+   {
+    name: 'DAN SAMOSTOJNOSTI IN ENOTNOSTI, dela prost dan',
+    date: '2026-12-26',
+    dateLabel: '26. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🎈'
+  },
+        {
+    name: 'SILVESTROVO IN DEDEK MRAZ - čas obdarovanja in veselja',
+    date: '2026-12-31',
+    dateLabel: '31. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🥂'
+  },
+     {
+    name: 'NOVO LETO, dela prost dan',
+    date: '2027-01-01',
+    dateLabel: '1. januar 2027',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🎈'
+  },
+       {
+    name: 'NOVO LETO, dela prost dan',
+    date: '2027-01-02',
+    dateLabel: '2. januar 2027',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🎈'
+  },
+         {
+    name: 'SVETI TRIJE KRALJI - čas modrosti in darov (zlato, kadilo in dišeča smola)',
+    date: '2027-01-06',
+    dateLabel: '6. januar 2027',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '👑'
+  },
 ];
 
 function eventDateValue(event) {
