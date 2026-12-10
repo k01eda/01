@@ -5,7 +5,7 @@ export const events = [
   {
     name: 'FILM: DREVESA IN DRUGA PREPLETANJA - dokumentarec',
     date: '2026-12-12',
-    endDate: '2026-01-10',
+    endDate: '2027-01-10',
     dateLabel: 'december/januar',
     time: '',
     subtitle: 'Dokumentarni film Drevesa in druga prepletanja (Trees and Other Entanglements, 2023) režiserke Irene Taylor na poetičen način raziskuje globoko, simbiotično povezavo med ljudmi in drevesi.',
