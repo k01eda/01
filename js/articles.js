@@ -190,6 +190,12 @@ function addStyles() {
       line-height: 1.5;
       text-align: center;
     }
+    #articlesPage .ka-photo-reminder {
+      margin: 2px 0 0;
+      color: #29432e;
+      font-size: 14px;
+      line-height: 1.5;
+    }
     #articlesPage .ka-choice {
       display: flex;
       align-items: center;
@@ -241,13 +247,9 @@ function renderPhotoForm(article) {
         <label class="ka-field-label">Ime / vzdevek</label>
         <input class="ka-input" name="nickname" maxlength="60" required placeholder="Vaše ime ali vzdevek">
       </div>
-      <div>
-        <label class="ka-field-label">Fotografija</label>
-        <input class="ka-file" type="file" name="photo" accept="image/*" required>
-      </div>
-      <button class="ka-button" type="submit">POŠLJI FOTOGRAFIJO ✉️</button>
+      <p class="ka-photo-reminder"><strong>Ne pozabi: odpri e-mail in ročno PRILOŽI FOTOGRAFIJO.</strong></p>
+      <button class="ka-button" type="submit">Odpri e-mail <span aria-hidden="true">✉️</span></button>
       <p class="ka-note">${escapeHTML(article.note || 'Fotografija bo objavljena v koledarju.')}</p>
-      <p class="ka-note">Odpre se vaš e-poštni program. Izbrano fotografijo boste morali priložiti sporočilu.</p>
     </form>`;
 }
 
@@ -325,8 +327,7 @@ function connectForms(page) {
       }
 
       if (form.dataset.form === 'photo') {
-        const file = data.get('photo');
-        mailto(`Koleda – fotografija`, `Ime / vzdevek: ${nickname}\n\nV e-poštno sporočilo prosim ročno priložite izbrano fotografijo: ${file ? file.name : ''}\n\nFotografija je namenjena objavi v koledarju Koleda.`);
+        mailto(`Koleda – fotografija`, `Ime / vzdevek: ${nickname}\n\nFotografijo prosim ročno priložite temu e-poštnemu sporočilu.\n\nFotografija je namenjena objavi v koledarju Koleda.`);
       }
 
       if (form.dataset.form === 'question') {
