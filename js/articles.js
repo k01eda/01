@@ -311,7 +311,7 @@ function renderArticle(article) {
   return `
     <article class="ka-card" data-article-id="${escapeHTML(article.id)}">
       <header class="ka-head">
-        <p class="ka-date">Zadnji dan za oddajo: ${escapeHTML(formatDate(article.date))}</p>
+        <p class="ka-date">Rok oddaje do: ${escapeHTML(formatDate(article.date))}</p>
         <h2 class="ka-title">${escapeHTML(article.title)}</h2>
       </header>
       <div class="ka-body">
