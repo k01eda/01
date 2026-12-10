@@ -27,7 +27,23 @@ export const articles = [
     content: 'Prižiganje sveče velja za lep obred privabljanja svetlobe v najtemnejšem delu leta. Ponekod so svečo prižgali v zahvalo ali prošnjo za zdravje oči.\n\nNa ta dan se poseje božična pšenica, in ko zraste, se vanjo postavi sveča, ki se prižge na sveti večer.',
     task: 'Prižgi svečo ali posadi božično pšenico in pošlji fotografijo s svojim vzdevkom ali imenom.',
     note: 'Fotografija bo objavljena v koledarju.'
-  }
+  },
+  {
+    id: 'vprasanje-2026-12-26',
+    date: '2026-12-26',
+    type: 'question',
+    title: 'VPRAŠANJE DNEVA',
+    content: 'Česa si želite v prihajajočem novem letu 2027?',
+    note: 'Vaše sporočilo bo namenjeno objavi v koledarju.'
+  },
+  {
+    id: 'dogodek-2026-12-17',
+    date: '2026-12-17',
+    type: 'event',
+    title: 'DOGODEK',
+    content: 'Poišči dogodke, povezane s staroverstvom v svoji bližini ali raziščite, kateri staroverski filmi so na sporedu.',
+    note: 'Predlog bo namenjen objavi v koledarju.'
+  },
 
   // PRIMER 3. VRSTE – VPRAŠANJE DNEVA
   // Kopiraj objekt, odstrani komentarje in določi datum ter vprašanje.
@@ -256,11 +272,15 @@ function renderPhotoForm(article) {
 function renderQuestionForm(article) {
   return `
     <form class="ka-form" data-form="question" data-title="${escapeHTML(article.title)}">
-      <label class="ka-choice">
-        <input type="radio" name="answer" value="DA" required>
-        <span>DA</span>
-      </label>
-      <button class="ka-button" type="submit">POŠLJI ODGOVOR</button>
+      <div>
+        <label class="ka-field-label">Ime / vzdevek</label>
+        <input class="ka-input" name="nickname" maxlength="60" required placeholder="Vaše ime ali vzdevek">
+      </div>
+      <div>
+        <label class="ka-field-label">Sporočilo</label>
+        <textarea class="ka-textarea" name="message" maxlength="2000" required placeholder="Napišite svoje želje ..."></textarea>
+      </div>
+      <button class="ka-button" type="submit">POŠLJI ✉️</button>
       <p class="ka-note">${escapeHTML(article.note || 'Odgovori obiskovalcev bodo objavljeni v koledarju.')}</p>
     </form>`;
 }
@@ -273,22 +293,11 @@ function renderEventForm(article) {
         <input class="ka-input" name="nickname" maxlength="60" required placeholder="Vaše ime ali vzdevek">
       </div>
       <div>
-        <label class="ka-field-label">Kaj želiš deliti?</label>
-        <label class="ka-choice">
-          <input type="radio" name="kind" value="Dogodek v bližini" required>
-          <span>Dogodek, povezan s staroverstvom</span>
-        </label>
-        <label class="ka-choice">
-          <input type="radio" name="kind" value="Film ali projekcija" required>
-          <span>Film o staroverstvu, ki je na sporedu</span>
-        </label>
+        <label class="ka-field-label">Sporočilo</label>
+        <textarea class="ka-textarea" name="message" maxlength="2000" required placeholder="Napišite ime dogodka ali filma, kraj, datum oziroma povezavo ..."></textarea>
       </div>
-      <div>
-        <label class="ka-field-label">Ime dogodka / filma, kraj, datum ali povezava</label>
-        <textarea class="ka-textarea" name="details" required placeholder="Napišite, kaj ste našli ..."></textarea>
-      </div>
-      <button class="ka-button" type="submit">POŠLJI PREDLOG</button>
-      <p class="ka-note">${escapeHTML(article.note || 'Prispevki obiskovalcev bodo objavljeni v koledarju.')}</p>
+      <button class="ka-button" type="submit">POŠLJI ✉️</button>
+      <p class="ka-note">${escapeHTML(article.note || 'Predlogi obiskovalcev bodo objavljeni v koledarju.')}</p>
     </form>`;
 }
 
@@ -331,14 +340,13 @@ function connectForms(page) {
       }
 
       if (form.dataset.form === 'question') {
-        const answer = String(data.get('answer') || '');
-        mailto(`Koleda – ${title}`, `Odgovor: ${answer}\n\nOdgovor za objavo v koledarju Koleda.`);
+        const message = String(data.get('message') || '').trim();
+        mailto(`Koleda – ${title}`, `Ime / vzdevek: ${nickname}\\n\\nSporočilo:\\n${message}\\n\\nOdgovor za objavo v koledarju Koleda.`);
       }
 
       if (form.dataset.form === 'event') {
-        const kind = String(data.get('kind') || '');
-        const details = String(data.get('details') || '').trim();
-        mailto(`Koleda – predlog za dogodke`, `Ime / vzdevek: ${nickname}\nVrsta prispevka: ${kind}\n\nPodrobnosti:\n${details}\n\nPredlog za objavo v koledarju Koleda.`);
+        const message = String(data.get('message') || '').trim();
+        mailto(`Koleda – predlog za dogodek`, `Ime / vzdevek: ${nickname}\\n\\nSporočilo:\\n${message}\\n\\nPredlog za objavo v koledarju Koleda.`);
       }
     });
   });
