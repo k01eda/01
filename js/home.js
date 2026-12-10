@@ -4,11 +4,23 @@ const shortWeekdays = ['Ned','Pon','Tor','Sre','Čet','Pet','Sob'];
 const calendarStart = new Date(2026, 11, 1);
 calendarStart.setHours(0, 0, 0, 0);
 // Objave so zapisane ločeno. Novo objavo lahko dodaš kot nov objekt v seznam.
-// Vsaka objava je ločen zapis. Dodajanje novega pregovora zahteva samo nov objekt.
+// Za zdaj je vključena samo objava z datumom.
 const posts = [
   { id: 'date', type: 'date' },
-  { id: 'proverb-10122026', type: 'proverb', date: '2026-12-10', text: 'Kdor preveč objemlje, premalo objame. Veliko še imajo ljudje, dovolj nikoli. Očeta do praga - sin tebe čez prag. Navada - druga natura.', source: '- slovenski pregovor' },
-  { id: 'proverb-12122026', type: 'proverb', date: '2026-12-12', text: 'Daleč od oči, daleč od srca. Dobrota je sirota.', source: '- slovenski pregovor' }
+  {
+    id: 'proverb-10122026',
+    type: 'proverb',
+    date: '2026-12-10',
+    text: 'Kdor drugemu jamo koplje, sam vanjo pade.',
+    source: '-slovenski pregovor'
+  },
+  {
+    id: 'proverb-12122026',
+    type: 'proverb',
+    date: '2026-12-12',
+    text: 'To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor.',
+    source: '-hrvaški'
+  }
 ];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
