@@ -20,17 +20,41 @@ const posts = [
     id: 'moon-20261210',
     type: 'moon',
     date: '2026-12-10',
+    image: 'images/luna.jpg',
     title: 'LUNA V STRELCU',
-    good: 'To je dober dan za tveganja, izzive, tekmovanja, šport, igre, prošnje, usluge, užitke.',
-    bad: 'To je slab dan za materialne zadeve, podpis pogodbe, organiziranje, kirurške posege.'
+    good: 'Dober dan za: načrtovanje, finance, poslovne odločitve in dolgoročne projekte.',
+    bad: 'Manj primeren za: nepremišljene nakupe, tveganja in prenagljene začetke.',
+    plants: 'Ugodno: korenovke, gomoljnice, čebula, česen in nega zemlje.',
   },
   {
     id: 'moon-20261211',
     type: 'moon',
     date: '2026-12-11',
+    image: 'images/luna.jpg',
     title: 'LUNA V STRELCU',
-    good: 'To je dober dan za naporno in težaško delo, poslovni sestanek, obisk starejših in avtoritativnih.',
-    bad: 'To je slab dan za zabave, prošnje, umske dejavnosti, ljubezen.'
+    good: 'Dober dan za: dokončevanje nalog, dokumente, odgovorno delo in postavljanje ciljev.',
+    bad: 'Manj primeren za: odlašanje, površnost, zapravljanje in hladne odnose.',
+    plants: 'Ugodno: korenovke, čebulnice, rahljanje zemlje in urejanje gredic.',
+  },
+    {
+    id: 'moon-20261212',
+    type: 'moon',
+    date: '2026-12-12',
+    image: 'images/luna.jpg',
+    title: 'LUNA V STRELCU',
+    good: 'Dober dan za: dopoldne za delo in načrtovanje, zvečer za druženje, ideje in skupne projekte.',
+    bad: 'Manj primeren za: togost, vsiljevanje mnenj in nepremišljene spremembe.',
+    plants: 'Ugodno: korenovke, priprava zemlje in shranjevanje pridelka.',
+  },
+    {
+    id: 'moon-20261213',
+    type: 'moon',
+    date: '2026-12-13',
+    image: 'images/luna.jpg',
+    title: 'LUNA V STRELCU',
+    good: 'Dober dan za: prijateljstva, skupinsko delo, prostovoljstvo, tehnologijo in nove ideje.',
+    bad: 'Manj primeren za: rutino, posesivnost, omejevanje svobode in zapiranje pred novostmi.',
+    plants: 'Ugodno: cvetlice, cvetne čebulice, sivka, brokoli in cvetača.',
   },
   { id: 'proverb-20261212', type: 'proverb', date: '2026-12-12', text: 'Grudna mraz in sneg, žita dosti prek in prek.', source: '- slovenski' },
   { id: 'proverb-20261213', type: 'proverb', date: '2026-12-13', text: 'Kakršni so dnevi od Lucije do božiča, taki bodo meseci prihodnjega leta.', source: '- slovenski' },
@@ -76,7 +100,7 @@ function renderPost(post, date) {
     return `
       <article class="date-post moon-post" style="display:flex; flex-direction:row; padding:0; overflow:hidden; background:#fff; color:#222; min-height:260px; margin-top:0;">
         <div style="width:50%; flex:0 0 50%; overflow:hidden;">
-          <img src="images/luna.jpg" alt="Luna" style="display:block; width:100%; height:100%; min-height:260px; object-fit:cover;">
+          <img src="${post.image}" alt="Luna" style="display:block; width:100%; height:100%; min-height:260px; object-fit:cover;">
         </div>
         <div style="width:50%; box-sizing:border-box; padding:26px 30px; display:flex; flex-direction:column; justify-content:center; gap:18px;">
           <h2 style="margin:0 0 4px; font-size:clamp(18px, 2vw, 25px); letter-spacing:1px;">${post.title}</h2>
@@ -87,6 +111,10 @@ function renderPost(post, date) {
           <div style="display:flex; align-items:flex-start; gap:12px;">
             <span style="font-size:23px; flex-shrink:0;">😞</span>
             <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.bad}</p>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:23px; flex-shrink:0;">🌱</span>
+            <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.plants}</p>
           </div>
         </div>
       </article>
