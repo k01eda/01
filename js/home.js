@@ -12,7 +12,8 @@ const dateContent = {
 
 // Vsak dan dobi svoj datumski box. Nove datume dodaj v dateContent.
 const posts = [
-  { id: 'date', type: 'date' }
+  { id: 'date', type: 'date' },
+  { id: 'proverb-10122026', type: 'proverb' }
 ];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
@@ -44,6 +45,18 @@ function renderPost(post, date) {
         <a class="story-play" href="${storyPage}" aria-label="Odpri zgodbo za ${key}" title="Odpri zgodbo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.8v12.4L19 12 9 5.8Z" fill="currentColor"/></svg>
         </a>
+      </article>`;
+  }
+
+  if (post.type === 'proverb') {
+    if (keyOf(date) !== '2026-12-10') return '';
+
+    return `
+      <article class="proverb-post">
+        <div class="proverb-copy">
+          <p class="proverb-text">Kdor preveč objemlje, premalo objame. Veliko še imajo ljudje, dovolj nikoli. Očeta do praga - sin tebe čez prag. Navada - druga natura.</p>
+          <p class="proverb-source">- slovenski pregovor</p>
+        </div>
       </article>`;
   }
 
