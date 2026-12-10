@@ -15,7 +15,7 @@ export const events = [
     symbol: '🎁'
   },
       {
-    name: 'SV. LUCIJA - čas luči',
+    name: 'LUCIJA - čas luči',
     date: '2026-12-13',
     dateLabel: '13. december 2026',
     time: '',
