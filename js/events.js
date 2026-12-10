@@ -1,5 +1,6 @@
 // Vsi dogodki so zbrani tukaj.
 // Za dodajanje dogodka kopiraj en objekt v seznam events in spremeni podatke.
+
 export const events = [
   {
     name: 'DELAVNICA »Moj talisman moči«',
@@ -30,20 +31,20 @@ export const events = [
     date: '2026-12-20',
     dateLabel: '20. december 2026',
     time: 'od 10.00 do 17.30',
-    subtitle: '10:00 – zbor na parkirišču pri Divaški jami
+    subtitle: `10:00 – zbor na parkirišču pri Divaški jami
 10:30 – ogled obrednih mest - pot starovercev (Boris Čok)
 12:30-14:30 – druženje v naravi v Topoličju (hrana iz nahrbtnikov, dobrodošla tudi izmenjava) in prikaz slovanskega koledarja (Vladimir Rosa)
 – [v primeru neugodnega vremena si bomo v sprejemnem centru Jamarskega društva Gregor Žiberna Divača ogledali dokumentarec s staroversko tematiko]
 14:30-14:45* – premik na parkirišče pri D. jami (*zbor za udeležence v 2. delu)
 14:45 – odhod z vozili na Klemenko do kamnitega kroga in nabiranje suhljadi za obredni ogenj
 Ob sončnem zahodu – prižig ognja, obred in petje (Boris Čok, Bogdan Rahten, Doroteja Vrbanova); zaključek okoli 17:30
-Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica ali dež) druženje odpade.',
+Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica ali dež) druženje odpade.`,
     organizer: 'Otroci Triglava',
     location: 'Divaška jama',
     registration: 'Prijava do 19.12. 12:00 preko spodnje povezave',
     link: 'https://forms.gle/3ahu35Es7q2Fb4576',
     symbol: '✦'
-  },
+  }
 ];
 
 function eventDateValue(event) {
@@ -62,7 +63,6 @@ function eventDateValue(event) {
   }
 
   const date = new Date(year, month - 1, day);
-  // Neveljavnih datumov ne prikazujemo.
   if (
     date.getFullYear() !== year ||
     date.getMonth() !== month - 1 ||
@@ -83,12 +83,36 @@ function safeLink(value) {
   if (!value) return '';
   const trimmed = String(value).trim();
   const href = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+
   try {
     const url = new URL(href);
     return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
   } catch {
     return '';
   }
+}
+
+function appendEventField(details, label, value, options = {}) {
+  if (!value) return;
+
+  const line = document.createElement('p');
+  line.className = 'event-info';
+
+  const strong = document.createElement('b');
+  strong.textContent = `${label} `;
+  line.appendChild(strong);
+
+  const text = String(value).trim();
+  if (options.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+    const email = document.createElement('a');
+    email.href = `mailto:${text}`;
+    email.textContent = text;
+    line.appendChild(email);
+  } else {
+    line.appendChild(document.createTextNode(text));
+  }
+
+  details.appendChild(line);
 }
 
 export function initEvents() {
@@ -102,9 +126,11 @@ export function initEvents() {
   const today = todayAtMidnight();
 
   events
-    .map(event => ({ event, date: eventDateValue(event) }))
+    .map((event, index) => ({ event, index, date: eventDateValue(event) }))
+    // Prikaži samo današnje in prihodnje dogodke.
     .filter(item => item.date && item.date >= today)
-    .sort((a, b) => a.date - b.date)
+    // Pri enakem datumu ohrani vrstni red iz seznama.
+    .sort((a, b) => a.date - b.date || a.index - b.index)
     .forEach(({ event }) => {
       const row = document.createElement('article');
       row.className = 'event-row';
@@ -122,46 +148,38 @@ export function initEvents() {
       details.appendChild(name);
 
       if (event.dateLabel || event.time) {
-        const date = document.createElement('small');
-        date.className = 'event-date';
-        date.textContent = [event.dateLabel, event.time].filter(Boolean).join(' · ');
-        details.appendChild(date);
+        const dateLine = document.createElement('small');
+        dateLine.className = 'event-date';
+        dateLine.textContent = [event.dateLabel, event.time].filter(Boolean).join(' · ');
+        details.appendChild(dateLine);
       }
 
       if (event.subtitle) {
         const subtitle = document.createElement('p');
         subtitle.className = 'event-subtitle';
+        subtitle.style.whiteSpace = 'pre-line';
         subtitle.textContent = event.subtitle;
         details.appendChild(subtitle);
       }
 
-      const fields = [
-        ['Organizira:', event.organizer],
-        ['Kraj:', event.location],
-        ['Prijava:', event.registration]
-      ];
-
-      fields.forEach(([label, value]) => {
-        if (!value) return;
-        const line = document.createElement('p');
-        line.className = 'event-info';
-        const strong = document.createElement('b');
-        strong.textContent = `${label} `;
-        line.append(strong, document.createTextNode(value));
-        details.appendChild(line);
-      });
+      appendEventField(details, 'Organizira:', event.organizer);
+      appendEventField(details, 'Kraj:', event.location);
+      appendEventField(details, 'Prijava:', event.registration, { email: true });
 
       const href = safeLink(event.link);
       if (href) {
         const line = document.createElement('p');
         line.className = 'event-info event-link-line';
+
         const label = document.createElement('b');
         label.textContent = 'Povezava: ';
+
         const link = document.createElement('a');
         link.href = href;
-        link.textContent = event.link.replace(/^https?:\/\//i, '');
+        link.textContent = String(event.link).replace(/^https?:\/\//i, '');
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
+
         line.append(label, link);
         details.appendChild(line);
       }
