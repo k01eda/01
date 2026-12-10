@@ -87,8 +87,8 @@ function renderPost(post, date) {
   if (post.type === 'proverb') {
     if (post.date !== keyOf(date)) return '';
     return `
-      <article class="date-post proverb-post" style="background:#fff; color:#222; margin-top:0;">
-        <div style="width:100%; display:flex; flex-direction:column; justify-content:center; gap:16px; padding:26px 30px; box-sizing:border-box;">
+<article class="date-post proverb-post" style="background:#fff; color:#222; margin-top:0; min-height:0; height:auto;">
+  <div style="width:100%; display:flex; flex-direction:column; justify-content:center; gap:12px; padding:18px 30px; box-sizing:border-box;">
           <p style="margin:0; font-size:clamp(16px, 2vw, 23px); line-height:1.45; font-weight:600; color:#222;">${post.text}</p>
           <p style="margin:0; text-align:right; font-size:clamp(14px, 1.6vw, 18px); line-height:1.4; font-weight:400; color:#888;">${post.source}</p>
         </div>
