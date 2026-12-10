@@ -113,7 +113,8 @@ function goToDate(key) {
   if (offset>maxLoaded) { appendDays(maxLoaded+1,offset-maxLoaded); observeSections(); }
   const section=loadedDays.get(key); if (!section) return;
   updateChipSelection(key);
-  if (!document.getElementById('homePage').classList.contains('active')) showPageRef('home');
+  const homePage = document.getElementById('homePage');
+  if (homePage && !homePage.classList.contains('active')) showPageRef('home');
   const header=document.querySelector('.topbar'), headerHeight=header ? header.getBoundingClientRect().height : 0;
   window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-headerHeight-12),behavior:'smooth'});
 }
@@ -136,8 +137,9 @@ function prependFutureDates() {
 let sectionObserver;
 function observeSections(){ if(!sectionObserver)return; document.querySelectorAll('.day-section').forEach(section=>{if(!section.dataset.observed){sectionObserver.observe(section);section.dataset.observed='1';}}); }
 function updateActiveDateFromScroll(){
-  if(!document.getElementById('homePage').classList.contains('active'))return;
-  const sections=[...document.querySelectorAll('.day-section')]; if(!sections.length)return;
+  const homePage = document.getElementById('homePage');
+  if(homePage && !homePage.classList.contains('active'))return;
+  const sections=[...stream.querySelectorAll('.day-section')]; if(!sections.length)return;
   const header=document.querySelector('.topbar'), anchor=(header?.getBoundingClientRect().bottom ?? 0)+24; let current=sections[0];
   for(const section of sections){const rect=section.getBoundingClientRect();if(rect.top<=anchor&&rect.bottom>anchor){current=section;break;}if(rect.top<=anchor)current=section;else if(rect.top>anchor)break;}
   updateChipSelection(current.dataset.date);
@@ -154,17 +156,28 @@ export function openHomeToday(){
 
 export function initHome({showPage}) {
   stream=document.getElementById('dayStream'); dateNav=document.getElementById('dateNav');
-  if(!stream||!dateNav)return;
+  // Če se modul zažene pred izrisom HTML, počakaj na DOM namesto tihega izhoda.
+  if((!stream||!dateNav) && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initHome({showPage}), {once:true});
+    return;
+  }
+  if(!stream||!dateNav) {
+    console.error('Koleda: manjka element #dayStream ali #dateNav.');
+    return;
+  }
   showPageRef=showPage; loadedDays=new Map(); loading=false;
   const today=new Date();today.setHours(0,0,0,0); selectedChipKey=keyOf(today);
   const todayOffset=offsetForKey(selectedChipKey); appendDays(0,Math.max(15,todayOffset+8)); renderDateNav(today);
   let suppressDateClick=false;
   dateNav.addEventListener('click',event=>{if(suppressDateClick){suppressDateClick=false;event.preventDefault();return;}const chip=event.target.closest('.date-chip');if(!chip||!dateNav.contains(chip))return;event.preventDefault();goToDate(chip.dataset.date);});
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  sectionObserver=new IntersectionObserver(updateActiveDateFromScroll,{root:null,rootMargin:'-125px 0px -65% 0px',threshold:[0,.1,.25,.5]}); observeSections();
+  if('IntersectionObserver' in window) {
+    sectionObserver=new IntersectionObserver(updateActiveDateFromScroll,{root:null,rootMargin:'-125px 0px -65% 0px',threshold:[0,.1,.25,.5]});
+    observeSections();
+  }
   let activeScrollTick=false;window.addEventListener('scroll',()=>{if(activeScrollTick)return;activeScrollTick=true;requestAnimationFrame(()=>{activeScrollTick=false;updateActiveDateFromScroll();});},{passive:true});
   const sentinel=document.getElementById('loadingSentinel');
-  if(sentinel){const loadObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!loading){loading=true;const max=Math.max(...[...loadedDays.values()].map(s=>Number(s.dataset.offset)));appendDays(max+1,7);observeSections();loading=false;}},{rootMargin:'1000px'});loadObserver.observe(sentinel);}
+  if(sentinel && 'IntersectionObserver' in window){const loadObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!loading){loading=true;const max=Math.max(...[...loadedDays.values()].map(s=>Number(s.dataset.offset)));appendDays(max+1,7);observeSections();loading=false;}},{rootMargin:'1000px'});loadObserver.observe(sentinel);}
   let extendingDates=false;dateNav.addEventListener('scroll',()=>{if(extendingDates)return;if(dateNav.scrollLeft<220){extendingDates=true;prependFutureDates();extendingDates=false;}});
   let dragStartX=0,dragStartScroll=0,dragging=false,dragCandidate=false;
   dateNav.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;dragCandidate=true;dragging=false;dragStartX=event.clientX;dragStartScroll=dateNav.scrollLeft;});
