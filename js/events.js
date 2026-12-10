@@ -12,7 +12,7 @@ export const events = [
     location: 'Dobrovlje pri Mozirju',
     registration: 'info@zora-aurora.com',
     link: 'https://zora-aurora.com/?p=1961',
-    symbol: '✦'
+    symbol: '🧿'
   },
   {
     name: 'PRAZNOVANJE zimskega solsticija po starem',
@@ -24,7 +24,7 @@ export const events = [
     location: 'Dobrovlje pri Mozirju',
     registration: 'info@zora-aurora.com',
     link: 'https://zora-aurora.com/?page_id=1639',
-    symbol: '✦'
+    symbol: '☀️'
   },
   {
     name: 'ZIMSKI SOLSTICIJ - obred s poklonom Svarožiču',
@@ -43,7 +43,19 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     location: 'Divaška jama',
     registration: 'Prijava do 19.12. 12:00 preko spodnje povezave',
     link: 'https://forms.gle/3ahu35Es7q2Fb4576',
-    symbol: '✦'
+    symbol: '☀️'
+  },
+  {
+    name: 'BOŽIČ, dela prost dan',
+    date: '2026-12-25',
+    dateLabel: '25. december 2026',
+    time: '',
+    subtitle: '',
+    organizer: '',
+    location: '',
+    registration: '',
+    link: '',
+    symbol: '🎄'
   }
 ];
 
