@@ -63,9 +63,9 @@ function renderPost(post, date) {
 
   if (post.type === 'proverb' && post.date === keyOf(date)) {
     return `
-      <article class="proverb-post" style="box-sizing:border-box; width:100%; margin-top:14px; padding:24px; border-radius:18px; background:#eef0e7; color:#34412e;">
-        <p class="proverb-text" style="margin:0; font-size:1.08rem; line-height:1.6;">${post.text}</p>
-        <p class="proverb-source" style="margin:12px 0 0; font-size:.88rem; text-align:right; color:#65745a;">${post.source}</p>
+      <article class="proverb-post" style="box-sizing:border-box; width:100%; margin:42px 0 44px; padding:clamp(24px, 3.2vw, 38px); border:2px solid #e1e1de; border-radius:36px; background:#fff; color:#202020; box-shadow:0 8px 20px rgba(0,0,0,.12);">
+        <p class="proverb-text" style="margin:0; font-size:clamp(1.2rem, 2.7vw, 2rem); font-weight:650; line-height:1.5;">${post.text}</p>
+        <p class="proverb-source" style="margin:20px 0 0; font-size:clamp(1rem, 2.2vw, 1.55rem); font-weight:400; text-align:right; color:#858585;">${post.source}</p>
       </article>`;
   }
 
