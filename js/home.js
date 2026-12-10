@@ -6,8 +6,8 @@ calendarStart.setHours(0, 0, 0, 0);
 // SLIKA IN STRAN ZGODBE ZA POSAMEZEN DATUM
 // Fotografiji shrani v mapo images z natanko takima imenoma.
 const dateContent = {
-  '2026-12-10': { image: 'images/primer10.jpg', story: 'story10122026.html' },
-  '2026-12-11': { image: 'images/primer11.jpg', story: 'story11122026.html' }
+  '2026-12-10': { image: 'images/primer10.jpg', story: 'js/story/story10122026.html' },
+  '2026-12-11': { image: 'images/primer11.jpg', story: 'js/story/story11122026.html' }
 };
 
 // Vsak dan dobi svoj datumski box. Nove datume dodaj v dateContent.
