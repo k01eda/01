@@ -13,20 +13,8 @@ const dateContent = {
 // Vsak dan dobi svoj datumski box. Nove datume dodaj v dateContent.
 const posts = [
   { id: 'date', type: 'date' },
-  {
-    id: 'proverb-10122026',
-    type: 'proverb',
-    date: '2026-12-10',
-    text: 'Kdor drugemu jamo koplje, sam vanjo pade.',
-    source: '-slovenski pregovor'
-  },
-  {
-    id: 'proverb-12122026',
-    type: 'proverb',
-    date: '2026-12-12',
-    text: 'To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor.',
-    source: '-hrvaški'
-  }
+  { id: 'proverb-10122026', type: 'proverb', date: '2026-12-10', text: 'Kdor drugemu jamo koplje, sam vanjo pade.', source: '- slovenski pregovor' },
+  { id: 'proverb-12122026', type: 'proverb', date: '2026-12-12', text: 'To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor.', source: '-hrvaški' }
 ];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
@@ -39,6 +27,17 @@ function dateAtOffset(offset) { const date = new Date(calendarStart); date.setDa
 function formatChip(date) { return `${shortWeekdays[date.getDay()]}|${date.getDate()}. ${monthNames[date.getMonth()].slice(0,3)}`; }
 
 function renderPost(post, date) {
+  if (post.type === 'proverb') {
+    if (post.date !== keyOf(date)) return '';
+    return `
+      <article class="date-post proverb-post" style="background:#fff; color:#222; margin-top:42px;">
+        <div style="width:100%; display:flex; flex-direction:column; justify-content:center; gap:16px; padding:26px 30px; box-sizing:border-box;">
+          <p style="margin:0; font-size:clamp(16px, 2vw, 23px); line-height:1.45; font-weight:600; color:#222;">${post.text}</p>
+          <p style="margin:0; text-align:right; font-size:clamp(14px, 1.6vw, 18px); line-height:1.4; font-weight:400; color:#888;">${post.source}</p>
+        </div>
+      </article>`;
+  }
+
   if (post.type === 'date') {
     const key = keyOf(date);
     const content = dateContent[key] || {};
@@ -58,14 +57,6 @@ function renderPost(post, date) {
         <a class="story-play" href="${storyPage}" aria-label="Odpri zgodbo za ${key}" title="Odpri zgodbo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.8v12.4L19 12 9 5.8Z" fill="currentColor"/></svg>
         </a>
-      </article>`;
-  }
-
-  if (post.type === 'proverb' && post.date === keyOf(date)) {
-    return `
-      <article class="proverb-post" style="box-sizing:border-box; width:100%; margin:42px 0 44px; padding:clamp(24px, 3.2vw, 38px); border:2px solid #e1e1de; border-radius:36px; background:#fff; color:#202020; box-shadow:0 8px 20px rgba(0,0,0,.12);">
-        <p class="proverb-text" style="margin:0; font-size:clamp(1.2rem, 2.7vw, 2rem); font-weight:650; line-height:1.5;">${post.text}</p>
-        <p class="proverb-source" style="margin:20px 0 0; font-size:clamp(1rem, 2.2vw, 1.55rem); font-weight:400; text-align:right; color:#858585;">${post.source}</p>
       </article>`;
   }
 
