@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koleda â€“ 10. december 2026</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#292d24;font-family:Arial,sans-serif;line-height:1.65}
+    main{width:min(760px,calc(100% - 36px));margin:48px auto;padding:32px;background:#fff;border-radius:22px;box-shadow:0 8px 28px rgba(30,35,20,.08)}
+    a{color:#596342;text-decoration:none;font-weight:700}.date{color:#718052;font-weight:700;margin:0 0 8px}h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 24px}p{font-size:18px}
+    .placeholder{padding:18px;background:#f0f1e9;border-radius:14px;color:#626653}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="index.html">â† Nazaj na Koledo</a>
+    <p class="date">10. december 2026</p>
+    <h1>Naslov zgodbe za 10. december</h1>
+    <div class="placeholder">
+      <p><strong>Tukaj dodaj besedilo svoje zgodbe.</strong></p>
+      <p>To je loÄena stran za 10. december. Naslov in besedilo lahko pozneje zamenjaÅ¡ s svojo objavo.</p>
+    </div>
+  </main>
+</body>
+</html>
