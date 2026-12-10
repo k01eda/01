@@ -13,24 +13,8 @@ const dateContent = {
 // Vsak dan dobi svoj datumski box. Nove datume dodaj v dateContent.
 const posts = [
   { id: 'date', type: 'date' },
-  { id: 'proverb-20261209', type: 'proverb', date: '2026-12-09', text: 'Če volkovi tulijo in se približujejo hišam, prihaja mraz.', source: '- latvijski' },
-  { id: 'proverb-20261210', type: 'proverb', date: '2026-12-10', text: 'Rdeče nebo ob sončnem zahodu napoveduje veter in sneg.', source: '- madžarski' },
-  { id: 'proverb-20261211', type: 'proverb', date: '2026-12-11', text: 'Kdor drugemu jamo koplje, sam vanjo pade.', source: '- slovenski pregovor' },
-  { id: 'proverb-20261212', type: 'proverb', date: '2026-12-12', text: 'Grudna mraz in sneg, žita dosti prek in prek.', source: '- slovenski' },
-  { id: 'proverb-20261213', type: 'proverb', date: '2026-12-13', text: 'Kakršni so dnevi od Lucije do božiča, taki bodo meseci prihodnjega leta.', source: '- slovenski' },
-  { id: 'proverb-20261214', type: 'proverb', date: '2026-12-14', text: 'Kadar v adventu jug hladi, drugo leto dosti sadja rodi.', source: '- slovenski' },
-  { id: 'proverb-20261215', type: 'proverb', date: '2026-12-15', text: 'Grom in blisk o zimskih kvatrih, huda zima bo pri vratih.', source: '- slovenski' },
-  { id: 'proverb-20261216', type: 'proverb', date: '2026-12-16', text: 'Tančica svete Albíne prekrije doline – napoveduje slano in zmrzal.', source: '- slovaški' },
-  { id: 'proverb-20261217', type: 'proverb', date: '2026-12-17', text: 'Zima rada z repom bije, če dolgo sonce sije.', source: '- slovenski' },
-  { id: 'proverb-20261218', type: 'proverb', date: '2026-12-18', text: 'Ako se zmrzlina grudna ne otaja, še prosinca hujši mraz postaja.', source: '- slovenski' },
-  { id: 'proverb-20261219', type: 'proverb', date: '2026-12-19', text: 'Mrzel december in veliko snega obetata rodovitno leto.', source: '- poljski' },
-  { id: 'proverb-20261220', type: 'proverb', date: '2026-12-20', text: 'Če je na Makarejev dan lepo vreme, bo ves januar hladen.', source: '- poljski' },
-  { id: 'proverb-20261221', type: 'proverb', date: '2026-12-21', text: 'O Tomažu vetra suho petje, suha pomlad, sušno poletje.', source: '- slovenski' },
-  { id: 'proverb-20261222', type: 'proverb', date: '2026-12-22', text: 'Kakršno je vreme na Hanko do večera, takšna bo zima do pomladi.', source: '- ukrajinski' },
-  { id: 'proverb-20261223', type: 'proverb', date: '2026-12-23', text: 'Veliko dežja pred božičem, po sv. Janezu ne bo kruha.', source: '- nemški' },
-  { id: 'proverb-20261224', type: 'proverb', date: '2026-12-24', text: 'Če na sveti večer voda kaplja s strehe, se bo zima še dolgo vlekla.', source: '- poljski' },
-  { id: 'proverb-20261225', type: 'proverb', date: '2026-12-25', text: 'Zelen božič, bela velika noč.', source: '- slovenski' },
-  { id: 'proverb-20261226', type: 'proverb', date: '2026-12-26', text: 'Če Štefana burja prinese, vinogradniku pridelek odnese.', source: '- slovenski' }
+  { id: 'proverb-10122026', type: 'proverb', date: '2026-12-10', text: 'Kdor drugemu jamo koplje, sam vanjo pade.', source: '- slovenski pregovor' },
+  { id: 'proverb-12122026', type: 'proverb', date: '2026-12-12', text: 'To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor. To je pregovor.', source: '-hrvaški' }
 ];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
@@ -113,8 +97,7 @@ function goToDate(key) {
   if (offset>maxLoaded) { appendDays(maxLoaded+1,offset-maxLoaded); observeSections(); }
   const section=loadedDays.get(key); if (!section) return;
   updateChipSelection(key);
-  const homePage = document.getElementById('homePage');
-  if (homePage && !homePage.classList.contains('active')) showPageRef('home');
+  if (!document.getElementById('homePage').classList.contains('active')) showPageRef('home');
   const header=document.querySelector('.topbar'), headerHeight=header ? header.getBoundingClientRect().height : 0;
   window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-headerHeight-12),behavior:'smooth'});
 }
@@ -137,9 +120,8 @@ function prependFutureDates() {
 let sectionObserver;
 function observeSections(){ if(!sectionObserver)return; document.querySelectorAll('.day-section').forEach(section=>{if(!section.dataset.observed){sectionObserver.observe(section);section.dataset.observed='1';}}); }
 function updateActiveDateFromScroll(){
-  const homePage = document.getElementById('homePage');
-  if(homePage && !homePage.classList.contains('active'))return;
-  const sections=[...stream.querySelectorAll('.day-section')]; if(!sections.length)return;
+  if(!document.getElementById('homePage').classList.contains('active'))return;
+  const sections=[...document.querySelectorAll('.day-section')]; if(!sections.length)return;
   const header=document.querySelector('.topbar'), anchor=(header?.getBoundingClientRect().bottom ?? 0)+24; let current=sections[0];
   for(const section of sections){const rect=section.getBoundingClientRect();if(rect.top<=anchor&&rect.bottom>anchor){current=section;break;}if(rect.top<=anchor)current=section;else if(rect.top>anchor)break;}
   updateChipSelection(current.dataset.date);
@@ -156,28 +138,17 @@ export function openHomeToday(){
 
 export function initHome({showPage}) {
   stream=document.getElementById('dayStream'); dateNav=document.getElementById('dateNav');
-  // Če se modul zažene pred izrisom HTML, počakaj na DOM namesto tihega izhoda.
-  if((!stream||!dateNav) && document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initHome({showPage}), {once:true});
-    return;
-  }
-  if(!stream||!dateNav) {
-    console.error('Koleda: manjka element #dayStream ali #dateNav.');
-    return;
-  }
+  if(!stream||!dateNav)return;
   showPageRef=showPage; loadedDays=new Map(); loading=false;
   const today=new Date();today.setHours(0,0,0,0); selectedChipKey=keyOf(today);
   const todayOffset=offsetForKey(selectedChipKey); appendDays(0,Math.max(15,todayOffset+8)); renderDateNav(today);
   let suppressDateClick=false;
   dateNav.addEventListener('click',event=>{if(suppressDateClick){suppressDateClick=false;event.preventDefault();return;}const chip=event.target.closest('.date-chip');if(!chip||!dateNav.contains(chip))return;event.preventDefault();goToDate(chip.dataset.date);});
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  if('IntersectionObserver' in window) {
-    sectionObserver=new IntersectionObserver(updateActiveDateFromScroll,{root:null,rootMargin:'-125px 0px -65% 0px',threshold:[0,.1,.25,.5]});
-    observeSections();
-  }
+  sectionObserver=new IntersectionObserver(updateActiveDateFromScroll,{root:null,rootMargin:'-125px 0px -65% 0px',threshold:[0,.1,.25,.5]}); observeSections();
   let activeScrollTick=false;window.addEventListener('scroll',()=>{if(activeScrollTick)return;activeScrollTick=true;requestAnimationFrame(()=>{activeScrollTick=false;updateActiveDateFromScroll();});},{passive:true});
   const sentinel=document.getElementById('loadingSentinel');
-  if(sentinel && 'IntersectionObserver' in window){const loadObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!loading){loading=true;const max=Math.max(...[...loadedDays.values()].map(s=>Number(s.dataset.offset)));appendDays(max+1,7);observeSections();loading=false;}},{rootMargin:'1000px'});loadObserver.observe(sentinel);}
+  if(sentinel){const loadObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!loading){loading=true;const max=Math.max(...[...loadedDays.values()].map(s=>Number(s.dataset.offset)));appendDays(max+1,7);observeSections();loading=false;}},{rootMargin:'1000px'});loadObserver.observe(sentinel);}
   let extendingDates=false;dateNav.addEventListener('scroll',()=>{if(extendingDates)return;if(dateNav.scrollLeft<220){extendingDates=true;prependFutureDates();extendingDates=false;}});
   let dragStartX=0,dragStartScroll=0,dragging=false,dragCandidate=false;
   dateNav.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;dragCandidate=true;dragging=false;dragStartX=event.clientX;dragStartScroll=dateNav.scrollLeft;});
