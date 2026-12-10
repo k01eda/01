@@ -40,6 +40,18 @@ export const events = [
     symbol: '🕯️'
   },
    {
+    name: 'PREDAVANJE: Zimski solsticij - vrata v nevidno',
+    date: '2026-12-17',
+    dateLabel: '17. december 2026',
+    time: '18:00',
+    subtitle: 'Med astronomijo in starodavnimi misteriji',
+    organizer: 'Nova Akropola - šola filozofije',
+    location: 'Wolfova 8, Ljubljana',
+    registration: 'Prijava v spodnji povezavi',
+    link: 'https://akropola.org/zimski-solsticij-vrata-v-nevidno/',
+    symbol: '🏛️'
+  },
+   {
     name: 'STAROVERSKA VEČA',
     date: '2026-12-19',
     dateLabel: '19. december 2026',
