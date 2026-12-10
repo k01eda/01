@@ -1,8 +1,365 @@
-// Vsebina zavihka Članki / Izročilo.
-export const articles = [];
+// Vsebina strani »Članki / Izročilo«.
+// Vsaka objava je samostojen objekt. Za novo objavo kopiraj enega od spodnjih primerov
+// v seznam articles in spremeni datum, naslov ter vsebino.
+//
+// Podprte vrste:
+// homework-text  – domača naloga z besedilnim odgovorom
+// homework-photo – domača naloga s fotografijo
+// question       – vprašanje dneva (odgovor DA)
+// event           – obiskovalec deli dogodek ali filmsko projekcijo
+//
+// Starejše objave se samodejno skrijejo. Prikažejo se današnja in prihodnje objave.
+
+export const articles = [
+  {
+    id: 'naloga-2026-12-10',
+    date: '2026-12-10',
+    type: 'homework-text',
+    title: 'DOMAČA NALOGA',
+    content: 'Zapišite eno pozitivno misel.',
+    note: 'Besedilo bo objavljeno v koledarju.'
+  },
+  {
+    id: 'lucija-2026-12-13',
+    date: '2026-12-13',
+    type: 'homework-photo',
+    title: 'SV. LUCIJA – ČAS LUČI',
+    content: 'Prižiganje sveče velja za lep obred privabljanja svetlobe v najtemnejšem delu leta. Ponekod so svečo prižgali v zahvalo ali prošnjo za zdravje oči.\n\nNa ta dan se poseje božična pšenica, in ko zraste, se vanjo postavi sveča, ki se prižge na sveti večer.',
+    task: 'Prižgi svečo ali posadi božično pšenico in pošlji fotografijo s svojim vzdevkom ali imenom.',
+    note: 'Fotografija bo objavljena v koledarju.'
+  }
+
+  // PRIMER 3. VRSTE – VPRAŠANJE DNEVA
+  // Kopiraj objekt, odstrani komentarje in določi datum ter vprašanje.
+  // {
+  //   id: 'vprasanje-2026-12-14',
+  //   date: '2026-12-14',
+  //   type: 'question',
+  //   title: 'VPRAŠANJE DNEVA',
+  //   content: 'Ali ste že kdaj posejali božično pšenico?',
+  //   note: 'Odgovori obiskovalcev bodo objavljeni v koledarju.'
+  // },
+
+  // PRIMER 4. VRSTE – DOGODEK
+  // Kopiraj objekt, odstrani komentarje in določi datum ter navodilo.
+  // {
+  //   id: 'dogodek-2026-12-15',
+  //   date: '2026-12-15',
+  //   type: 'event',
+  //   title: 'DOGODEK',
+  //   content: 'Poznaš dogodek, povezan s staroverstvom, v svoji bližini? Ali veš za film o staroverstvu, ki je na sporedu?',
+  //   note: 'Prispevki obiskovalcev bodo objavljeni v koledarju.'
+  // }
+];
+
+const EMAIL = 'timijanfkpv@gmail.com';
+
+function localISODate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function formatDate(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Intl.DateTimeFormat('sl-SI', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).format(new Date(year, month - 1, day));
+}
+
+function escapeHTML(value = '') {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function addStyles() {
+  if (document.getElementById('koleda-articles-styles')) return;
+
+  const style = document.createElement('style');
+  style.id = 'koleda-articles-styles';
+  style.textContent = `
+    #articlesPage .ka-list {
+      display: grid;
+      gap: 18px;
+      width: 100%;
+    }
+    #articlesPage .ka-card {
+      overflow: hidden;
+      border: 1px solid #dfe7dc;
+      border-radius: 18px;
+      background: #fff;
+      color: #29352b;
+      box-shadow: 0 3px 14px rgba(35, 60, 38, .055);
+    }
+    #articlesPage .ka-head {
+      padding: 17px 20px;
+      background: #edf3e9;
+    }
+    #articlesPage .ka-date {
+      margin: 0 0 5px;
+      color: #58745a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    #articlesPage .ka-title {
+      margin: 0;
+      color: #29432e;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 750;
+    }
+    #articlesPage .ka-body {
+      padding: 19px 20px 20px;
+    }
+    #articlesPage .ka-copy {
+      margin: 0 0 17px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+    #articlesPage .ka-task-label {
+      margin: 18px 0 10px;
+      font-weight: 750;
+      letter-spacing: .025em;
+    }
+    #articlesPage .ka-form {
+      display: grid;
+      gap: 11px;
+      margin-top: 15px;
+    }
+    #articlesPage .ka-field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    #articlesPage .ka-input,
+    #articlesPage .ka-textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d5ded2;
+      border-radius: 10px;
+      background: #fff;
+      color: #29352b;
+      font: inherit;
+      font-size: 15px;
+    }
+    #articlesPage .ka-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    #articlesPage .ka-file {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      border: 1px dashed #aabca7;
+      border-radius: 10px;
+      background: #f8faf7;
+      font: inherit;
+    }
+    #articlesPage .ka-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 45px;
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #426b49;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #articlesPage .ka-button:hover { background: #34583b; }
+    #articlesPage .ka-note {
+      margin: 0;
+      color: #718071;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    #articlesPage .ka-choice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid #d5ded2;
+      border-radius: 10px;
+    }
+    #articlesPage .ka-choice input { accent-color: #426b49; }
+    #articlesPage .ka-empty {
+      padding: 22px;
+      color: #718071;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      #articlesPage .ka-head { padding: 15px 16px; }
+      #articlesPage .ka-body { padding: 16px; }
+      #articlesPage .ka-title { font-size: 17px; }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function mailto(subject, body) {
+  const url = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = url;
+}
+
+function renderTextForm(article) {
+  return `
+    <form class="ka-form" data-form="text" data-title="${escapeHTML(article.title)}">
+      <div>
+        <label class="ka-field-label">Ime / vzdevek</label>
+        <input class="ka-input" name="nickname" maxlength="60" required placeholder="Vaše ime ali vzdevek">
+      </div>
+      <div>
+        <label class="ka-field-label">Sporočilo</label>
+        <textarea class="ka-textarea" name="message" maxlength="2000" required placeholder="Napišite svojo pozitivno misel ..."></textarea>
+      </div>
+      <button class="ka-button" type="submit">POŠLJI ✉️</button>
+      <p class="ka-note">${escapeHTML(article.note || 'Besedilo bo objavljeno v koledarju.')}</p>
+    </form>`;
+}
+
+function renderPhotoForm(article) {
+  return `
+    <form class="ka-form" data-form="photo" data-title="${escapeHTML(article.title)}">
+      <div>
+        <label class="ka-field-label">Ime / vzdevek</label>
+        <input class="ka-input" name="nickname" maxlength="60" required placeholder="Vaše ime ali vzdevek">
+      </div>
+      <div>
+        <label class="ka-field-label">Fotografija</label>
+        <input class="ka-file" type="file" name="photo" accept="image/*" required>
+      </div>
+      <button class="ka-button" type="submit">POŠLJI FOTOGRAFIJO ✉️</button>
+      <p class="ka-note">${escapeHTML(article.note || 'Fotografija bo objavljena v koledarju.')}</p>
+      <p class="ka-note">Odpre se vaš e-poštni program. Izbrano fotografijo boste morali priložiti sporočilu.</p>
+    </form>`;
+}
+
+function renderQuestionForm(article) {
+  return `
+    <form class="ka-form" data-form="question" data-title="${escapeHTML(article.title)}">
+      <label class="ka-choice">
+        <input type="radio" name="answer" value="DA" required>
+        <span>DA</span>
+      </label>
+      <button class="ka-button" type="submit">POŠLJI ODGOVOR</button>
+      <p class="ka-note">${escapeHTML(article.note || 'Odgovori obiskovalcev bodo objavljeni v koledarju.')}</p>
+    </form>`;
+}
+
+function renderEventForm(article) {
+  return `
+    <form class="ka-form" data-form="event" data-title="${escapeHTML(article.title)}">
+      <div>
+        <label class="ka-field-label">Ime / vzdevek</label>
+        <input class="ka-input" name="nickname" maxlength="60" required placeholder="Vaše ime ali vzdevek">
+      </div>
+      <div>
+        <label class="ka-field-label">Kaj želiš deliti?</label>
+        <label class="ka-choice">
+          <input type="radio" name="kind" value="Dogodek v bližini" required>
+          <span>Dogodek, povezan s staroverstvom</span>
+        </label>
+        <label class="ka-choice">
+          <input type="radio" name="kind" value="Film ali projekcija" required>
+          <span>Film o staroverstvu, ki je na sporedu</span>
+        </label>
+      </div>
+      <div>
+        <label class="ka-field-label">Ime dogodka / filma, kraj, datum ali povezava</label>
+        <textarea class="ka-textarea" name="details" required placeholder="Napišite, kaj ste našli ..."></textarea>
+      </div>
+      <button class="ka-button" type="submit">POŠLJI PREDLOG</button>
+      <p class="ka-note">${escapeHTML(article.note || 'Prispevki obiskovalcev bodo objavljeni v koledarju.')}</p>
+    </form>`;
+}
+
+function renderArticle(article) {
+  let form = '';
+  if (article.type === 'homework-text') form = renderTextForm(article);
+  if (article.type === 'homework-photo') form = renderPhotoForm(article);
+  if (article.type === 'question') form = renderQuestionForm(article);
+  if (article.type === 'event') form = renderEventForm(article);
+
+  return `
+    <article class="ka-card" data-article-id="${escapeHTML(article.id)}">
+      <header class="ka-head">
+        <p class="ka-date">${escapeHTML(formatDate(article.date))}</p>
+        <h2 class="ka-title">${escapeHTML(article.title)}</h2>
+      </header>
+      <div class="ka-body">
+        ${article.content ? `<p class="ka-copy">${escapeHTML(article.content)}</p>` : ''}
+        ${article.task ? `<p class="ka-task-label">${escapeHTML(article.task)}</p>` : ''}
+        ${form}
+      </div>
+    </article>`;
+}
+
+function connectForms(page) {
+  page.querySelectorAll('.ka-form').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const title = form.dataset.title || 'Prispevek za Koledo';
+      const nickname = String(data.get('nickname') || '').trim();
+
+      if (form.dataset.form === 'text') {
+        const message = String(data.get('message') || '').trim();
+        mailto(`Koleda – ${title}`, `Ime / vzdevek: ${nickname}\n\nSporočilo:\n${message}\n\nPrispevek za objavo v koledarju Koleda.`);
+      }
+
+      if (form.dataset.form === 'photo') {
+        const file = data.get('photo');
+        mailto(`Koleda – fotografija`, `Ime / vzdevek: ${nickname}\n\nV e-poštno sporočilo prosim ročno priložite izbrano fotografijo: ${file ? file.name : ''}\n\nFotografija je namenjena objavi v koledarju Koleda.`);
+      }
+
+      if (form.dataset.form === 'question') {
+        const answer = String(data.get('answer') || '');
+        mailto(`Koleda – ${title}`, `Odgovor: ${answer}\n\nOdgovor za objavo v koledarju Koleda.`);
+      }
+
+      if (form.dataset.form === 'event') {
+        const kind = String(data.get('kind') || '');
+        const details = String(data.get('details') || '').trim();
+        mailto(`Koleda – predlog za dogodke`, `Ime / vzdevek: ${nickname}\nVrsta prispevka: ${kind}\n\nPodrobnosti:\n${details}\n\nPredlog za objavo v koledarju Koleda.`);
+      }
+    });
+  });
+}
 
 export function initArticles() {
   const page = document.getElementById('articlesPage');
   if (!page) return;
-  // Članke bova pozneje nalagala iz te ločene datoteke ali iz podatkovne zbirke.
+
+  addStyles();
+
+  const today = localISODate();
+  const visibleArticles = articles
+    .filter(article => article.date && article.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  page.innerHTML = `
+    <div class="ka-list">
+      ${visibleArticles.length
+        ? visibleArticles.map(renderArticle).join('')
+        : '<div class="ka-empty">Za danes še ni objavljenih novih vsebin.</div>'}
+    </div>`;
+
+  connectForms(page);
 }
