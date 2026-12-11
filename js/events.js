@@ -94,12 +94,13 @@ export const events = [
     time: 'od 10.00 do 17.30',
     subtitle: `10:00 – zbor na parkirišču pri Divaški jami
 10:30 – ogled obrednih mest - pot starovercev (Boris Čok)
-12:30-14:30 – druženje v naravi v Topoličju (hrana iz nahrbtnikov, dobrodošla tudi izmenjava) in prikaz slovanskega koledarja (Vladimir Rosa)
-– [v primeru neugodnega vremena si bomo v sprejemnem centru Jamarskega društva Gregor Žiberna Divača ogledali dokumentarec s staroversko tematiko]
-14:30-14:45* – premik na parkirišče pri D. jami (*zbor za udeležence v 2. delu)
+12:30 – druženje v naravi v Topoličju (hrana iz nahrbtnikov),
+        prikaz slovanskega koledarja (Vladimir Rosa)
+        [v primeru neugodnega vremena si bomo ogledali dokumentarec]
+14:30 – premik na parkirišče pri D. jami (*zbor za udeležence v 2. delu)
 14:45 – odhod z vozili na Klemenko do kamnitega kroga in nabiranje suhljadi za obredni ogenj
-Ob sončnem zahodu – prižig ognja, obred in petje (Boris Čok, Bogdan Rahten, Doroteja Vrbanova); zaključek okoli 17:30
-Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica ali dež) druženje odpade.`,
+Ob sončnem zahodu – prižig ognja, obred in petje (Boris Čok, Bogdan Rahten, Doroteja Vrbanova).
+Oblecite se razmeram primerno. Ob zelo neugodnem vremenu druženje odpade.`,
     organizer: 'Otroci Triglava',
     location: 'Divaška jama',
     registration: 'Prijava do 19.12. 12:00 preko spodnje povezave',
@@ -154,13 +155,27 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu (močna burja, poledica
     link: '',
     symbol: '🎈'
   },
+  {
+    name: 'OGLED POTOČKE ZIJAVKE, astronomskega pripomočka in močnih točk v njej',
+    date: '2026-12-27',
+    dateLabel: '27. december 2026',
+    time: '11:00 - 16:30',
+    subtitle: `Ogled starodavnega astronomskega pripomočka v Potočki zijavki, ki nakazuje zimski solsticij. 
+    Obisk močnih mest svetišča pete moči v Zijavki - tročanov ognjene in vodne moči ter skupnega megalita s peto močjo`,
+    organizer: 'Mitja Fajdiga',
+    location: 'Parkirišče pod Turistično kmetijo Rogar (ob glavni cesti), Podolševa;',
+    registration: '',
+    link: 'https://www.facebook.com/events/1646034779939972',
+    symbol: '⛰️'
+  },
        {
     name: 'FILM: TIHA MILOST, drama',
     date: '2026-12-28',
     endDate: '2027-01-15',
     dateLabel: 'december/januar',
     time: '',
-    subtitle: 'Uspešna italijanska odvetnica slovenskega rodu Nadja se po letih odsotnosti vrne v domačo vas ob slovensko-italijanski meji, da bi se poslovila od umirajoče babice. V objemu tesno povezane skupnosti se sooči z razpetostjo med dvema kulturama, starodavnimi običaji in dolgo zakopanimi družinskimi skrivnostmi.',
+    subtitle: `Uspešna italijanska odvetnica slovenskega rodu Nadja se po letih odsotnosti vrne v domačo vas ob slovensko-italijanski meji, da bi se poslovila od umirajoče babice. 
+    V objemu tesno povezane skupnosti se sooči z razpetostjo med dvema kulturama, starodavnimi običaji in dolgo zakopanimi družinskimi skrivnostmi.`,
     organizer: '',
     location: 'v kinu',
     registration: '',
