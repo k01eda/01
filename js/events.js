@@ -119,6 +119,38 @@ Oblecite se razmeram primerno. Ob zelo neugodnem vremenu druženje odpade.`,
     link: '',
     symbol: '☀️'
   },
+    {
+    name: 'SIMPOZIJ PREOBRAZBA ZEMLJE in ČLOVEKA: ZIMSKI SOLSTICIJ',
+    date: '2026-12-22',
+    dateLabel: '22. december 2026',
+    time: '18:00',
+    subtitle: `*Robi Lavin: Holistično vedenje za zdravje človeka, prostora in domovanje skupnosti
+
+*Martina Puc: Boljša družba nastaja z novimi pristopi v sodelovanju in soustvarjanju - Ecocivilizacija Slovenija
+
+*Marko Pogačnik: Na poti k prenovi Zemlje
+
+*Semir Osmanagić: Energija piramida - istinska duhovnost - vibracije
+
+*Monika Škoberne "Zavod Zvezdne poti v nadaljevanju astroarheoloških odkrivanj patra Karla Gržana."
+
+*Irma Dolinar in Aleš Homovec: Ko se nebo zrcali v zemlji, Megaliti, linije zimskega solsticija in Plejade v Dalmaciji
+
+*Jana Apih: Turizem, ki ga soustvarjamo: ko obiskovalec postane del skupnosti
+
+*Ivan Hribar: Kako turizem pomaga za okolje in ljudi
+
+*Karin Lavin: Umetnost in pedagogika kulturne dediščine
+
+*Ljoba Jenče: Ko v glasu zaživi vesolje: petje kot živ pretok makro in mikrokozmičnih sil
+
+*Janez Jocif, Federica Lo Pinto in Tilen Udovič: Srednjeveška božična glasbena obredja`,
+    organizer: 'Zavod Anima Mundi.',
+    location: 'Zoom',
+    registration: '',
+    link: 'https://www.geomantija.si/konferenca-preobrazba-zemlje-in-cloveka-zimski-solsticij-2026/',
+    symbol: '☀️'
+  },
   {
     name: 'SVETI VEČER - čas družinske povezanosti',
     date: '2026-12-24',
