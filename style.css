@@ -65,7 +65,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
   height:74px;
   padding:5px 8px;
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(4,1fr);
   align-items:center;
   border:1px solid #e6e5df;
   border-radius:999px;
