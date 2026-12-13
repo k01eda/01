@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Koleda â€” naravni koledar</title>
+  <title>Koleda Ã¢â‚¬â€ naravni koledar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,10 +12,15 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Koleda â€“ domov" data-page-link="home">
-      <img src="images/logo-reference.jpg" alt="Koleda" class="brand-logo">
+    <div class="topbar-main">
+      <a class="brand" href="#" aria-label="Koleda Ã¢â‚¬â€œ domov" data-page-link="home">
+        <img src="images/logo-reference.jpg" alt="Koleda" class="brand-logo">
+      </a>
+      <nav class="date-nav" id="dateNav" aria-label="Datumi"></nav>
+    </div>
+    <a class="pinned-task" href="mailto:timijanfkpv@gmail.com?subject=Koledina%20naloga%20%E2%80%93%20fotografija&body=Vzdevek%20ali%20ime%3A%5Cn%5CnElektronskemu%20sporo%C4%8Dilu%20ro%C4%8Dno%20prilo%C5%BEi%20fotografijo.%5CnFotografija%20bo%20objavljena%20na%20spletni%20strani." aria-label="Odpri e-poÅ¡to za Koledino nalogo">
+      Naloga: priÅ¾gi sveÄo ali posadi boÅ¾iÄno pÅ¡enico
     </a>
-    <nav class="date-nav" id="dateNav" aria-label="Datumi"></nav>
   </header>
 
   <main id="mainContent">
@@ -25,25 +30,25 @@
     </section>
 
     <section id="articlesPage" class="page simple-page">
-      <p class="eyebrow">KOLEDIN ZAPIS</p><h1>ÄŒlanki</h1>
-      <p class="page-intro">DaljÅ¡i zapisi, razlage naravnih ciklov, simbolov in izroÄila.</p>
+      <p class="eyebrow">KOLEDIN ZAPIS</p><h1>Ã„Å’lanki</h1>
+      <p class="page-intro">DaljÃ…Â¡i zapisi, razlage naravnih ciklov, simbolov in izroÃ„Âila.</p>
     </section>
     <section id="moonPage" class="page simple-page">
-      <p class="eyebrow">IZROÄŒILO</p><h1>ÄŒlanki</h1>
-      <p class="page-intro">ÄŒlanki, izroÄilo, zapisane zgodbe, pravljice.</p>
-      <div class="simple-card moon-panel"><span class="large-moon">â˜¾</span><div><h2>Lunin ritem</h2><p>Lunine mene bova povezala z astronomskim izraÄunom v naslednjem koraku.</p></div></div>
+      <p class="eyebrow">IZROÃ„Å’ILO</p><h1>Ã„Å’lanki</h1>
+      <p class="page-intro">Ã„Å’lanki, izroÃ„Âilo, zapisane zgodbe, pravljice.</p>
+      <div class="simple-card moon-panel"><span class="large-moon">Ã¢ËœÂ¾</span><div><h2>Lunin ritem</h2><p>Lunine mene bova povezala z astronomskim izraÃ„Âunom v naslednjem koraku.</p></div></div>
     </section>
     <section id="searchPage" class="page simple-page">
-      <p class="eyebrow">RAZIÅ ÄŒI KOLEDO</p><h1>Iskanje</h1>
-      <p class="page-intro">PoiÅ¡Äi datum, praznik, rastlino ali temo.</p>
-      <label class="search-box"><span>âŒ•</span><input id="searchInput" type="search" placeholder="Kaj iÅ¡ÄeÅ¡?"></label>
+      <p class="eyebrow">RAZIÃ…Â Ã„Å’I KOLEDO</p><h1>Iskanje</h1>
+      <p class="page-intro">PoiÃ…Â¡Ã„Âi datum, praznik, rastlino ali temo.</p>
+      <label class="search-box"><span>Ã¢Å’â€¢</span><input id="searchInput" type="search" placeholder="Kaj iÃ…Â¡Ã„ÂeÃ…Â¡?"></label>
       <p class="search-hint" id="searchHint">Iskanje bomo povezali z vsebino Koleda.</p>
     </section>
     <section id="eventsPage" class="page simple-page">
       <p class="eyebrow">KOLEDAR DOGODKOV</p><h1>Dogodki</h1>
-      <p class="page-intro">PrihajajoÄi dogodki, praznovanja, pomembni prehodi in prazniki ter dela prosti dnevi.</p>
-      <div class="event-row"><span class="event-symbol">âœ¦</span><div><strong>Barbara</strong><small>4. december Â· praznik</small></div></div>
-      <div class="event-row"><span class="event-symbol">â˜¼</span><div><strong>Zimski sonÄni obrat</strong><small>21. december Â· letni cikel</small></div></div>
+      <p class="page-intro">PrihajajoÃ„Âi dogodki, praznovanja, pomembni prehodi in prazniki ter dela prosti dnevi.</p>
+      <div class="event-row"><span class="event-symbol">Ã¢Å“Â¦</span><div><strong>Barbara</strong><small>4. december Ã‚Â· praznik</small></div></div>
+      <div class="event-row"><span class="event-symbol">Ã¢ËœÂ¼</span><div><strong>Zimski sonÃ„Âni obrat</strong><small>21. december Ã‚Â· letni cikel</small></div></div>
     </section>
   </main>
 
@@ -52,7 +57,7 @@
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 6 35 18v17H24V25H16v10H5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
     </button>
 
-    <button class="nav-button" data-page="articles" aria-label="IzroÄilo">
+    <button class="nav-button" data-page="articles" aria-label="IzroÃ„Âilo">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5c0 11.5-5 16.5-16.5 16.5C15 20 20 25 20 36.5 20 25 25 20 36.5 20 25 20 20 15 20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
     </button>
     <button class="nav-button" data-page="search" aria-label="Iskanje">
