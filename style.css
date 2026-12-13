@@ -297,3 +297,37 @@ html{scroll-padding-top:166px}
   }
   .day-section{scroll-margin-top:146px}
 }
+
+
+/* FIKSNI BOX Z DANAÅ NJIM ENODNEVNIM DOGODKOM */
+.pinned-event{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:min(calc(100% - 48px),1120px);
+  min-height:36px;
+  margin:0 auto;
+  padding:7px 14px;
+  border:1px solid #deded8;
+  border-radius:11px;
+  background:#f4f4ef;
+  color:#424a2b;
+  text-align:center;
+  text-decoration:none;
+  font:600 14px/1.3 "DM Sans",sans-serif;
+  box-shadow:0 2px 7px rgba(28,30,22,.08);
+  -webkit-tap-highlight-color:transparent;
+}
+.pinned-event:hover{background:#e9eadf}
+.pinned-event:focus-visible{outline:2px solid #424a2b;outline-offset:3px}
+#todayEventName{font-weight:700}
+@media(max-width:720px){
+  .pinned-event{
+    width:calc(100% - 24px);
+    min-height:34px;
+    padding:6px 9px;
+    border-radius:9px;
+    font-size:12px;
+  }
+}
