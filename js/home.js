@@ -71,7 +71,25 @@ const posts = [
   { id: 'proverb-20261223', type: 'proverb', date: '2026-12-23', text: 'Veliko dežja pred božičem, po sv. Janezu ne bo kruha.', source: '- nemški' },
   { id: 'proverb-20261224', type: 'proverb', date: '2026-12-24', text: 'Če na sveti večer voda kaplja s strehe, se bo zima še dolgo vlekla.', source: '- poljski' },
   { id: 'proverb-20261225', type: 'proverb', date: '2026-12-25', text: 'Zelen božič, bela velika noč.', source: '- slovenski' },
-  { id: 'proverb-20261226', type: 'proverb', date: '2026-12-26', text: 'Če Štefana burja prinese, vinogradniku pridelek odnese.', source: '- slovenski' }
+  { id: 'proverb-20261226', type: 'proverb', date: '2026-12-26', text: 'Če Štefana burja prinese, vinogradniku pridelek odnese.', source: '- slovenski' },
+  {
+    id: 'tradition-20261214',
+    type: 'tradition',
+    date: '2026-12-14',
+    image: 'images/berries.jpg',
+    title: 'Drugi dan Lucijinega opazovanja',
+    text: 'Po enem od ljudskih verovanj naj bi vreme tega dne napovedovalo vreme v februarju prihodnjega leta.'
+  },
+  {
+    id: 'moon-20261214',
+    type: 'moon',
+    date: '2026-12-14',
+    image: 'images/luna.jpg',
+    title: 'LUNA V STRELCU',
+    good: 'Dober dan za: prijateljstva, skupinsko delo, prostovoljstvo, tehnologijo in nove ideje.',
+    bad: 'Manj primeren za: rutino, posesivnost, omejevanje svobode in zapiranje pred novostmi.',
+    plants: 'Ugodno: cvetlice, cvetne čebulice, sivka, brokoli in cvetača.'
+  }
 ];
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
@@ -93,6 +111,26 @@ function renderPost(post, date) {
           <p class="proverb-source">${post.source}</p>
         </div>
       </article>`;
+  }
+
+  if (post.type === 'tradition') {
+    if (post.date !== keyOf(date)) return '';
+    return `
+      <article class="date-post proverb-post tradition-post" style="background:#fff; color:#222; margin-top:0; display:flex; flex-direction:row; align-items:stretch; overflow:hidden; padding:0;">
+        <div class="tradition-image" style="width:34%; flex:0 0 34%; min-height:190px; overflow:hidden;">
+          <img src="${post.image}" alt="" style="display:block; width:100%; height:100%; min-height:190px; object-fit:cover;">
+        </div>
+        <div class="proverb-inner" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px 28px;">
+          <h2 style="margin:0 0 10px; font-size:clamp(17px, 1.8vw, 22px);">${post.title}</h2>
+          <p class="proverb-text" style="margin:0;">${post.text}</p>
+        </div>
+      </article>
+      <style>
+        @media (max-width:600px) {
+          .tradition-post .tradition-image { width:36% !important; flex-basis:36% !important; }
+          .tradition-post .proverb-inner { padding:18px !important; }
+        }
+      </style>`;
   }
 
   if (post.type === 'moon') {
@@ -163,7 +201,10 @@ function makeDay(offset) {
   section.dataset.date = key;
   section.dataset.offset = offset;
 
-  section.innerHTML = posts.map(post => renderPost(post, date)).join('');
+  const order = { date: 0, proverb: 1, tradition: 2, moon: 3 };
+  section.innerHTML = [...posts]
+    .sort((a, b) => (order[a.type] ?? 99) - (order[b.type] ?? 99))
+    .map(post => renderPost(post, date)).join('');
 
   loadedDays.set(key, section);
   return section;
