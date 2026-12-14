@@ -1,82 +1,169 @@
 <!doctype html>
 <html lang="sl">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Koleda ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â naravni koledar</title>
+  <title>Koleda — naravni koledar</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header class="topbar">
+
     <div class="topbar-main">
-      <a class="brand" href="#" aria-label="Koleda ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ domov" data-page-link="home">
+      <a class="brand" href="#" aria-label="Koleda – domov" data-page-link="home">
         <img src="images/logo-reference.jpg" alt="Koleda" class="brand-logo">
       </a>
+
       <nav class="date-nav" id="dateNav" aria-label="Datumi"></nav>
     </div>
-    <a class="pinned-task" href="mailto:timijanfkpv@gmail.com?subject=Koledina%20naloga%20%E2%80%93%20fotografija&body=Elektronskemu sporoÄilu roÄno priloÅ¾i fotografijo.
-      Fotografija bo objavljena na spletni strani." aria-label="Odpri e-poÅ¡to za Koledino nalogo">
-      ðŸ’Œ Naloga: priÅ¾gi sveÄo ali posadi boÅ¾iÄno pÅ¡enico
+
+    <a class="pinned-task"
+       href="mailto:timijanfkpv@gmail.com?subject=Koledina%20naloga%20%E2%80%93%20fotografija&body=Elektronskemu%20sporo%C4%8Dilu%20ro%C4%8Dno%20prilo%C5%BEi%20fotografijo.%0A%0AFotografija%20bo%20objavljena%20na%20spletni%20strani."
+       aria-label="Odpri e-pošto za Koledino nalogo">
+      💌 FOTO IZZIV: PRIŽGI SVEČO ALI POSADI BOŽIČNO PŠENICO
     </a>
+
     <a class="pinned-task"
        href="mailto:timijanfkpv@gmail.com?subject=Novoletne%20%C5%BEelje&body=Vzdevek%20ali%20ime:%0D%0A%0D%0ANapi%C5%A1i%20svoje%20%C5%BEelje%20za%20novo%20leto:%0D%0A%0D%0ASporo%C4%8Dilo%20bo%20objavljeno%20na%20spletni%20strani."
-       aria-label="PoÅ¡lji novoletne Å¾elje">
-      ðŸ’Œ NapiÅ¡i svoje Å¾elje za novo leto
+       aria-label="Pošlji novoletne želje">
+      💌 IZZIV: NAPIŠI NOVOLETNE ŽELJE ZA LETO 2027
     </a>
+
     <a class="pinned-event" href="#" data-page-link="events" aria-label="Odpri stran z dogodki">
-      Danes: <span id="todayEventName">Nalagam dogodek â€¦</span>
+      Danes: <span id="todayEventName">Nalagam dogodek …</span>
     </a>
+
   </header>
 
   <main id="mainContent">
+
     <section id="homePage" class="page active" aria-label="Dnevni koledar">
       <div id="dayStream" class="day-stream"></div>
-      <div id="loadingSentinel" class="loading-sentinel"><span></span></div>
+      <div id="loadingSentinel" class="loading-sentinel">
+        <span></span>
+      </div>
     </section>
 
     <section id="articlesPage" class="page simple-page">
-      <p class="eyebrow">KOLEDIN ZAPIS</p><h1>Ãƒâ€žÃ…â€™lanki</h1>
-      <p class="page-intro">DaljÃƒâ€¦Ã‚Â¡i zapisi, razlage naravnih ciklov, simbolov in izroÃƒâ€žÃ‚Âila.</p>
+      <p class="eyebrow">KOLEDIN ZAPIS</p>
+      <h1>Članki</h1>
+      <p class="page-intro">
+        Daljši zapisi, razlage naravnih ciklov, simbolov in izročila.
+      </p>
     </section>
+
     <section id="moonPage" class="page simple-page">
-      <p class="eyebrow">IZROÃƒâ€žÃ…â€™ILO</p><h1>Ãƒâ€žÃ…â€™lanki</h1>
-      <p class="page-intro">Ãƒâ€žÃ…â€™lanki, izroÃƒâ€žÃ‚Âilo, zapisane zgodbe, pravljice.</p>
-      <div class="simple-card moon-panel"><span class="large-moon">ÃƒÂ¢Ã‹Å“Ã‚Â¾</span><div><h2>Lunin ritem</h2><p>Lunine mene bova povezala z astronomskim izraÃƒâ€žÃ‚Âunom v naslednjem koraku.</p></div></div>
+      <p class="eyebrow">IZROČILO</p>
+      <h1>Izročilo</h1>
+      <p class="page-intro">
+        Izročilo, zapisane zgodbe, pravljice in starodavno znanje.
+      </p>
+
+      <div class="simple-card moon-panel">
+        <span class="large-moon">🌙</span>
+        <div>
+          <h2>Lunin ritem</h2>
+          <p>
+            Lunine mene bova povezala z astronomskim izračunom v naslednjem koraku.
+          </p>
+        </div>
+      </div>
     </section>
+
     <section id="searchPage" class="page simple-page">
-      <p class="eyebrow">RAZIÃƒâ€¦Ã‚Â Ãƒâ€žÃ…â€™I KOLEDO</p><h1>Iskanje</h1>
-      <p class="page-intro">PoiÃƒâ€¦Ã‚Â¡Ãƒâ€žÃ‚Âi datum, praznik, rastlino ali temo.</p>
-      <label class="search-box"><span>ÃƒÂ¢Ã…â€™Ã¢â‚¬Â¢</span><input id="searchInput" type="search" placeholder="Kaj iÃƒâ€¦Ã‚Â¡Ãƒâ€žÃ‚ÂeÃƒâ€¦Ã‚Â¡?"></label>
-      <p class="search-hint" id="searchHint">Iskanje bomo povezali z vsebino Koleda.</p>
+      <p class="eyebrow">RAZIŠČI KOLEDO</p>
+      <h1>Iskanje</h1>
+      <p class="page-intro">
+        Poišči datum, praznik, rastlino ali temo.
+      </p>
+
+      <label class="search-box">
+        <span>🔎</span>
+        <input id="searchInput" type="search" placeholder="Kaj iščeš?">
+      </label>
+
+      <p class="search-hint" id="searchHint">
+        Iskanje bomo povezali z vsebino Koleda.
+      </p>
     </section>
+
     <section id="eventsPage" class="page simple-page">
-      <p class="eyebrow">KOLEDAR DOGODKOV</p><h1>Dogodki</h1>
-      <p class="page-intro">PrihajajoÃƒâ€žÃ‚Âi dogodki, praznovanja, pomembni prehodi in prazniki ter dela prosti dnevi.</p>
-      <div class="event-row"><span class="event-symbol">ÃƒÂ¢Ã…â€œÃ‚Â¦</span><div><strong>Barbara</strong><small>4. december Ãƒâ€šÃ‚Â· praznik</small></div></div>
-      <div class="event-row"><span class="event-symbol">ÃƒÂ¢Ã‹Å“Ã‚Â¼</span><div><strong>Zimski sonÃƒâ€žÃ‚Âni obrat</strong><small>21. december Ãƒâ€šÃ‚Â· letni cikel</small></div></div>
+      <p class="eyebrow">KOLEDAR DOGODKOV</p>
+      <h1>Dogodki</h1>
+      <p class="page-intro">
+        Prihajajoči dogodki, praznovanja, pomembni prehodi in prazniki ter dela prosti dnevi.
+      </p>
+
+      <div class="event-row">
+        <span class="event-symbol">✦</span>
+        <div>
+          <strong>Barbara</strong>
+          <small>4. december · praznik</small>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <span class="event-symbol">☀</span>
+        <div>
+          <strong>Zimski sončni obrat</strong>
+          <small>21. december · letni cikel</small>
+        </div>
+      </div>
     </section>
+
   </main>
 
   <nav class="bottom-nav" aria-label="Glavna navigacija">
+
     <button class="nav-button selected" data-page="home" aria-label="Domov">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 6 35 18v17H24V25H16v10H5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M5 18 20 6 35 18v17H24V25H16v10H5Z"
+          fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
     </button>
 
-    <button class="nav-button" data-page="articles" aria-label="IzroÃƒâ€žÃ‚Âilo">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5c0 11.5-5 16.5-16.5 16.5C15 20 20 25 20 36.5 20 25 25 20 36.5 20 25 20 20 15 20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <button class="nav-button" data-page="articles" aria-label="Izročilo">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3.5c0 11.5-5 16.5-16.5 16.5C15 20 20 25 20 36.5 20 25 25 20 36.5 20 25 20 20 15 20 3.5Z"
+          fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
     </button>
+
     <button class="nav-button" data-page="search" aria-label="Iskanje">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17.5" cy="17.5" r="11.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m26 26 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="17.5" cy="17.5" r="11.5"
+          fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="m26 26 9 9"
+          fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round"/>
+      </svg>
     </button>
+
     <button class="nav-button" data-page="events" aria-label="Dogodki">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5.5" y="8" width="29" height="27" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 4.5v7M28 4.5v7M5.5 15h29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m20 19 1.7 3.4 3.8.6-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="5.5" y="8" width="29" height="27" rx="3"
+          fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M12 4.5v7M28 4.5v7M5.5 15h29"
+          fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round"/>
+        <path d="m20 19 1.7 3.4 3.8.6-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.6Z"
+          fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linejoin="round"/>
+      </svg>
     </button>
+
   </nav>
 
   <script type="module" src="js/navigation.js"></script>
+
 </body>
 </html>
