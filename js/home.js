@@ -87,10 +87,10 @@ function renderPost(post, date) {
   if (post.type === 'proverb') {
     if (post.date !== keyOf(date)) return '';
     return `
-      <article class="proverb-post">
-        <div class="proverb-copy">
-          <p class="proverb-text">${post.text}</p>
-          <p class="proverb-source">${post.source}</p>
+      <article class="date-post proverb-post" style="background:#fff; color:#222; margin-top:0;">
+        <div style="width:100%; display:flex; flex-direction:column; justify-content:center; gap:16px; padding:26px 30px; box-sizing:border-box;">
+          <p style="margin:0; font-size:clamp(16px, 2vw, 23px); line-height:1.45; font-weight:600; color:#222;">${post.text}</p>
+          <p style="margin:0; text-align:right; font-size:clamp(14px, 1.6vw, 18px); line-height:1.4; font-weight:400; color:#888;">${post.source}</p>
         </div>
       </article>`;
   }
@@ -135,13 +135,17 @@ function renderPost(post, date) {
     const background = content.image
       ? `background-image: linear-gradient(90deg, rgba(15,20,13,.58), rgba(15,20,13,.12)), url('${content.image}')`
       : 'background-image: linear-gradient(120deg, #66704b, #9a9b78)';
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const storyPage = content.story || `story${day}${month}${date.getFullYear()}.html`;
+
     return `
       <article class="date-post" style="${background}">
         <div class="date-post-copy">
           <p class="date-weekday">${weekdayNames[date.getDay()]}</p>
           <h1>${date.getDate()}. ${monthNames[date.getMonth()]} ${date.getFullYear()}</h1>
         </div>
-        <a class="story-play" href="story.html" aria-label="Odpri galerijo fotografij za ${key}" title="Odpri zgodbo">
+        <a class="story-play" href="${storyPage}" aria-label="Odpri zgodbo za ${key}" title="Odpri zgodbo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.8v12.4L19 12 9 5.8Z" fill="currentColor"/></svg>
         </a>
       </article>`;
@@ -159,15 +163,7 @@ function makeDay(offset) {
   section.dataset.date = key;
   section.dataset.offset = offset;
 
-  const datePost = posts.find(post => post.type === 'date');
-  const proverbPost = posts.find(post => post.type === 'proverb' && post.date === key);
-  const remainingPosts = posts.filter(post =>
-    post.type !== 'date' && !(post.type === 'proverb' && post.date === key)
-  );
-  section.innerHTML = [datePost, proverbPost, ...remainingPosts]
-    .filter(Boolean)
-    .map(post => renderPost(post, date))
-    .join('');
+  section.innerHTML = posts.map(post => renderPost(post, date)).join('');
 
   loadedDays.set(key, section);
   return section;
