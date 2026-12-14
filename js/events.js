@@ -349,7 +349,27 @@ export function getUpcomingEvents() {
 
       return endDate && endDate >= today;
     })
-    .sort((a, b) => a.date - b.date || a.index - b.index)
+    .sort((a, b) => {
+      // Današnji enodnevni dogodki imajo prednost pred vsemi
+      // večdnevnimi dogodki, ki danes še trajajo.
+      const isTodaySingleDay = item => {
+        const endDate = item.event.endDate
+          ? eventDateValue({ date: item.event.endDate })
+          : item.date;
+
+        return item.date.getTime() === today.getTime() &&
+          endDate &&
+          endDate.getTime() === item.date.getTime();
+      };
+
+      const priorityA = isTodaySingleDay(a) ? 0 : 1;
+      const priorityB = isTodaySingleDay(b) ? 0 : 1;
+
+      if (priorityA !== priorityB) return priorityA - priorityB;
+
+      // Vsi preostali dogodki ostanejo razvrščeni po začetnem datumu.
+      return a.date - b.date || a.index - b.index;
+    })
     .map(item => item.event);
 }
 
