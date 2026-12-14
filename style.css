@@ -33,7 +33,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 .card-copy .lead{font-size:19px;font-style:italic;font-weight:600;margin-top:0}
 .tips{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:9px}
 .tips li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.3}
-.tips li:before{content:"ÃƒÂ¢Ã‚ÂÃ‚Â§";color:var(--olive);font-size:25px;line-height:19px}
+.tips li:before{content:"â§";color:var(--olive);font-size:25px;line-height:19px}
 .card-actions{display:flex;align-items:center;gap:30px;margin-top:22px;color:#171914}
 .action{border:0;background:none;font-size:34px;padding:0;cursor:pointer;color:inherit;line-height:1;font-family:Arial,sans-serif}
 .read-more{align-self:flex-end;border:0;border-radius:30px;background:var(--sage);padding:13px 25px;margin-top:10px;font:600 19px "DM Sans",sans-serif;cursor:pointer;color:#25291b}
@@ -54,7 +54,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 .event-row strong,.event-row small{display:block}.event-row small{color:var(--muted);margin-top:5px}
 .loading-sentinel{height:60px;display:flex;justify-content:center;align-items:center}
 .loading-sentinel span{width:6px;height:6px;border-radius:50%;background:#c9cbb8}
-/* SPODNJA NAVIGACIJA ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ manjÃƒâ€¦Ã‚Â¡a in minimalistiÃƒâ€žÃ‚Âna */
+/* SPODNJA NAVIGACIJA â€“ manjÅ¡a in minimalistiÄna */
 .bottom-nav{
   position:fixed;
   z-index:30;
@@ -208,7 +208,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 }
 
 
-/* BOX S PREGOVOROM ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ enak osnovni slog kot datumski box */
+/* BOX S PREGOVOROM â€“ enak osnovni slog kot datumski box */
 .proverb-post{
   min-height:104px;
   padding:18px 28px;
@@ -299,7 +299,7 @@ html{scroll-padding-top:166px}
 }
 
 
-/* FIKSNI BOX Z DANAÃ…Â NJIM ENODNEVNIM DOGODKOM */
+/* FIKSNI BOX Z DANAÅ NJIM ENODNEVNIM DOGODKOM */
 .pinned-event{
   display:flex;
   align-items:center;
