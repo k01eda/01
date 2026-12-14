@@ -1,7 +1,7 @@
 import { initHome, openHomeToday } from './home.js';
 import { initMoon } from './moon.js';
 import { initArticles } from './articles.js';
-import { initEvents } from './events.js';
+import { initEvents, scrollToFirstUpcomingEvent } from './events.js';
 import { initSearch } from './search.js';
 
 export function showPage(name) {
@@ -26,6 +26,18 @@ function initNavigation() {
       else showPage(page);
     });
   });
+
+  const todayEventLink = document.getElementById('todayEventLink');
+  if (todayEventLink) {
+    todayEventLink.addEventListener('click', event => {
+      event.preventDefault();
+      showPage('events');
+      // Po prikazu strani počakaj, da je dogodek viden, nato se pomakni do njega.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => scrollToFirstUpcomingEvent());
+      });
+    });
+  }
 
   const brand = document.querySelector('.brand[data-page-link="home"]');
   if (brand) {
