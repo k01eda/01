@@ -107,8 +107,8 @@ function renderPost(post, date) {
     return `
       <article class="date-post proverb-post" style="background:#fff; color:#222; margin-top:0;">
         <div class="proverb-inner">
-          <p class="proverb-text">${post.text}</p>
-          <p class="proverb-source">${post.source}</p>
+          <p class="proverb-text" style="font-weight:400;">${post.text}</p>
+          <p class="proverb-source" style="font-weight:400;">${post.source}</p>
         </div>
       </article>`;
   }
@@ -117,12 +117,12 @@ function renderPost(post, date) {
     if (post.date !== keyOf(date)) return '';
     return `
       <article class="date-post proverb-post tradition-post" style="background:#fff; color:#222; margin-top:0; display:flex; flex-direction:row; align-items:stretch; overflow:hidden; padding:0;">
-        <div class="tradition-image" style="width:34%; flex:0 0 34%; min-height:190px; overflow:hidden;">
-          <img src="${post.image}" alt="" style="display:block; width:100%; height:100%; min-height:190px; object-fit:cover;">
+        <div class="tradition-image" style="width:34%; flex:0 0 34%; min-height:190px; display:flex; align-items:center; justify-content:center; background:#f7f7f4; overflow:hidden;">
+          <img src="${post.image}" alt="" style="display:block; width:100%; height:auto; max-height:320px; object-fit:contain;">
         </div>
         <div class="proverb-inner" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px 28px;">
           <h2 style="margin:0 0 10px; font-size:clamp(17px, 1.8vw, 22px);">${post.title}</h2>
-          <p class="proverb-text" style="margin:0;">${post.text}</p>
+          <p class="proverb-text" style="margin:0; font-weight:400;">${post.text}</p>
         </div>
       </article>
       <style>
@@ -175,7 +175,7 @@ function renderPost(post, date) {
       : 'background-image: linear-gradient(120deg, #66704b, #9a9b78)';
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0');
-    const storyPage = content.story || `story${day}${month}${date.getFullYear()}.html`;
+    const storyPage = 'js/story.js';
 
     return `
       <article class="date-post" style="${background}">
