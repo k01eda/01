@@ -395,9 +395,26 @@ export function updateTodayEventLink() {
 
 export function scrollToFirstUpcomingEvent() {
   const firstRow = document.getElementById('firstUpcomingEvent');
-  if (firstRow) {
-    firstRow.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  if (!firstRow) return;
+
+  // Upoštevaj višino lepljive zgornje vrstice, da naslov dogodka
+  // po pomiku ne ostane skrit za glavo strani.
+  const topbar = document.querySelector('.topbar');
+  const topbarHeight = topbar
+    ? topbar.getBoundingClientRect().height
+    : 0;
+  const extraSpace = 18;
+
+  const targetTop =
+    firstRow.getBoundingClientRect().top +
+    window.scrollY -
+    topbarHeight -
+    extraSpace;
+
+  window.scrollTo({
+    top: Math.max(0, targetTop),
+    behavior: 'smooth'
+  });
 }
 
 export function initEvents() {
