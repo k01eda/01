@@ -367,3 +367,6 @@ html{scroll-padding-top:166px}
   .proverb-post .proverb-text{font-size:16px}
   .proverb-post .proverb-source{font-size:12px}
 }
+
+/* Podpora emojijev in slovenskih znakov */
+.emoji, [class*="emoji"] { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
