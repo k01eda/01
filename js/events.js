@@ -29,8 +29,8 @@ export const events = [
   },
   {
     name: 'LUCIJA - čas luči',
-    date: '2026-12-13',
-    dateLabel: '13. december 2026',
+    date: '2026-12-14',
+    dateLabel: '14. december 2026',
     time: '',
     subtitle: '',
     organizer: '',
