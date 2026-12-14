@@ -117,8 +117,8 @@ function renderPost(post, date) {
     if (post.date !== keyOf(date)) return '';
     return `
       <article class="date-post proverb-post tradition-post" style="background:#fff; color:#222; margin-top:0; display:flex; flex-direction:row; align-items:stretch; overflow:hidden; padding:0;">
-        <div class="tradition-image" style="width:34%; flex:0 0 34%; min-height:190px; display:flex; align-items:center; justify-content:center; background:#f7f7f4; overflow:hidden;">
-          <img src="${post.image}" alt="" style="display:block; width:100%; height:auto; max-height:320px; object-fit:contain;">
+        <div class="tradition-image" style="position:relative; width:34%; flex:0 0 34%; min-height:190px; align-self:stretch; overflow:hidden; background:#f7f7f4;">
+          <img src="${post.image}" alt="" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center;">
         </div>
         <div class="proverb-inner" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px 28px;">
           <h2 style="margin:0 0 10px; font-size:clamp(17px, 1.8vw, 22px);">${post.title}</h2>
