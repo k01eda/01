@@ -332,19 +332,14 @@ function appendEventField(details, label, value, options = {}) {
   details.appendChild(line);
 }
 
-export function initEvents() {
-  const page = document.getElementById('eventsPage');
-  if (!page) return;
 
-  const intro = page.querySelector('.page-intro');
-  page.querySelectorAll('.event-row').forEach(row => row.remove());
-
-  let anchor = intro || page;
+// Vrne dogodke, ki so še aktualni ali se šele bodo začeli.
+// Večdnevni dogodek ostane aktualen do vključno endDate.
+export function getUpcomingEvents() {
   const today = todayAtMidnight();
 
-  events
+  return events
     .map((event, index) => ({ event, index, date: eventDateValue(event) }))
-    // Večdnevni dogodek ostane prikazan do vključno končnega datuma.
     .filter(item => {
       if (!item.date) return false;
 
@@ -354,63 +349,110 @@ export function initEvents() {
 
       return endDate && endDate >= today;
     })
-    // Pri enakem datumu ohrani vrstni red iz seznama.
     .sort((a, b) => a.date - b.date || a.index - b.index)
-    .forEach(({ event }) => {
-      const row = document.createElement('article');
-      row.className = 'event-row';
+    .map(item => item.event);
+}
 
-      const symbol = document.createElement('span');
-      symbol.className = 'event-symbol';
-      symbol.textContent = event.symbol || '✦';
+export function updateTodayEventLink() {
+  const label = document.getElementById('todayEventName');
+  const link = document.getElementById('todayEventLink');
+  const firstEvent = getUpcomingEvents()[0];
 
-      const details = document.createElement('div');
-      details.className = 'event-details';
+  if (!label || !link) return firstEvent || null;
 
-      const name = document.createElement('strong');
-      name.className = 'event-title';
-      name.textContent = event.name || '';
-      details.appendChild(name);
+  if (firstEvent) {
+    label.textContent = firstEvent.name || 'Prvi prihajajoči dogodek';
+    link.setAttribute('aria-label', `Odpri dogodek: ${firstEvent.name || 'prvi prihajajoči dogodek'}`);
+    link.href = '#firstUpcomingEvent';
+  } else {
+    label.textContent = 'Trenutno ni prihajajočih dogodkov';
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+  }
 
-      if (event.dateLabel || event.time) {
-        const dateLine = document.createElement('small');
-        dateLine.className = 'event-date';
-        dateLine.textContent = [event.dateLabel, event.time].filter(Boolean).join(' · ');
-        details.appendChild(dateLine);
-      }
+  return firstEvent || null;
+}
 
-      if (event.subtitle) {
-        const subtitle = document.createElement('p');
-        subtitle.className = 'event-subtitle';
-        subtitle.style.whiteSpace = 'pre-line';
-        subtitle.textContent = event.subtitle;
-        details.appendChild(subtitle);
-      }
+export function scrollToFirstUpcomingEvent() {
+  const firstRow = document.getElementById('firstUpcomingEvent');
+  if (firstRow) {
+    firstRow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 
-      appendEventField(details, 'Organizira:', event.organizer);
-      appendEventField(details, 'Kraj:', event.location);
-      appendEventField(details, 'Prijava:', event.registration, { email: true });
+export function initEvents() {
+  const page = document.getElementById('eventsPage');
+  if (!page) return;
 
-      const href = safeLink(event.link);
-      if (href) {
-        const line = document.createElement('p');
-        line.className = 'event-info event-link-line';
+  const intro = page.querySelector('.page-intro');
+  page.querySelectorAll('.event-row').forEach(row => row.remove());
 
-        const label = document.createElement('b');
-        label.textContent = 'Povezava: ';
+  let anchor = intro || page;
+  const upcomingEvents = getUpcomingEvents();
 
-        const link = document.createElement('a');
-        link.href = href;
-        link.textContent = String(event.link).replace(/^https?:\/\//i, '');
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+  upcomingEvents.forEach((event, index) => {
+    const row = document.createElement('article');
+    row.className = 'event-row';
 
-        line.append(label, link);
-        details.appendChild(line);
-      }
+    // Sidro za gumb »Danes« – vedno kaže na prvi dogodek, ki je prikazan.
+    if (index === 0) {
+      row.id = 'firstUpcomingEvent';
+      row.tabIndex = -1;
+    }
 
-      row.append(symbol, details);
-      anchor.insertAdjacentElement('afterend', row);
-      anchor = row;
-    });
+    const symbol = document.createElement('span');
+    symbol.className = 'event-symbol';
+    symbol.textContent = event.symbol || '✦';
+
+    const details = document.createElement('div');
+    details.className = 'event-details';
+
+    const name = document.createElement('strong');
+    name.className = 'event-title';
+    name.textContent = event.name || '';
+    details.appendChild(name);
+
+    if (event.dateLabel || event.time) {
+      const dateLine = document.createElement('small');
+      dateLine.className = 'event-date';
+      dateLine.textContent = [event.dateLabel, event.time].filter(Boolean).join(' · ');
+      details.appendChild(dateLine);
+    }
+
+    if (event.subtitle) {
+      const subtitle = document.createElement('p');
+      subtitle.className = 'event-subtitle';
+      subtitle.style.whiteSpace = 'pre-line';
+      subtitle.textContent = event.subtitle;
+      details.appendChild(subtitle);
+    }
+
+    appendEventField(details, 'Organizira:', event.organizer);
+    appendEventField(details, 'Kraj:', event.location);
+    appendEventField(details, 'Prijava:', event.registration, { email: true });
+
+    const href = safeLink(event.link);
+    if (href) {
+      const line = document.createElement('p');
+      line.className = 'event-info event-link-line';
+
+      const label = document.createElement('b');
+      label.textContent = 'Povezava: ';
+
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = String(event.link).replace(/^https?:\/\//i, '');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      line.append(label, link);
+      details.appendChild(line);
+    }
+
+    row.append(symbol, details);
+    anchor.insertAdjacentElement('afterend', row);
+    anchor = row;
+  });
+
+  updateTodayEventLink();
 }
