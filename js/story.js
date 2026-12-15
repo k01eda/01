@@ -1,30 +1,60 @@
-<!doctype html>
-<html lang="sl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172018">
-  <title>Koleda â€“ Galerija</title>
-  <link rel="stylesheet" href="story.css">
-</head>
-<body>
-  <main class="gallery" aria-label="Galerija fotografij">
-    <a class="close" href="index.html" aria-label="Zapri galerijo in se vrni na domaÄo stran" title="Domov">Ã—</a>
+// Galerija Koleda – logika za prikaz fotografij
+// Fotografije dodajaj v seznam photos, v vrstnem redu prikaza.
 
-    <button class="gallery-image-button" id="nextImage" type="button"
-            aria-label="PrikaÅ¾i naslednjo fotografijo">
-      <img id="galleryImage" src="images/leaves.jpg" alt="Fotografija 1 od 3">
-      <span class="image-hint">Klikni za naslednjo fotografijo</span>
-    </button>
+(() => {
+  const photos = [
+    'images/leaves.jpg',
+    'images/lantern.jpg',
+    'images/cabin.jpg'
+  ];
 
-    <div class="gallery-footer">
-      <span class="gallery-name">KOLEDA</span>
-      <span id="counter" class="counter">1 / 3</span>
-    </div>
+  const image = document.getElementById('galleryImage');
+  const nextButton = document.getElementById('nextImage');
+  const nextArrow = document.getElementById('nextArrow');
+  const previousButton = document.getElementById('previousImage');
+  const counter = document.getElementById('counter');
 
-    <button class="arrow previous" id="previousImage" type="button" aria-label="PrejÅ¡nja fotografija">â€¹</button>
-    <button class="arrow next" id="nextArrow" type="button" aria-label="Naslednja fotografija">â€º</button>
-  </main>
-  <script src="js/story.js"></script>
-</body>
-</html>
+  if (!image || !nextButton || !previousButton || !nextArrow || !counter) {
+    console.error('Galerija: v story.html manjkajo potrebni elementi.');
+    return;
+  }
+
+  if (photos.length === 0) {
+    counter.textContent = 'Ni fotografij';
+    return;
+  }
+
+  let currentIndex = 0;
+
+  function showPhoto(index) {
+    currentIndex = (index + photos.length) % photos.length;
+    image.src = photos[currentIndex];
+    image.alt = `Fotografija ${currentIndex + 1} od ${photos.length}`;
+    counter.textContent = `${currentIndex + 1} / ${photos.length}`;
+  }
+
+  function showNext() {
+    showPhoto(currentIndex + 1);
+  }
+
+  function showPrevious() {
+    showPhoto(currentIndex - 1);
+  }
+
+  nextButton.addEventListener('click', showNext);
+  nextArrow.addEventListener('click', showNext);
+  previousButton.addEventListener('click', showPrevious);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === ' ') {
+      event.preventDefault();
+      showNext();
+    } else if (event.key === 'ArrowLeft') {
+      showPrevious();
+    } else if (event.key === 'Escape') {
+      window.location.href = 'index.html';
+    }
+  });
+
+  showPhoto(0);
+})();
