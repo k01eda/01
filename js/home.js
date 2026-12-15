@@ -17,46 +17,6 @@ const posts = [
   { id: 'proverb-20261209', type: 'proverb', date: '2026-12-09', text: 'Če volkovi tulijo in se približujejo hišam, prihaja mraz.', source: '- latvijski' },
   { id: 'proverb-20261210', type: 'proverb', date: '2026-12-10', text: 'Rdeče nebo ob sončnem zahodu napoveduje veter in sneg.', source: '- madžarski' },
   { id: 'proverb-20261211', type: 'proverb', date: '2026-12-11', text: 'Kdor drugemu jamo koplje, sam vanjo pade.', source: '- slovenski pregovor' },
-  {
-    id: 'moon-20261210',
-    type: 'moon',
-    date: '2026-12-10',
-    image: 'images/luna.jpg',
-    title: 'LUNA V STRELCU',
-    good: 'Dober dan za: načrtovanje, finance, poslovne odločitve in dolgoročne projekte.',
-    bad: 'Manj primeren za: nepremišljene nakupe, tveganja in prenagljene začetke.',
-    plants: 'Ugodno: korenovke, gomoljnice, čebula, česen in nega zemlje.',
-  },
-  {
-    id: 'moon-20261211',
-    type: 'moon',
-    date: '2026-12-11',
-    image: 'images/luna.jpg',
-    title: 'LUNA V STRELCU',
-    good: 'Dober dan za: dokončevanje nalog, dokumente, odgovorno delo in postavljanje ciljev.',
-    bad: 'Manj primeren za: odlašanje, površnost, zapravljanje in hladne odnose.',
-    plants: 'Ugodno: korenovke, čebulnice, rahljanje zemlje in urejanje gredic.',
-  },
-    {
-    id: 'moon-20261212',
-    type: 'moon',
-    date: '2026-12-12',
-    image: 'images/luna.jpg',
-    title: 'LUNA V STRELCU',
-    good: 'Dober dan za: dopoldne za delo in načrtovanje, zvečer za druženje, ideje in skupne projekte.',
-    bad: 'Manj primeren za: togost, vsiljevanje mnenj in nepremišljene spremembe.',
-    plants: 'Ugodno: korenovke, priprava zemlje in shranjevanje pridelka.',
-  },
-    {
-    id: 'moon-20261213',
-    type: 'moon',
-    date: '2026-12-13',
-    image: 'images/luna.jpg',
-    title: 'LUNA V STRELCU',
-    good: 'Dober dan za: prijateljstva, skupinsko delo, prostovoljstvo, tehnologijo in nove ideje.',
-    bad: 'Manj primeren za: rutino, posesivnost, omejevanje svobode in zapiranje pred novostmi.',
-    plants: 'Ugodno: cvetlice, cvetne čebulice, sivka, brokoli in cvetača.',
-  },
   { id: 'proverb-20261212', type: 'proverb', date: '2026-12-12', text: 'Grudna mraz in sneg, žita dosti prek in prek.', source: '- slovenski' },
   { id: 'proverb-20261213', type: 'proverb', date: '2026-12-13', text: 'Kakršni so dnevi od Lucije do božiča, taki bodo meseci prihodnjega leta.', source: '- slovenski' },
   { id: 'proverb-20261214', type: 'proverb', date: '2026-12-14', text: 'Kadar v adventu jug hladi, drugo leto dosti sadja rodi.', source: '- slovenski' },
@@ -80,17 +40,270 @@ const posts = [
     title: 'Drugi dan Lucijinega opazovanja',
     text: 'Po enem od ljudskih verovanj naj bi vreme tega dne napovedovalo vreme v februarju prihodnjega leta.'
   },
-  {
-    id: 'moon-20261214',
-    type: 'moon',
-    date: '2026-12-14',
-    image: 'images/luna.jpg',
-    title: 'LUNA V STRELCU',
-    good: 'Dober dan za: prijateljstva, skupinsko delo, prostovoljstvo, tehnologijo in nove ideje.',
-    bad: 'Manj primeren za: rutino, posesivnost, omejevanje svobode in zapiranje pred novostmi.',
-    plants: 'Ugodno: cvetlice, cvetne čebulice, sivka, brokoli in cvetača.'
-  }
 ];
+
+// Lunine faze po datumskem seznamu, ki ga je posredovala uporabnica.
+// Vmesni razponi so koledarsko-poenostavljeni; astronomski trenutki so prehodi faz.
+const moonPhaseRanges = [
+ ['2026-12-10','2026-12-16','🌒','Mladi srp','2mladisrp.png'],
+ ['2026-12-17','2026-12-17','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2026-12-18','2026-12-23','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2026-12-24','2026-12-24','🌕','Polna luna','5polna.png'],
+ ['2026-12-25','2026-12-29','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2026-12-30','2026-12-30','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2026-12-31','2027-01-06','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-01-07','2027-01-07','🌑','Mlaj','1mlaj.png'],
+ ['2027-01-08','2027-01-14','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-01-15','2027-01-15','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-01-16','2027-01-21','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-01-22','2027-01-22','🌕','Polna luna','5polna.png'],
+ ['2027-01-23','2027-01-28','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-01-29','2027-01-29','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-01-30','2027-02-05','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-02-06','2027-02-06','🌑','Mlaj','1mlaj.png'],
+ ['2027-02-07','2027-02-13','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-02-14','2027-02-14','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-02-15','2027-02-20','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-02-21','2027-02-21','🌕','Polna luna','5polna.png'],
+ ['2027-02-22','2027-02-27','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-02-28','2027-02-28','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-03-01','2027-03-07','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-03-08','2027-03-08','🌑','Mlaj','1mlaj.png'],
+ ['2027-03-09','2027-03-14','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-03-15','2027-03-15','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-03-16','2027-03-21','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-03-22','2027-03-22','🌕','Polna luna','5polna.png'],
+ ['2027-03-23','2027-03-29','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-03-30','2027-03-30','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-03-31','2027-04-06','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-04-07','2027-04-07','🌑','Mlaj','1mlaj.png'],
+ ['2027-04-08','2027-04-13','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-04-14','2027-04-14','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-04-15','2027-04-20','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-04-21','2027-04-21','🌕','Polna luna','5polna.png'],
+ ['2027-04-22','2027-04-27','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-04-28','2027-04-28','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-04-29','2027-05-05','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-05-06','2027-05-06','🌑','Mlaj','1mlaj.png'],
+ ['2027-05-07','2027-05-12','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-05-13','2027-05-13','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-05-14','2027-05-19','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-05-20','2027-05-20','🌕','Polna luna','5polna.png'],
+ ['2027-05-21','2027-05-27','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-05-28','2027-05-28','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-05-29','2027-06-03','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-06-04','2027-06-04','🌑','Mlaj','1mlaj.png'],
+ ['2027-06-05','2027-06-10','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-06-11','2027-06-11','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-06-12','2027-06-18','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-06-19','2027-06-19','🌕','Polna luna','5polna.png'],
+ ['2027-06-20','2027-06-26','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-06-27','2027-06-27','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-06-28','2027-07-03','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-07-04','2027-07-04','🌑','Mlaj','1mlaj.png'],
+ ['2027-07-05','2027-07-09','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-07-10','2027-07-10','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-07-11','2027-07-17','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-07-18','2027-07-18','🌕','Polna luna','5polna.png'],
+ ['2027-07-19','2027-07-25','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-07-26','2027-07-26','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-07-27','2027-08-01','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-08-02','2027-08-02','🌑','Mlaj','1mlaj.png'],
+ ['2027-08-03','2027-08-08','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-08-09','2027-08-09','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-08-10','2027-08-16','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-08-17','2027-08-17','🌕','Polna luna','5polna.png'],
+ ['2027-08-18','2027-08-24','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-08-25','2027-08-25','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-08-26','2027-08-30','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-08-31','2027-08-31','🌑','Mlaj','1mlaj.png'],
+ ['2027-09-01','2027-09-06','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-09-07','2027-09-07','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-09-08','2027-09-15','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-09-16','2027-09-16','🌕','Polna luna','5polna.png'],
+ ['2027-09-17','2027-09-22','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-09-23','2027-09-23','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-09-24','2027-09-29','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-09-30','2027-09-30','🌑','Mlaj','1mlaj.png'],
+ ['2027-10-01','2027-10-06','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-10-07','2027-10-07','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-10-08','2027-10-14','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-10-15','2027-10-15','🌕','Polna luna','5polna.png'],
+ ['2027-10-16','2027-10-21','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-10-22','2027-10-22','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-10-23','2027-10-28','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-10-29','2027-10-29','🌑','Mlaj','1mlaj.png'],
+ ['2027-10-30','2027-11-05','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-11-06','2027-11-06','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-11-07','2027-11-13','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-11-14','2027-11-14','🌕','Polna luna','5polna.png'],
+ ['2027-11-15','2027-11-20','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-11-21','2027-11-21','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-11-22','2027-11-27','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-11-28','2027-11-28','🌑','Mlaj','1mlaj.png'],
+ ['2027-11-29','2027-12-05','🌒','Mladi srp','2mladisrp.png'],
+ ['2027-12-06','2027-12-06','🌓','Prvi krajec','3prvikrajec.png'],
+ ['2027-12-07','2027-12-12','🌔','Rastoča luna','4rastocaluna.png'],
+ ['2027-12-13','2027-12-13','🌕','Polna luna','5polna.png'],
+ ['2027-12-14','2027-12-19','🌖','Padajoča luna','6padajocaluna.png'],
+ ['2027-12-20','2027-12-20','🌗','Zadnji krajec','7zadnjikrajec.png'],
+ ['2027-12-21','2027-12-26','🌘','Padajoči srp','8padajocisrp.png'],
+ ['2027-12-27','2027-12-27','🌑','Mlaj','1mlaj.png'],
+ ['2027-12-28','2027-12-31','🌒','Mladi srp','2mladisrp.png']
+];
+
+const moonNextEvents = [
+ ['2026-12-17','Prvi krajec'],['2026-12-24','Polna luna'],['2026-12-30','Zadnji krajec'],
+ ['2027-01-07','Mlaj'],['2027-01-15','Prvi krajec'],['2027-01-22','Polna luna'],['2027-01-29','Zadnji krajec'],
+ ['2027-02-06','Mlaj'],['2027-02-14','Prvi krajec'],['2027-02-21','Polna luna'],['2027-02-28','Zadnji krajec'],
+ ['2027-03-08','Mlaj'],['2027-03-15','Prvi krajec'],['2027-03-22','Polna luna'],['2027-03-30','Zadnji krajec'],
+ ['2027-04-07','Mlaj'],['2027-04-14','Prvi krajec'],['2027-04-21','Polna luna'],['2027-04-28','Zadnji krajec'],
+ ['2027-05-06','Mlaj'],['2027-05-13','Prvi krajec'],['2027-05-20','Polna luna'],['2027-05-28','Zadnji krajec'],
+ ['2027-06-04','Mlaj'],['2027-06-11','Prvi krajec'],['2027-06-19','Polna luna'],['2027-06-27','Zadnji krajec'],
+ ['2027-07-04','Mlaj'],['2027-07-10','Prvi krajec'],['2027-07-18','Polna luna'],['2027-07-26','Zadnji krajec'],
+ ['2027-08-02','Mlaj'],['2027-08-09','Prvi krajec'],['2027-08-17','Polna luna'],['2027-08-25','Zadnji krajec'],
+ ['2027-08-31','Mlaj'],['2027-09-07','Prvi krajec'],['2027-09-16','Polna luna'],['2027-09-23','Zadnji krajec'],
+ ['2027-09-30','Mlaj'],['2027-10-07','Prvi krajec'],['2027-10-15','Polna luna'],['2027-10-22','Zadnji krajec'],
+ ['2027-10-29','Mlaj'],['2027-11-06','Prvi krajec'],['2027-11-14','Polna luna'],['2027-11-21','Zadnji krajec'],
+ ['2027-11-28','Mlaj'],['2027-12-06','Prvi krajec'],['2027-12-13','Polna luna'],['2027-12-20','Zadnji krajec'],['2027-12-27','Mlaj']
+];
+
+const moonSignElements = {
+  'Oven':'Ogenj','Lev':'Ogenj','Strelec':'Ogenj',
+  'Bik':'Zemlja','Devica':'Zemlja','Kozorog':'Zemlja',
+  'Dvojčka':'Zrak','Tehtnica':'Zrak','Vodnar':'Zrak',
+  'Rak':'Voda','Škorpijon':'Voda','Ribi':'Voda'
+};
+const moonSignOrder = ['Oven','Bik','Dvojčka','Rak','Lev','Devica','Tehtnica','Škorpijon','Strelec','Kozorog','Vodnar','Ribi'];
+const moonElementInfo = {
+  'Ogenj':{day:'Plod',emoji:'🍎',detail:'Načrtuj setev paradižnika, paprike, fižola in drugih rastlin, ki razvijajo plodove.'},
+  'Zemlja':{day:'Korenina',emoji:'🥕',detail:'Načrtuj setev korenja, redkvice, pese, čebule in drugih korenovk.'},
+  'Zrak':{day:'Cvet',emoji:'🌸',detail:'Primeren čas za cvetlice, cvetne čebulice, zelišča in nego cvetočih rastlin.'},
+  'Voda':{day:'List',emoji:'🥬',detail:'Načrtuj setev solate, špinače, blitve in nego listnatih rastlin.'}
+};
+const moonGoodTexts = [
+ 'ustvarjanje, glasbo, branje, meditacijo, počitek in urejanje doma',
+ 'načrtovanje, učenje, pogovore in urejanje vsakodnevnih opravil',
+ 'stik z naravo, nego rastlin, ustvarjalnost in umirjeno druženje',
+ 'dokončevanje nalog, organizacijo in premišljene odločitve',
+ 'pisanje, raziskovanje, nove zamisli in osebni razvoj',
+ 'počitek, nežno gibanje, nego doma in čas zase',
+ 'sodelovanje, prijateljstvo, izmenjavo znanja in skupne projekte'
+];
+const moonAvoidTexts = [
+ 'nepremišljene odločitve, hitenje in pretirano obremenjevanje',
+ 'nejasne dogovore, nepotrebne spore in zapravljanje energije',
+ 'odlašanje, površnost in preveč nalog naenkrat',
+ 'prenagljene začetke, pretirano kritičnost in togost',
+ 'nepremišljene nakupe, tveganja in obljube brez premisleka',
+ 'izčrpavanje, pretiravanje in zanemarjanje počitka'
+];
+const moonMeals = [
+ ['Krompirjeva juha z zelenjavo','Krompir, korenje, zelena, česen in peteršilj.'],
+ ['Ajdova kaša z gobami','Ajdova kaša, gobe, čebula, timijan in peteršilj.'],
+ ['Zelenjavna enolončnica','Korenje, krompir, por, fižol in sezonska zelenjava.'],
+ ['Pečena zelenjava z zelišči','Korenje, buča, krompir, olivno olje in rožmarin.'],
+ ['Rižota z bučo','Riž, buča, čebula, zelenjavna osnova in žajbelj.'],
+ ['Topla prosena kaša','Proso, jabolko, cimet in orehi.'],
+ ['Lečina juha','Rdeča leča, korenje, paradižnik, česen in kumina.']
+];
+const moonHerbs = [
+ ['Melisa','Tradicionalno zelišče, povezano z umirjanjem. Pripravi si skodelico čaja.'],
+ ['Timijan','Aromatično zelišče, ki lepo dopolni zimske jedi.'],
+ ['Rožmarin','Dišeče zelišče za kuhanje in odišavljanje prostora.'],
+ ['Žajbelj','Tradicionalno kuhinjsko in vrtno zelišče z izrazitim vonjem.'],
+ ['Meta','Osvežilno zelišče za čaj in trenutek oddiha.'],
+ ['Sivka','Prijetno dišeča rastlina; posušen cvet lahko uporabiš v dišeči vrečki.'],
+ ['Kamilica','Nežno zelišče za večerni čaj in umirjen zaključek dneva.']
+];
+const moonRituals = [
+ 'Prižgi svečo, umiri misli in si vzemi nekaj trenutkov zase. Zapiši, kaj želiš negovati v prihodnjih mesecih.',
+ 'Odpri okno, globoko zadihaj in naredi prostor za sveže misli. Izberi eno majhno namero za jutri.',
+ 'Pripravi skodelico zeliščnega čaja in v tišini premisli, čemu želiš nameniti več pozornosti.',
+ 'Uredi majhen kotiček doma. Pomisli, kaj želiš ohraniti in čemu lahko nameniš manj pozornosti.',
+ 'Prižgi svečo in se zahvali za tri stvari, ki so ti danes polepšale dan.',
+ 'Za nekaj minut odloži telefon, prisluhni tišini in opazuj svoje dihanje.',
+ 'Zapiši eno željo in en konkreten korak, s katerim jo lahko začneš uresničevati.'
+];
+const moonThoughts = [
+ 'Včasih moramo utihniti, da lahko slišimo, kaj nam govori narava.',
+ 'Vsak nov začetek se rodi iz trenutka tišine.',
+ 'Narava ne hiti, pa vendar vse opravi ob svojem času.',
+ 'Tudi majhna svetloba lahko razjasni temno noč.',
+ 'Rast se začne tam, kjer ji namenimo pozornost.',
+ 'Počitek ni izguba časa, temveč del naravnega ritma.',
+ 'Kar negujemo z vztrajnostjo, sčasoma zacveti.'
+];
+const moonQuestions = [
+ 'Kdaj si nazadnje zares prisluhnil svoji intuiciji?',
+ 'Čemu bi danes rad namenil več pozornosti?',
+ 'Kaj lahko danes narediš, da bo tvoj dom bolj miren?',
+ 'Katero navado bi želel počasi spremeniti?',
+ 'Kaj ti v naravi najhitreje povrne občutek miru?',
+ 'Za kaj si danes hvaležen?',
+ 'Katero željo želiš v prihodnjih dneh spremeniti v dejanje?'
+];
+
+function moonDateFromKey(key) {
+  const [y,m,d] = key.split('-').map(Number);
+  return new Date(y,m-1,d,12,0,0);
+}
+function getMoonPhaseForKey(key) {
+  return moonPhaseRanges.find(r => key >= r[0] && key <= r[1]) || null;
+}
+function getNextMoonEvent(key) {
+  const item = moonNextEvents.find(e => e[0] > key);
+  if (!item) return 'Naslednja mena ni navedena';
+  const [y,m,d] = item[0].split('-').map(Number);
+  return `${d}. ${m}. – ${item[1]}`;
+}
+function getApproxMoonIllumination(key) {
+  // Približna osvetljenost, izračunana iz povprečnega sinodičnega meseca.
+  const ref = Date.UTC(2000,0,6,18,14);
+  const t = moonDateFromKey(key).getTime();
+  const age = (((t-ref)/86400000) % 29.530588853 + 29.530588853) % 29.530588853;
+  return Math.round((1-Math.cos(2*Math.PI*age/29.530588853))*50);
+}
+function getMoonSignForKey(key) {
+  // Dnevni simbolni razpored znamenj je ločen od natančnih astronomskih efemerid.
+  const start = Date.UTC(2026,11,15);
+  const day = Math.floor((moonDateFromKey(key).getTime()-start)/86400000);
+  return moonSignOrder[(Math.floor(day/2)+8) % 12];
+}
+function buildMoonPost(key) {
+  const phase = getMoonPhaseForKey(key);
+  if (!phase || key < '2026-12-15' || key > '2027-12-31') return null;
+  const date = moonDateFromKey(key);
+  const sign = getMoonSignForKey(key);
+  const element = moonSignElements[sign];
+  const planting = moonElementInfo[element];
+  const dayIndex = Math.floor((date.getTime()/86400000));
+  const good = moonGoodTexts[((dayIndex%moonGoodTexts.length)+moonGoodTexts.length)%moonGoodTexts.length];
+  const avoid = moonAvoidTexts[((dayIndex%moonAvoidTexts.length)+moonAvoidTexts.length)%moonAvoidTexts.length];
+  const meal = moonMeals[((dayIndex%moonMeals.length)+moonMeals.length)%moonMeals.length];
+  const herb = moonHerbs[((dayIndex%moonHerbs.length)+moonHerbs.length)%moonHerbs.length];
+  const ritual = moonRituals[((dayIndex%moonRituals.length)+moonRituals.length)%moonRituals.length];
+  const thought = moonThoughts[((dayIndex%moonThoughts.length)+moonThoughts.length)%moonThoughts.length];
+  const question = moonQuestions[((dayIndex%moonQuestions.length)+moonQuestions.length)%moonQuestions.length];
+  return {
+    id:`moon-${key.replace(/-/g,'')}`, type:'moon', date:key,
+    phaseEmoji:phase[2], phaseName:phase[3], image:`images/${phase[4]}`,
+    illumination:getApproxMoonIllumination(key),
+    nextPhase:getNextMoonEvent(key),
+    sign, element, good, avoid, planting, meal, herb, ritual, thought, question,
+    nature:'Opazuj svetlobo večera, drevesa, ptice in spremembe v naravi. Vzemi si trenutek za opazovanje neba.'
+  };
+}
+function getMoonPostsForRange() {
+  const out=[];
+  const start=new Date(2026,11,15), end=new Date(2027,11,31);
+  for (let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) {
+    const key=keyOf(d), post=buildMoonPost(key);
+    if(post) out.push(post);
+  }
+  return out;
+}
+posts.push(...getMoonPostsForRange());
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
 const futureBatchSize = 30;
@@ -133,38 +346,68 @@ function renderPost(post, date) {
       </style>`;
   }
 
+
   if (post.type === 'moon') {
     if (post.date !== keyOf(date)) return '';
-
+    const p = post.planting;
+    const dateLabel = `${date.getDate()}. ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
     return `
-      <article class="date-post moon-post" style="display:flex; flex-direction:row; padding:0; overflow:hidden; background:#fff; color:#222; min-height:260px; margin-top:0;">
-        <div style="width:50%; flex:0 0 50%; overflow:hidden;">
-          <img src="${post.image}" alt="Luna" style="display:block; width:100%; height:100%; min-height:260px; object-fit:cover;">
-        </div>
-        <div style="width:50%; box-sizing:border-box; padding:26px 30px; display:flex; flex-direction:column; justify-content:center; gap:18px;">
-          <h2 style="margin:0 0 4px; font-size:clamp(18px, 2vw, 25px); letter-spacing:1px;">${post.title}</h2>
-          <div style="display:flex; align-items:flex-start; gap:12px;">
-            <span style="font-size:23px; flex-shrink:0;">😊</span>
-            <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.good}</p>
-          </div>
-          <div style="display:flex; align-items:flex-start; gap:12px;">
-            <span style="font-size:23px; flex-shrink:0;">😞</span>
-            <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.bad}</p>
-          </div>
-          <div style="display:flex; align-items:flex-start; gap:12px;">
-            <span style="font-size:23px; flex-shrink:0;">🌱</span>
-            <p style="margin:0; font-size:clamp(14px, 1.5vw, 18px); line-height:1.5;">${post.plants}</p>
+      <article class="date-post moon-daily-post">
+        <div class="moon-hero">
+          <img src="${post.image}" alt="${post.phaseName}" loading="lazy">
+          <div class="moon-hero-caption">
+            <span class="moon-phase-symbol">${post.phaseEmoji}</span>
+            <div><h2>${post.phaseName}</h2><p>${dateLabel}</p></div>
           </div>
         </div>
-      </article>
-      <style>
-        @media (max-width:600px) {
-          .moon-post { flex-direction:column !important; }
-          .moon-post > div { width:100% !important; flex-basis:auto !important; }
-          .moon-post img { height:190px !important; min-height:190px !important; }
-          .moon-post > div:last-child { padding:22px !important; }
-        }
-      </style>`;
+        <div class="moon-daily-content">
+          <section class="moon-facts">
+            <h3>${post.phaseEmoji} Luna – ${post.phaseName.toLowerCase()}</h3>
+            <div class="moon-facts-grid">
+              <p><strong>Osvetljenost:</strong> približno ${post.illumination} %</p>
+              <p><strong>Naslednja mena:</strong> ${post.nextPhase}</p>
+              <p><strong>Lunin vzhod:</strong> podatek ni dodan</p>
+              <p><strong>Lunin zahod:</strong> podatek ni dodan</p>
+            </div>
+            <p class="moon-data-note">Osvetljenost je približna ocena. Časi vzhoda in zahoda bodo dodani iz krajevnih astronomskih efemerid.</p>
+          </section>
+          <section class="moon-info-section">
+            <h3>🌙 Luna v ${post.sign}</h3>
+            <p><strong>Element: ${post.element}</strong></p>
+            <p>Simbolika: ${post.element === 'Voda' ? 'intuicija, domišljija, sočutje in notranji mir.' : post.element === 'Zemlja' ? 'praktičnost, stabilnost, potrpežljivost in skrb za materialni svet.' : post.element === 'Zrak' ? 'misel, komunikacija, ustvarjalnost in povezovanje.' : 'življenjska moč, pogum, ustvarjalnost in pobuda.'}</p>
+          </section>
+          <section class="moon-info-section">
+            <h3>🌱 Setveni koledar</h3>
+            <p class="moon-planting-day">${p.emoji} <strong>${p.day} dan.</strong> ${p.detail}</p>
+            <div class="moon-element-legend">
+              <span>🔥 Ogenj – Plod</span><span>🌱 Zemlja – Korenina</span>
+              <span>🌬️ Zrak – Cvet</span><span>💧 Voda – List</span>
+            </div>
+          </section>
+          <section class="moon-info-section moon-two-columns">
+            <div><h3>😊 Dober dan za</h3><p>${post.good}.</p></div>
+            <div><h3>😞 Manj primeren za</h3><p>${post.avoid}.</p></div>
+          </section>
+          <section class="moon-info-section">
+            <h3>🍲 Kaj skuhati?</h3><p><strong>${post.meal[0]}</strong></p><p>${post.meal[1]}</p>
+          </section>
+          <section class="moon-info-section">
+            <h3>🌿 Zelišče dneva</h3><p><strong>${post.herb[0]}</strong> – ${post.herb[1]}</p>
+          </section>
+          <section class="moon-info-section">
+            <h3>🕯️ Nasvet in ritual dneva</h3><p>${post.ritual}</p>
+          </section>
+          <section class="moon-info-section">
+            <h3>🌲 Opazuj naravo</h3><p>${post.nature}</p>
+          </section>
+          <section class="moon-quote">
+            <h3>💭 Misel dneva</h3><p>»${post.thought}«</p>
+          </section>
+          <section class="moon-info-section moon-question">
+            <h3>❓ Vprašanje dneva</h3><p>${post.question}</p>
+          </section>
+        </div>
+      </article>`;
   }
 
   if (post.type === 'date') {
@@ -201,7 +444,7 @@ function makeDay(offset) {
   section.dataset.date = key;
   section.dataset.offset = offset;
 
-  const order = { date: 0, proverb: 1, tradition: 2, moon: 3 };
+  const order = { date: 0, moon: 1, proverb: 2, tradition: 3 };
   section.innerHTML = [...posts]
     .sort((a, b) => (order[a.type] ?? 99) - (order[b.type] ?? 99))
     .map(post => renderPost(post, date)).join('');
