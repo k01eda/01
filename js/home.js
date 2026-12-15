@@ -422,7 +422,7 @@ const dailyActivities = {"01-01":{"title":"Novo leto","text":"Prvi dan novega le
 function getDailyProverb(date) {
   const month=String(date.getMonth()+1).padStart(2,'0');
   const list=proverbLists[month]||[];
-  const text=list[(date.getDate()-1)%list.length] || 'Narava ima svoj čas in vsak letni čas svoje znamenje.';
+  const text=list.length ? (list[(date.getDate()-1)%list.length] || 'Narava ima svoj čas in vsak letni čas svoje znamenje.') : 'Narava ima svoj čas in vsak letni čas svoje znamenje.';
   return {id:`proverb-${month}-${String(date.getDate()).padStart(2,'0')}`,type:'proverb',date:keyOf(date),text,source:'— ljudsko vremensko izročilo'};
 }
 function getDailyActivity(date) {
@@ -430,7 +430,7 @@ function getDailyActivity(date) {
   const day=String(date.getDate()).padStart(2,'0');
   const item=dailyActivities[`${month}-${day}`];
   if(!item) return null;
-  return {id:`activity-${month}-${day}`,type:'tradition',date:keyOf(date),title:item.title,text:item.text,image:'images/berries.jpg'};
+  return {id:`activity-${month}-${day}`,type:'activity',date:keyOf(date),title:item.title,text:item.text};
 }
 function buildMoonPost(key) {
   const data=moonDailyData[key];
@@ -470,7 +470,7 @@ function getDailyActivity(date) {
   const day=String(date.getDate()).padStart(2,'0');
   const item=dailyActivities[`${month}-${day}`];
   if(!item) return null;
-  return {id:`activity-${month}-${day}`,type:'tradition',date:keyOf(date),title:item.title,text:item.text,image:'images/berries.jpg'};
+  return {id:`activity-${month}-${day}`,type:'activity',date:keyOf(date),title:item.title,text:item.text};
 }
 function buildMoonPost(key){const data=moonDailyData[key];if(!data)return null;const date=moonDateFromKey(key),sign=data.sign,element=moonSignElements[sign],planting=moonElementInfo[element],dayIndex=Math.floor(date.getTime()/86400000);const pick=(arr)=>arr[((dayIndex%arr.length)+arr.length)%arr.length];return {id:`moon-${key.replace(/-/g,'')}`,type:'moon',date:key,phaseEmoji:data.emoji,phaseName:data.phase,fullMoonName:data.fullName,image:`images/${data.image}`,illumination:data.illum,nextPhase:data.next,sign,element,good:pick(moonGoodTexts),avoid:pick(moonAvoidTexts),planting,meal:pick(moonMeals),herb:pick(moonHerbs),ritual:pick(moonRituals),thought:pick(moonThoughts),question:pick(moonQuestions),nature:'Opazuj svetlobo večera, drevesa, ptice in spremembe v naravi.'};}
 
@@ -491,6 +491,18 @@ function renderPost(post, date) {
         <div class="proverb-inner">
           <p class="proverb-text" style="font-weight:400;">${post.text}</p>
           <p class="proverb-source" style="font-weight:400;">${post.source}</p>
+        </div>
+      </article>`;
+  }
+
+  if (post.type === 'activity') {
+    if (post.date !== keyOf(date)) return '';
+    return `
+      <article class="date-post activity-post" style="background:#fff; color:#222; margin-top:0;">
+        <div class="activity-inner">
+          <p class="activity-label">🌿 DEJAVNOST DNEVA</p>
+          <h2 class="activity-title">${post.title}</h2>
+          <p class="activity-text">${post.text}</p>
         </div>
       </article>`;
   }
@@ -585,7 +597,7 @@ function renderPost(post, date) {
       : 'background-image: linear-gradient(120deg, #66704b, #9a9b78)';
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0');
-    const storyPage = 'js/story.js';
+    const storyPage = content.story || 'js/story.js';
 
     return `
       <article class="date-post" style="${background}">
