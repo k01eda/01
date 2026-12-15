@@ -34,7 +34,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 .card-copy .lead{font-size:19px;font-style:italic;font-weight:600;margin-top:0}
 .tips{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:9px}
 .tips li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.3}
-.tips li:before{content:"â§";color:var(--olive);font-size:25px;line-height:19px}
+.tips li:before{content:"Ã¢ÂÂ§";color:var(--olive);font-size:25px;line-height:19px}
 .card-actions{display:flex;align-items:center;gap:30px;margin-top:22px;color:#171914}
 .action{border:0;background:none;font-size:34px;padding:0;cursor:pointer;color:inherit;line-height:1;font-family:Arial,sans-serif}
 .read-more{align-self:flex-end;border:0;border-radius:30px;background:var(--sage);padding:13px 25px;margin-top:10px;font:600 19px "DM Sans",sans-serif;cursor:pointer;color:#25291b}
@@ -55,7 +55,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 .event-row strong,.event-row small{display:block}.event-row small{color:var(--muted);margin-top:5px}
 .loading-sentinel{height:60px;display:flex;justify-content:center;align-items:center}
 .loading-sentinel span{width:6px;height:6px;border-radius:50%;background:#c9cbb8}
-/* SPODNJA NAVIGACIJA â€“ manjÅ¡a in minimalistiÄna */
+/* SPODNJA NAVIGACIJA Ã¢â‚¬â€œ manjÃ…Â¡a in minimalistiÃ„Âna */
 .bottom-nav{
   position:fixed;
   z-index:30;
@@ -209,7 +209,7 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 }
 
 
-/* BOX S PREGOVOROM â€“ enak osnovni slog kot datumski box */
+/* BOX S PREGOVOROM Ã¢â‚¬â€œ enak osnovni slog kot datumski box */
 .proverb-post{
   min-height:104px;
   padding:18px 28px;
@@ -300,7 +300,7 @@ html{scroll-padding-top:166px}
 }
 
 
-/* FIKSNI BOX Z DANAÅ NJIM ENODNEVNIM DOGODKOM */
+/* FIKSNI BOX Z DANAÃ…Â NJIM ENODNEVNIM DOGODKOM */
 .pinned-event{
   display:flex;
   align-items:center;
@@ -334,7 +334,7 @@ html{scroll-padding-top:166px}
 }
 
 
-/* KOMPAKTEN BOX S PREGOVOROM â€“ neposredno pod datumskim boxom */
+/* KOMPAKTEN BOX S PREGOVOROM Ã¢â‚¬â€œ neposredno pod datumskim boxom */
 .day-section{gap:12px}
 .proverb-post{
   min-height:0;
@@ -446,7 +446,7 @@ html{scroll-padding-top:166px}
   .moon-daily-content p{font-size:15px}
 }
 
-/* NeÅ¾no oblikovan dnevni pregovor */
+/* NeÃ…Â¾no oblikovan dnevni pregovor */
 .proverb-post:not(.tradition-post){
   background:linear-gradient(135deg,#f6f7f0 0%,#eef0e5 100%);
   border:1px solid #dfe3d2;
@@ -464,7 +464,7 @@ html{scroll-padding-top:166px}
 
 
 
-/* DEJAVNOST DNEVA â€“ brez odvisnosti od dodatne fotografije */
+/* DEJAVNOST DNEVA Ã¢â‚¬â€œ brez odvisnosti od dodatne fotografije */
 .activity-post{
   min-height:0;
   height:auto;
@@ -480,3 +480,48 @@ html{scroll-padding-top:166px}
 .activity-title{margin:0;color:#303626;font:700 clamp(18px,2vw,22px)/1.25 "Manrope",sans-serif}
 .activity-text{margin:0;color:var(--ink);font:400 16px/1.55 "DM Sans",sans-serif}
 @media(max-width:600px){.activity-inner{padding:16px}.activity-text{font-size:15px}}
+
+
+/* POSODOBLJEN DATUMSKI BOX */
+.date-post{
+  min-height:178px;
+  padding:clamp(22px,3.5vw,38px);
+  border:0;
+  border-radius:24px;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 10px 28px rgba(28,30,22,.15);
+}
+.date-post-copy{max-width:calc(100% - 88px)}
+.date-post .date-weekday{
+  display:inline-flex;
+  align-items:center;
+  margin:0 0 9px;
+  padding:6px 11px;
+  border:1px solid rgba(255,255,255,.36);
+  border-radius:999px;
+  background:rgba(20,25,17,.24);
+  backdrop-filter:blur(5px);
+  font-size:13px;
+  letter-spacing:.04em;
+}
+.date-post h1{
+  font-size:clamp(25px,3.6vw,38px);
+  line-height:1.12;
+  letter-spacing:-.7px;
+  text-wrap:balance;
+}
+.story-play{
+  flex:0 0 66px;
+  width:66px;
+  height:66px;
+  border:1px solid rgba(255,255,255,.75);
+  background:rgba(255,255,255,.94);
+}
+.story-play:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(max-width:600px){
+  .date-post{min-height:145px;padding:20px;border-radius:19px}
+  .date-post-copy{max-width:calc(100% - 68px)}
+  .date-post h1{font-size:clamp(22px,6vw,29px)}
+  .story-play{flex-basis:54px;width:54px;height:54px}
+}
