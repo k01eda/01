@@ -583,11 +583,28 @@ function renderPost(post, date) {
   if (post.type === 'date') {
     const key = keyOf(date);
     const content = dateContent[key] || {};
-    const background = content.image
-      ? `background-image: linear-gradient(90deg, rgba(15,20,13,.58), rgba(15,20,13,.12)), url('${content.image}')`
-      : 'background-image: linear-gradient(120deg, #66704b, #9a9b78)';
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
+
+    // Sezonsko ozadje datumskega boxa: april–september poletje, sicer zima.
+    const summerImages = Array.from(
+      { length: 15 },
+      (_, index) => `poletje%20(${index + 1}).jpg`
+    );
+    const winterImages = [
+      'winter%20(1).JPG',
+      'winter%20(2).jpg',
+      'winter%20(3).jpg',
+      'winter%20(4).jpg',
+      'winter%20(5).jpg'
+    ];
+    const monthIndex = date.getMonth();
+    const isSummer = monthIndex >= 3 && monthIndex <= 8;
+    const dayOfYear = Math.floor(
+      (Date.UTC(date.getFullYear(), monthIndex, date.getDate()) -
+       Date.UTC(date.getFullYear(), 0, 1)) / 86400000
+    );
+    const seasonalImages = isSummer ? summerImages : winterImages;
+    const imageName = seasonalImages[dayOfYear % seasonalImages.length];
+    const background = `background-image: linear-gradient(90deg, rgba(15,20,13,.58), rgba(15,20,13,.12)), url('${imageName}')`;
     const storyPage = content.story || 'js/story.js';
 
     return `
