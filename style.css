@@ -135,9 +135,8 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 /* DATUMSKI BOXI S FOTOGRAFIJO IN GUMBOM PLAY */
 .date-post{
   position:relative;
-  min-height:104px;
-  height:112px;
-  padding:14px 20px;
+  min-height:150px;
+  padding:22px 26px;
   border:1px solid var(--line);
   border-radius:20px;
   background-color:#73785e;
@@ -159,9 +158,9 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
 .story-play{
   position:relative;
   z-index:2;
-  flex:0 0 46px;
-  width:46px;
-  height:46px;
+  flex:0 0 64px;
+  width:64px;
+  height:64px;
   border-radius:50%;
   display:flex;
   align-items:center;
@@ -173,13 +172,11 @@ main{width:min(100%,1120px);margin:0 auto;padding:24px 24px 145px}
   transition:transform .18s ease,background .18s ease;
 }
 .story-play:hover{transform:scale(1.06);background:#fff}
-.story-play svg{width:22px;height:22px;margin-left:2px}
+.story-play svg{width:29px;height:29px;margin-left:3px}
 @media(max-width:600px){
-  .date-post{min-height:92px;height:100px;padding:12px 14px;border-radius:15px;gap:12px}
-  .date-post h1{font-size:clamp(18px,5vw,23px)}
-  .date-post .date-weekday{font-size:12px}
-  .story-play{flex-basis:40px;width:40px;height:40px}
-  .story-play svg{width:19px;height:19px}
+  .date-post{min-height:128px;padding:18px;border-radius:17px}
+  .story-play{flex-basis:54px;width:54px;height:54px}
+  .story-play svg{width:25px;height:25px}
 }
 
 
