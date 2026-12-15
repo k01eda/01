@@ -464,15 +464,6 @@ const moonRituals = ['Prižgi svečo, umiri misli in si vzemi nekaj trenutkov za
 const moonThoughts = ['Včasih moramo utihniti, da lahko slišimo, kaj nam govori narava.','Vsak nov začetek se rodi iz trenutka tišine.','Narava ne hiti, pa vendar vse opravi ob svojem času.','Tudi majhna svetloba lahko razjasni temno noč.','Rast se začne tam, kjer ji namenimo pozornost.','Počitek ni izguba časa, temveč del naravnega ritma.','Kar negujemo z vztrajnostjo, sčasoma zacveti.'];
 const moonQuestions = ['Kdaj si nazadnje zares prisluhnil svoji intuiciji?','Čemu bi danes rad namenil več pozornosti?','Kaj lahko danes narediš, da bo tvoj dom bolj miren?','Katero navado bi želel počasi spremeniti?','Kaj ti v naravi najhitreje povrne občutek miru?','Za kaj si danes hvaležen?','Katero željo želiš v prihodnjih dneh spremeniti v dejanje?'];
 function moonDateFromKey(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12,0,0);}
-function getDailyProverb(date){const month=String(date.getMonth()+1).padStart(2,'0');const list=proverbLists[month]||[];const text=list[(date.getDate()-1)%list.length]||'Narava ima svoj čas in vsak letni čas svoje znamenje.';return {id:`proverb-${month}-${String(date.getDate()).padStart(2,'0')}`,type:'proverb',date:keyOf(date),text,source:'— ljudsko vremensko izročilo'};}
-function getDailyActivity(date) {
-  const month=String(date.getMonth()+1).padStart(2,'0');
-  const day=String(date.getDate()).padStart(2,'0');
-  const item=dailyActivities[`${month}-${day}`];
-  if(!item) return null;
-  return {id:`activity-${month}-${day}`,type:'activity',date:keyOf(date),title:item.title,text:item.text};
-}
-function buildMoonPost(key){const data=moonDailyData[key];if(!data)return null;const date=moonDateFromKey(key),sign=data.sign,element=moonSignElements[sign],planting=moonElementInfo[element],dayIndex=Math.floor(date.getTime()/86400000);const pick=(arr)=>arr[((dayIndex%arr.length)+arr.length)%arr.length];return {id:`moon-${key.replace(/-/g,'')}`,type:'moon',date:key,phaseEmoji:data.emoji,phaseName:data.phase,fullMoonName:data.fullName,image:`images/${data.image}`,illumination:data.illum,nextPhase:data.next,sign,element,good:pick(moonGoodTexts),avoid:pick(moonAvoidTexts),planting,meal:pick(moonMeals),herb:pick(moonHerbs),ritual:pick(moonRituals),thought:pick(moonThoughts),question:pick(moonQuestions),nature:'Opazuj svetlobo večera, drevesa, ptice in spremembe v naravi.'};}
 
 let stream, dateNav, loadedDays, selectedChipKey, firstNavDate, loading, showPageRef;
 const futureBatchSize = 30;
