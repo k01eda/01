@@ -583,12 +583,22 @@ function renderPost(post, date) {
   if (post.type === 'date') {
     const key = keyOf(date);
     const content = dateContent[key] || {};
-    const background = content.image
-      ? `background-image: linear-gradient(90deg, rgba(15,20,13,.58), rgba(15,20,13,.12)), url('${content.image}')`
-      : 'background-image: linear-gradient(120deg, #66704b, #9a9b78)';
+    // Sezonske fotografije: zima oktober–marec, poletje april–september.
+    // Izbira je pestro premešana, vendar stabilna za posamezen datum.
+    const monthNumber = date.getMonth() + 1;
+    const season = (monthNumber >= 10 || monthNumber <= 3) ? 'winter' : 'summer';
+    const seasonalImages = season === 'winter'
+      ? ['winter-03.jpg','winter-01.jpg','winter-05.jpg','winter-02.jpg','winter-04.jpg']
+      : ['summer-08.jpg','summer-02.jpg','summer-14.jpg','summer-05.jpg','summer-11.jpg',
+         'summer-01.jpg','summer-13.jpg','summer-04.jpg','summer-10.jpg','summer-06.jpg',
+         'summer-15.jpg','summer-03.jpg','summer-09.jpg','summer-12.jpg','summer-07.jpg'];
+    const dateSeed = date.getFullYear() * 372 + monthNumber * 31 + date.getDate();
+    const seasonalImage = `images/date-backgrounds/${season}/${seasonalImages[dateSeed % seasonalImages.length]}`;
+    const dateImage = content.image || seasonalImage;
+    const background = `background-image: linear-gradient(90deg, rgba(15,20,13,.62), rgba(15,20,13,.16)), url('${dateImage}'), linear-gradient(120deg, #66704b, #9a9b78)`;
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0');
-    const storyPage = content.story || 'js/story.js';
+    const storyPage = 'story.html';
 
     return `
       <article class="date-post" style="${background}">
