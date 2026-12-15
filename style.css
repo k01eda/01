@@ -373,7 +373,6 @@ html{scroll-padding-top:166px}
 .emoji, [class*="emoji"] { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
 
 
-/* DNEVNA LUNINA OBJAVA */
 .moon-daily-post{
   display:block;
   padding:0;
@@ -462,3 +461,22 @@ html{scroll-padding-top:166px}
 .proverb-post:not(.tradition-post) .proverb-source{
   color:#727963;
 }
+
+
+
+/* DEJAVNOST DNEVA â€“ brez odvisnosti od dodatne fotografije */
+.activity-post{
+  min-height:0;
+  height:auto;
+  padding:0;
+  align-items:stretch;
+  background:linear-gradient(135deg,#f6f7f0 0%,#eef0e5 100%) !important;
+  border:1px solid #dfe3d2;
+  border-left:5px solid #737d50;
+  color:var(--ink) !important;
+}
+.activity-inner{width:100%;padding:20px 24px;display:flex;flex-direction:column;gap:7px}
+.activity-label{margin:0;color:var(--olive);font-size:12px;font-weight:700;letter-spacing:1.5px}
+.activity-title{margin:0;color:#303626;font:700 clamp(18px,2vw,22px)/1.25 "Manrope",sans-serif}
+.activity-text{margin:0;color:var(--ink);font:400 16px/1.55 "DM Sans",sans-serif}
+@media(max-width:600px){.activity-inner{padding:16px}.activity-text{font-size:15px}}
